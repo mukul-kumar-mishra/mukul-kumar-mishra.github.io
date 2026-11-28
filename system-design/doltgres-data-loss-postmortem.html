@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Doltgres lost values when adaptive encoding metadata escaped backup, garbage collection. Postmortem of the upgrade failure, and safer recovery design.">
+  <meta name="description" content="Doltgres lost values when adaptive encoding metadata was missing from backups, and garbage collection then deleted unreferenced data. Postmortem and safer recovery design.">
   <meta name="author" content="Mukul Kumar Mishra">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://buildopsy.com/system-design/doltgres-data-loss-postmortem.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Doltgres: The Backup That Forgot the Data">
-  <meta property="og:description" content="Doltgres lost values after adaptive encoding metadata escaped backup, garbage collection. Postmortem of the upgrade failure, and recovery design.">
+  <meta property="og:description" content="Doltgres lost values when adaptive encoding metadata was missing from backups, and garbage collection then deleted unreferenced data. Postmortem and safer recovery design.">
   <meta property="og:image" content="https://buildopsy.com/images/articles/doltgres-loss-meme.png">
   <meta property="og:image:alt" content="Doltgres backup losing metadata during garbage collection">
   <meta property="og:image:type" content="image/png">
@@ -111,7 +111,7 @@
 
       </section>
       <section><h2>6. The Verdict</h2>
-        <p>Doltgres owned the failure clearly. The bug was old metadata, the blast radius was narrow and the recovery path still failed because the backup carried the same omission. Supabase's branch-budget discipline attacks the same WAL-retention bill from the cost side: <a href="supabase-postgres-scale-postmortem.html">expire the branch before it becomes a tenant</a>. The lesson is bigger than Doltgres. Modern databases are graphs of rows, indexes, blobs, manifests, tombstones and encoding metadata. A backup that copies only the obvious rows is a screenshot of the database, not the database.</p>
+        <p>Doltgres owned the failure clearly. The bug was old metadata, the blast radius was narrow and the recovery path still failed because the backup carried the same omission. The lesson is bigger than Doltgres. Modern databases are graphs of rows, indexes, blobs, manifests, tombstones and encoding metadata. A backup that copies only the obvious rows is a screenshot of the database, not the database.</p>
         <p>The correct design is conservative. Verify logical restoration. Refuse to start on known damage. Quarantine unknown reachability. Keep an independent copy. Make GC prove death before it acts. These are not glamorous features. Neither is explaining to a customer why their backup successfully preserved the shape of data while losing the data itself.</p>
         <p style="font-family:var(--font-serif);font-size:1.3rem;color:var(--navy);"><strong>Backup passed. Restore failed. The database believed the backup. The customer paid for the belief.</strong></p>
       </section>
