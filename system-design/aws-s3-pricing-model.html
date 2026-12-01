@@ -67,17 +67,17 @@
     .s3-rates .abbr { color: var(--mist); font-size: 0.72rem; font-weight: 400; }
     .s3-rates .dash { color: var(--mist); }
     .table-legend { font-family: var(--font-body); font-size: 0.72rem; line-height: 1.65; color: var(--mist); margin: 8px 0 0; }
-    #sources-modal { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(2, 6, 23, 0.72); }
+    #sources-modal { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(2, 6, 23, 0.72); }
     #sources-modal[hidden] { display: none; }
-    .sources-panel { width: 100%; max-width: 720px; max-height: calc(100vh - 40px); overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+    .sources-panel { width: 100%; max-width: 780px; max-height: calc(100vh - 32px); overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
     .sources-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
     .sources-eyebrow { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a3e635; }
     .sources-panel h2 { margin: 0 0 10px; font-family: var(--font-serif); font-size: 1.4rem; color: var(--heading); }
-    .sources-lead { margin: 0 0 12px; font-family: var(--font-body); font-size: 0.9rem; line-height: 1.65; color: var(--paper); }
-    .sources-panel blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid #a3e635; font-family: var(--font-serif); font-style: italic; font-size: 0.94rem; line-height: 1.6; color: var(--mist); }
-    .sources-panel h3 { margin: 16px 0 4px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); }
+    .sources-lead { margin: 0 0 12px; font-family: var(--font-body); font-size: 0.9rem; line-height: 1.6; color: var(--paper); }
+    .sources-panel blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid #a3e635; font-family: var(--font-serif); font-style: italic; font-size: 0.94rem; line-height: 1.55; color: var(--mist); }
+    .sources-panel h3 { margin: 13px 0 4px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); }
     .sources-panel ul { list-style: none; margin: 0; padding: 0; }
-    .sources-panel li { padding: 6px 0; border-bottom: 1px solid var(--line); font-family: var(--font-body); font-size: 0.86rem; line-height: 1.5; }
+    .sources-panel li { padding: 5px 0; border-bottom: 1px solid var(--line); font-family: var(--font-body); font-size: 0.86rem; line-height: 1.5; }
     .sources-panel li:last-child { border-bottom: 0; padding-bottom: 0; }
     .sources-panel li:last-child { border-bottom: 0; }
     .sources-panel a { color: var(--paper); text-decoration: underline; text-decoration-color: rgba(163, 230, 53, 0.55); text-underline-offset: 3px; }
@@ -214,8 +214,7 @@
           <p>Section 2 turns these rates into a full monthly bill. <a href="../tools/aws-s3-storage-cost-calculator.html">Run your own inputs in the S3 calculator</a>. Compute meters behave differently: the <a href="aws-ec2-pricing-model.html">EC2 pricing and billing teardown</a> prices the 60-second floor, idle Elastic IPs and capacity reservations that sit outside an instance-hour.</p>
 
           <h3>What the free tier actually covers</h3>
-          <p>AWS's S3 pricing page states that, as of July 15, 2025, new AWS customers receive up to $200 in AWS Free Tier credits applicable to eligible services including Amazon S3, and that all Free Tier credits must be used within 12 months of account creation. The Free plan itself runs for six months: AWS's Free Tier page says the account closes six months after it is opened, or when the credits run out, whichever comes first. Either way it is a credit balance rather than a permanent monthly storage and request allowance, so a bucket does not reset to free each month once the credits are spent.</p>
-          <p>The one standing allowance is on transfer: 100 GB per month of data transfer out to the internet, which AWS aggregates across all AWS services and Regions except China and GovCloud. Storage, requests and retrieval are billed at the rates above from the first byte; the transfer allowance does not offset them.</p>
+          <p>New AWS customers receive up to $200 in Free Tier credits, usable within 12 months of account creation, on a free plan that runs six months. S3 has no standing monthly storage or request allowance; the only standing allowance is 100 GB of transfer out per month, aggregated across services.</p>
 
           <h3>1 TiB storage-only comparison</h3>
           <p>Using the same US East (N. Virginia) list rates and <strong>1 TiB = 1,024 GiB = 1,024 billable GB</strong>, the storage-only monthly charge is:</p>
@@ -295,7 +294,7 @@
               </tbody>
             </table>
           </div>
-          <p>Equating the two totals gives <em>r</em> = $0.0102539 ÷ $0.0103656 = <strong>0.989</strong>: Standard-IA stays cheaper than Standard until <strong>98.9%</strong> of the stored bytes are read back in the same month, and Standard wins only above that, by $0.000112 across all 1,000 objects at a full read. The margin is that thin because the $0.01 per GB retrieval fee recovers 95.2% of the $0.0105 per GB storage saving on its own, and the 2.5-times higher GET rate closes the remainder. Over that same month Glacier Instant Retrieval gives <strong>47.7%</strong>, a window shorter than the class's own 90-day minimum. Its storage saving over Standard is the larger of the two at $0.019 per GB, but it charges $0.03 for every gigabyte retrieved and $0.01 per 1,000 GETs. The 90-day comparison holds both classes for the same 90 days, allows at most one full read of the dataset in that window, and counts storage and read charges only — transfer excluded. The saving accrues three times while the read charges do not repeat, so Glacier Instant Retrieval stays cheaper at every read fraction up to and including one full pass, and nothing here covers a longer hold or a second pass.</p>
+          <p>Equating the two totals gives <em>r</em> = $0.0102539 ÷ $0.0103656 = <strong>0.989</strong>: Standard-IA stays cheaper than Standard until <strong>98.9%</strong> of the stored bytes are read back in the same month, and Standard wins only above that, by $0.000112 across all 1,000 objects at a full read. The margin is that thin because the $0.01 per GB retrieval fee recovers 95.2% of the $0.0105 per GB storage saving on its own, and the 2.5-times higher GET rate closes the remainder. Over that same month Glacier Instant Retrieval gives <strong>47.7%</strong> — a one-month comparison, since the class carries a 90-day minimum storage duration. Its storage saving over Standard is the larger of the two at $0.019 per GB, but it charges $0.03 for every gigabyte retrieved and $0.01 per 1,000 GETs. Held for the same 90 days with at most one full read, it stays cheaper than Standard at every read fraction up to a full pass; the arithmetic behind that is in Sources and Method.</p>
           <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">These totals cover storage and reads for a month already underway; writing the objects adds a one-time difference, because a PUT into Standard-IA costs $0.01 per 1,000 against $0.005 in Standard. Charged in the same month it holds, the break-even falls to 50.7% of bytes read; spread across twelve months of storage it moves only to 94.9%. Method: the versioned US East rates linked above, first 50 TB Standard tier, storage in binary GB as AWS bills it. Both break-evens assume the applicable minimum storage duration is satisfied — 30 days for the two IA classes, 90 days for Glacier Instant Retrieval — together with one full-object GET per read and no early deletion or lifecycle transition charges. Data transfer out is excluded because it is priced per gigabyte at the same rate whichever class holds the data, so it cancels out of the comparison.</p>
 
           <h3 id="s3-calc-run" style="scroll-margin-top:90px;">Running the break-evens through the calculator</h3>
@@ -417,6 +416,9 @@
             <h2 id="sources-modal-title">Sources and Method</h2>
             <p class="sources-lead">The tables combine the S3 price list, version 20261015173540 (October 15, 2026, re-checked October 28), with the Glacier Deep Archive list, version 20260911124507. Regional columns use each Region's own index at that version; the US East path below takes <code>us-west-2</code>, <code>eu-west-1</code> or <code>ap-south-1</code>. Free Tier terms were read October 28.</p>
             <blockquote>Every figure is a list-price estimate, not an invoice. Tax, credits and negotiated discounts are excluded; AWS's live price page controls.</blockquote>
+            <h3>Qualifications</h3>
+            <p class="sources-lead" style="margin:0 0 10px;">As of July 15, 2025, new customers get up to $200 in Free Tier credits on eligible services including S3, usable within 12 months of account creation. AWS's Free Tier page says the account closes six months after it is opened, or when the credits run out, whichever comes first.</p>
+            <p class="sources-lead" style="margin:0;">The 47.7% crossover is a one-month comparison. Over the same 90 days, with at most one full read, the class stays cheaper at every read fraction up to a full pass; nothing covers a longer hold or a second pass.</p>
             <h3>Primary sources</h3>
             <ul>
               <li><a href="https://aws.amazon.com/s3/pricing/" target="_blank" rel="noopener noreferrer">AWS: Amazon S3 pricing</a></li>

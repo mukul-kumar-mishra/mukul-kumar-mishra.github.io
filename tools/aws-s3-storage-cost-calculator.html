@@ -183,11 +183,11 @@
         <div class="radar-main">
           <div style="padding:20px 22px 8px;">
             <h2 class="sec-title" style="font-size:1.05rem;margin:0 0 8px;">Billing realism checks</h2>
-            <p class="fl-desc" style="margin:0 0 16px;">Volume tiers apply automatically; the object minimum and the minimum-duration factor apply only when you enter an object count and a retention below the class minimum.</p>
+            <p class="fl-desc" style="margin:0 0 16px;">Volume tiers apply automatically. The object minimum needs an object count and a minimum size; the duration factor needs a retention shorter than the minimum you enter.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
               <div><label class="field-label" for="s3-objs">Objects stored (0 = skip)</label><input type="number" id="s3-objs" value="0" min="0" class="field-input"></div>
               <div><label class="field-label" for="s3-objkib">Average object size (KiB)</label><input type="number" id="s3-objkib" value="100" min="0" class="field-input"></div>
-              <div><label class="field-label" for="s3-minobj">Minimum billable size (KiB)</label><input type="number" id="s3-minobj" value="0" min="0" class="field-input"></div>
+              <div><label class="field-label" for="s3-minobj">Minimum billable object size (KiB)</label><input type="number" id="s3-minobj" value="0" min="0" class="field-input"></div>
               <div><label class="field-label" for="s3-retention">Average retention (days)</label><input type="number" id="s3-retention" value="30" min="0" class="field-input"><p class="fl-desc" style="margin:6px 0 0;font-size:0.72rem;">0 turns the duration check off; clearing the field restores 30.</p></div>
               <div><label class="field-label" for="s3-mindur">Minimum duration (days)</label><input type="number" id="s3-mindur" value="30" min="0" class="field-input"></div>
               <div><label class="field-label" for="s3-price2">Tier 2 rate ($/GB, 50–500 TB)</label><input type="number" id="s3-price2" value="0.022" step="0.0001" class="field-input"></div>
@@ -222,12 +222,12 @@
         <ul style="font-family:var(--font-body);font-size:0.86rem;line-height:1.75;color:var(--mist);margin:12px 0 0;padding-left:20px;">
           <li><strong>Default assumptions:</strong> $0.023 per billable GB-month; 1 TiB is 1,024 GB. Defaults describe S3 Standard in US East (N. Virginia), with editable rates.</li>
           <li><strong>Formula:</strong> storage + PUT requests + GET requests + retrieval.</li>
-          <li><strong>Changing rates:</strong> for another storage class or Region, update every applicable storage, request, retrieval and tier rate.</li>
-          <li><strong>Volume tiers:</strong> applied to the billable GB you enter.</li>
-          <li><strong>Minimum billable object size:</strong> Standard-IA, One Zone-IA and Glacier Instant Retrieval use a 128 KiB (131,072-byte) minimum.</li>
-          <li><strong>Minimum storage duration:</strong> the realism checks model minimum durations from the object count and average retention you enter. They do not track individual objects, so mixed-age buckets need a per-object estimate.</li>
+          <li><strong>Changing rates:</strong> for another storage class or Region, update every applicable storage, request, retrieval and tier rate, and the class minimums below.</li>
+          <li><strong>Volume tiers:</strong> applied progressively to the billable GB you enter — $0.023 to the first 50 TB, $0.022 to the next 450 TB, $0.021 above 500 TB.</li>
+          <li><strong>Minimum billable object size:</strong> Standard-IA, One Zone-IA and Glacier Instant Retrieval use a 128 KiB (131,072-byte) minimum. With an object count and minimum set, billable storage becomes objects × the larger of average size and the minimum, replacing the billable-GB field.</li>
+          <li><strong>Minimum storage duration:</strong> when average retention is shorter than the minimum you enter, storage is multiplied by minimum duration ÷ average retention. This is an approximation, not an object-by-object early-deletion calculation, so mixed-age buckets need a per-object estimate.</li>
           <li><strong>Limitations:</strong> data transfer out, lifecycle transitions, versioning overhead, and request types other than PUT and GET are excluded.</li>
-          <li><strong>Sources:</strong> <a href="https://aws.amazon.com/s3/pricing/" target="_blank" rel="noopener noreferrer">AWS S3 pricing</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html" target="_blank" rel="noopener noreferrer">storage class documentation</a>. The worked model is in the <a href="../system-design/aws-s3-pricing-model.html">AWS S3 pricing guide</a>.</li>
+          <li><strong>Sources:</strong> <a href="https://aws.amazon.com/s3/pricing/" target="_blank" rel="noopener noreferrer">AWS S3 pricing</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html" target="_blank" rel="noopener noreferrer">storage class documentation</a> and the AWS Price List API snapshot published October 15, 2026 (offer version 20261015173540), re-checked October 28, 2026. The worked model is in the <a href="../system-design/aws-s3-pricing-model.html">AWS S3 pricing guide</a>.</li>
         </ul>
         <p style="margin:16px 0 6px;font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mist);">Default rates</p>
         <div style="overflow-x:auto;">
@@ -243,7 +243,7 @@
             </tbody>
           </table>
         </div>
-        <p class="fl-desc" style="margin:8px 0 0;">Source: AWS Price List API snapshot published October 15, 2026 (offer version 20261015173540), re-checked October 28, 2026. See the <a href="../system-design/aws-s3-pricing-model.html#s3-rates">full S3 rate table</a> for storage classes and egress tiers.</p>
+        <p class="fl-desc" style="margin:8px 0 0;">Rates are list prices in US East (N. Virginia); your Region and class will differ.</p>
       </details>
 
       <section class="sec" data-support-card hidden>
