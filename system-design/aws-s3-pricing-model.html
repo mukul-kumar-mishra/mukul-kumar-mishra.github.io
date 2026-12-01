@@ -39,7 +39,7 @@
     "author":{"@type":"Person","name":"Mukul Kumar Mishra","url":"https://buildopsy.com/about.html#author-mukul"},
     "publisher":{"@type":"Organization","name":"Buildopsy","url":"https://buildopsy.com/","logo":{"@type":"ImageObject","url":"https://buildopsy.com/images/logo.png"}},
     "datePublished":"2026-10-09",
-    "dateModified":"2026-10-29",
+    "dateModified":"2026-12-01",
     "mainEntityOfPage":{"@type":"WebPage","@id":"https://buildopsy.com/system-design/aws-s3-pricing-model.html"},
     "keywords":"AWS S3 pricing, S3 billing, S3 Standard pricing, S3 storage cost, S3 request pricing, data transfer",
     "image":"https://buildopsy.com/images/articles/aws-s3-pricing-model.png"
@@ -52,15 +52,64 @@
     "mainEntity":[
       {"@type":"Question","name":"How much does 1 TiB of S3 Standard storage cost?","acceptedAnswer":{"@type":"Answer","text":"At the modeled example US East first-50-TB rate of $0.023 per billable GB-month, 1,024 billable GB costs $23.55 for a full month of storage. Requests, retrieval, transfer and other charges are extra."}},
       {"@type":"Question","name":"How much does S3 Standard storage cost per GB?","acceptedAnswer":{"@type":"Answer","text":"In US East (N. Virginia), S3 Standard lists at $0.023 per GB-month for the first 50 TB, $0.022 for the next 450 TB and $0.021 above 500 TB, per the AWS price list snapshot published October 15, 2026. Request, retrieval and transfer charges are separate."}},
-      {"@type":"Question","name":"Is there an S3 free tier?","acceptedAnswer":{"@type":"Answer","text":"The current S3 pricing page does not list a per-service monthly storage and request allowance. It states that, as of July 15, 2025, new AWS customers receive up to $200 in AWS Free Tier credits applicable to eligible services including Amazon S3, and that all Free Tier credits must be used within 12 months of account creation. The Free plan itself runs six months. A 100 GB per month data transfer out allowance remains, aggregated across AWS services and Regions except China and GovCloud."}},
-      {"@type":"Question","name":"Does S3 pricing change by Region?","acceptedAnswer":{"@type":"Answer","text":"Yes, and the storage rate is what moves. US East (N. Virginia), US West (Oregon) and Europe (Ireland) share the same Standard, Standard-IA and Glacier Instant Retrieval rates in the October 15, 2026 price list. Asia Pacific (Mumbai) is 8.7% higher on the first-tier Standard rate at $0.025, 10.4% higher on Standard-IA at $0.0138 and 25% higher on Glacier Instant Retrieval at $0.005. Request prices for those three classes are identical in all four Regions; the Glacier and Deep Archive request meters differ."}},
-      {"@type":"Question","name":"Does the Buildopsy S3 calculator include data transfer out?","acceptedAnswer":{"@type":"Answer","text":"No. It models storage, entered PUT and GET requests, and entered retrieval. Use the Cloud Egress Cost Calculator separately with the rate and allowance that apply to your account."}},
-      {"@type":"Question","name":"Why can a cheaper S3 storage class cost more overall?","acceptedAnswer":{"@type":"Answer","text":"Less-frequent classes can add minimum billable object sizes, minimum storage durations, retrieval fees, restore requests or lifecycle transition charges. Compare the expected access and retention pattern, not only the per-GB rate."}},
-      {"@type":"Question","name":"How does S3 billing work?","acceptedAnswer":{"@type":"Answer","text":"AWS bills separate meters: storage per billable GB-month, requests per thousand PUT/COPY/POST/LIST and GET calls, retrieval or early-deletion charges on colder classes, and data transfer out. Cost and Usage Reports break the charges down by usage type, operation and Region. See the representative S3 usage-type table in Section 6 for the bill-code patterns behind these meters."}},
-      {"@type":"Question","name":"How can I estimate my S3 storage cost?","acceptedAnswer":{"@type":"Answer","text":"Enter billable gigabytes, monthly request counts, and retrieval volume into an S3 cost calculator with your region's rates, and model transfer out separately — it often exceeds storage."}}
+      {"@type":"Question","name":"Is there an S3 free tier?","acceptedAnswer":{"@type":"Answer","text":"The current S3 pricing page lists no per-service monthly storage and request allowance. As of July 15, 2025, new AWS customers receive up to $200 in Free Tier credits for eligible services including Amazon S3, usable within 12 months of account creation; the Free plan runs six months."}},
+      {"@type":"Question","name":"Does S3 pricing change by Region?","acceptedAnswer":{"@type":"Answer","text":"Yes. US East, US West and Europe share the same Standard, Standard-IA and Glacier Instant Retrieval rates in the October 15, 2026 list. Asia Pacific (Mumbai) is 8.7% higher on the first-tier Standard rate at $0.025, 10.4% higher on Standard-IA and 25% higher on Glacier Instant Retrieval. Request prices for those three classes are identical in all four Regions; the Glacier and Deep Archive meters differ."}},
+      {"@type":"Question","name":"How can I estimate my S3 storage cost?","acceptedAnswer":{"@type":"Answer","text":"Enter billable gigabytes, monthly PUT and GET counts, and retrieval volume into the S3 cost calculator with your region's rates, and price transfer out separately with the Cloud Egress Cost Calculator."}},
+      {"@type":"Question","name":"At what point does Standard-IA stop being cheaper than S3 Standard?","acceptedAnswer":{"@type":"Answer","text":"On storage alone, at about 69.6 KiB per object: below that size the 128 KiB minimum billable size makes Standard-IA storage cost more than Standard for the same object. Including reads in the same month, Standard-IA stays cheaper until 98.9% of the stored bytes are read back. Both figures are Buildopsy calculations from the US East price list published October 15, 2026."}}
     ]
   }
   </script>
+  <style>
+    .s3-rates { font-size: 0.85rem; }
+    .s3-rates th { font-size: 0.66rem; letter-spacing: 0.04em; }
+    .s3-rates td { padding: 9px 11px; vertical-align: top; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .s3-rates td:first-child { font-weight: 600; }
+    .s3-rates .abbr { color: var(--mist); font-size: 0.72rem; font-weight: 400; }
+    .s3-rates .dash { color: var(--mist); }
+    .table-legend { font-family: var(--font-body); font-size: 0.72rem; line-height: 1.65; color: var(--mist); margin: 8px 0 0; }
+    #sources-modal { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(2, 6, 23, 0.72); }
+    #sources-modal[hidden] { display: none; }
+    .sources-panel { width: 100%; max-width: 720px; max-height: calc(100vh - 40px); overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+    .sources-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .sources-eyebrow { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a3e635; }
+    .sources-panel h2 { margin: 0 0 10px; font-family: var(--font-serif); font-size: 1.4rem; color: var(--heading); }
+    .sources-lead { margin: 0 0 12px; font-family: var(--font-body); font-size: 0.9rem; line-height: 1.65; color: var(--paper); }
+    .sources-panel blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid #a3e635; font-family: var(--font-serif); font-style: italic; font-size: 0.94rem; line-height: 1.6; color: var(--mist); }
+    .sources-panel h3 { margin: 16px 0 4px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); }
+    .sources-panel ul { list-style: none; margin: 0; padding: 0; }
+    .sources-panel li { padding: 6px 0; border-bottom: 1px solid var(--line); font-family: var(--font-body); font-size: 0.86rem; line-height: 1.5; }
+    .sources-panel li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sources-panel li:last-child { border-bottom: 0; }
+    .sources-panel a { color: var(--paper); text-decoration: underline; text-decoration-color: rgba(163, 230, 53, 0.55); text-underline-offset: 3px; }
+    .sources-panel a:hover { color: #a3e635; }
+    #sources-close { background: transparent; border: 1px solid var(--line); color: var(--paper); border-radius: 10px; min-width: 40px; min-height: 40px; font-size: 1.15rem; line-height: 1; cursor: pointer; }
+    @media (max-width: 480px) {
+      .sources-panel { padding: 20px 18px; }
+      .sources-panel h2 { font-size: 1.2rem; margin-bottom: 10px; }
+      .sources-lead { font-size: 0.86rem; line-height: 1.6; margin-bottom: 12px; }
+      .sources-panel blockquote { font-size: 0.9rem; line-height: 1.55; padding-left: 12px; }
+      .sources-panel h3 { margin: 14px 0 4px; }
+      .sources-panel li { font-size: 0.82rem; padding: 6px 0; }
+    }
+    @media (max-height: 760px) {
+      .sources-panel { padding: 16px 18px; }
+      .sources-panel h2 { font-size: 1.12rem; margin-bottom: 6px; }
+      .sources-lead { font-size: 0.79rem; line-height: 1.45; margin-bottom: 8px; }
+      .sources-panel blockquote { font-size: 0.8rem; line-height: 1.45; }
+      .sources-panel h3 { margin: 10px 0 2px; font-size: 0.62rem; }
+      .sources-panel li { font-size: 0.77rem; padding: 4px 0; line-height: 1.4; }
+    }
+    @media (max-height: 660px) {
+      .sources-panel { padding: 12px 14px; }
+      .sources-eyebrow { display: none; }
+      .sources-panel h2 { font-size: 1rem; margin-bottom: 4px; }
+      .sources-lead { font-size: 0.74rem; line-height: 1.4; margin-bottom: 6px; }
+      .sources-panel blockquote { font-size: 0.73rem; line-height: 1.4; padding-left: 10px; }
+      .sources-panel h3 { margin: 8px 0 2px; font-size: 0.57rem; }
+      .sources-panel li { font-size: 0.72rem; padding: 3px 0; line-height: 1.35; }
+    }
+  </style>
+  <noscript><style>#sources-modal[hidden] { display: block !important; position: static !important; background: none !important; padding: 0 !important; } #sources-modal .sources-panel { max-height: none !important; box-shadow: none !important; } #sources-open { display: none !important; }</style></noscript>
 </head>
 <body class="site">
   <header class="topbar">
@@ -88,17 +137,17 @@
       <p style="margin:0 0 22px;"><a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-family:var(--font-mono);text-decoration:none;"><i data-lucide="arrow-left"></i> Back to System Design Index</a></p>
 
       <header style="padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:30px;">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;"><span class="fl-tag">Cloud Storage Cost Model</span><span class="chip">October 2026</span><span class="chip">19 min read</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;"><span class="fl-tag">Cloud Storage Cost Model</span><span class="chip">October 2026</span><span class="chip">21 min read</span></div>
         <h1 class="page-title" style="font-family:var(--font-serif);font-weight:700;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--heading);line-height:1.25;">AWS S3 Pricing and Billing: Storage, Request Fees and Egress Costs Explained</h1>
         <p style="font-family:var(--font-serif);font-size:1.08rem;line-height:1.75;color:var(--mist);margin:14px 0 0;">I start with the storage rate because it is the easiest line to quote. Then I price requests, retrieval, transfer, object size and retention as separate meters. This worked model uses 1 TiB in S3 Standard to show what one million PUTs and ten million GETs add.</p>
-        <p class="fl-desc" style="margin-top:12px;"><strong>TL;DR:</strong> 1,024 billable GB and one million PUTs and ten million GETs produce a $32.55 modeled monthly subtotal at the example US East rates. It excludes transfer, management features, replication, tax, account credits and negotiated pricing. Rerun the inputs in the <a href="../tools/aws-s3-storage-cost-calculator.html">AWS S3 Storage Cost Calculator</a>.</p>
+        <p class="fl-desc" style="margin-top:12px;"><strong>TL;DR:</strong> 1,024 billable GB and one million PUTs and ten million GETs produce a $32.55 modeled monthly subtotal at the example US East rates, before transfer and other enabled features. Rerun the inputs in the <a href="../tools/aws-s3-storage-cost-calculator.html">AWS S3 Storage Cost Calculator</a>.</p>
         <div class="grid4" style="margin-top:24px;">
           <div class="stat" style="padding:14px;"><div class="lbl">Storage</div><div style="font-weight:700;color:var(--paper);margin-top:4px;font-size:0.9rem;">1,024 billable GB</div></div>
           <div class="stat" style="padding:14px;"><div class="lbl">Write volume</div><div style="font-weight:700;color:var(--paper);margin-top:4px;font-size:0.9rem;">1M PUTs</div></div>
           <div class="stat" style="padding:14px;"><div class="lbl">Read volume</div><div style="font-weight:700;color:var(--paper);margin-top:4px;font-size:0.9rem;">10M GETs</div></div>
           <div class="stat" style="padding:14px;"><div class="lbl">Modeled subtotal</div><div style="font-weight:700;color:var(--paper);margin-top:4px;font-size:0.9rem;">$32.55 / month</div></div>
         </div>
-        <p style="font-family:var(--font-body);font-size:0.78rem;color:var(--mist);margin:18px 0 0;">By Mukul Kumar Mishra · Data infrastructure cost model · Published October 9, 2026 · Updated October 29, 2026</p>
+        <p style="font-family:var(--font-body);font-size:0.78rem;color:var(--mist);margin:18px 0 0;">By Mukul Kumar Mishra · Data infrastructure cost model · Published October 9, 2026 · Updated December 1, 2026</p>
       </header>
 
       <p style="margin:0 0 24px;"><a class="btn btn-primary" href="../tools/aws-s3-storage-cost-calculator.html">Calculate your S3 bill</a> <span class="fl-desc" style="margin-left:10px;">Free, runs in your browser.</span></p>
@@ -108,25 +157,26 @@
       <article class="prose">
         <section id="s3-rates" style="scroll-margin-top:90px;">
           <h2>S3 Rates at a Glance</h2>
-          <p>Every rate in the first two tables is a US East (N. Virginia) list price from the AWS price list snapshot published October 15, 2026; the Deep Archive row comes from the separate list noted at the end of this section, and the four-Region table uses each Region's own index at the same version. The worked model in this article uses S3 Standard. The other classes matter because the storage rate alone misleads: Glacier Instant Retrieval stores at 17% of the Standard rate ($0.004 ÷ $0.023) and then charges $0.03 for every gigabyte read back.</p>
+          <p>Every rate in the first two tables is a US East (N. Virginia) list price from the <a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261015173540/us-east-1/index.json" target="_blank" rel="noopener noreferrer">AWS price list snapshot published October 15, 2026 (version 20261015173540)</a>; the Deep Archive row comes from the separate list noted at the end of this section, and the four-Region table uses each Region's own index at the same version. The other classes in these tables matter because the storage rate alone misleads: Glacier Instant Retrieval stores at 17% of the Standard rate ($0.004 ÷ $0.023) and then charges $0.03 for every gigabyte read back.</p>
 
           <h3>Storage: the eight classes AWS prices on the S3 page</h3>
           <div style="overflow-x:auto;">
-            <table class="claimtable">
-              <thead><tr><th>Storage class</th><th>Storage per GB-month</th><th>Retrieval per GB</th><th>Object-size rule</th><th>Minimum duration</th></tr></thead>
+            <table class="claimtable s3-rates">
+              <thead><tr><th>Class</th><th>Storage $/GB-mo</th><th>Retrieval $/GB</th><th>Object rule</th><th>Min. duration</th></tr></thead>
               <tbody>
-                <tr><td>S3 Standard</td><td>$0.023 first 50 TB; $0.022 next 450 TB; $0.021 above 500 TB</td><td>None</td><td>None</td><td>None</td></tr>
-                <tr><td>S3 Intelligent-Tiering</td><td>$0.023 / $0.022 / $0.021 Frequent Access; $0.0125 Infrequent Access; $0.004 Archive Instant Access; $0.0036 Archive Access; $0.00099 Deep Archive Access</td><td>None for standard and bulk; expedited from Archive Access bills at the expedited rate</td><td>None; objects under 128 KiB stay in Frequent Access and are not monitored</td><td>None</td></tr>
-                <tr><td>S3 Standard-IA</td><td>$0.0125</td><td>$0.01</td><td>128 KiB minimum billable</td><td>30 days</td></tr>
-                <tr><td>S3 One Zone-IA</td><td>$0.01</td><td>$0.01</td><td>128 KiB minimum billable</td><td>30 days</td></tr>
-                <tr><td>S3 Glacier Instant Retrieval</td><td>$0.004</td><td>$0.03</td><td>128 KiB minimum billable</td><td>90 days</td></tr>
-                <tr><td>S3 Glacier Flexible Retrieval</td><td>$0.0036</td><td>$0.01 standard; $0.03 expedited; bulk free</td><td>40 KiB overhead per object</td><td>90 days</td></tr>
-                <tr><td>S3 Glacier Deep Archive</td><td>$0.00099</td><td>$0.02 standard; $0.0025 bulk</td><td>40 KiB overhead per object</td><td>180 days</td></tr>
-                <tr><td>S3 Express One Zone</td><td>$0.11</td><td>$0.0006</td><td>None</td><td>None</td></tr>
+                <tr><td>Standard</td><td>$0.023 / 0.022 / 0.021</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+                <tr><td>Intelligent-Tiering</td><td>$0.023 / 0.022 / 0.021 <span class="abbr">FA</span> · $0.0125 <span class="abbr">IA</span> · $0.004 <span class="abbr">AIA</span> · $0.0036 <span class="abbr">AA</span> · $0.00099 <span class="abbr">DAA</span></td><td><span class="dash">—</span> <span class="abbr">std, bulk</span></td><td>128 KiB <span class="abbr">threshold</span></td><td><span class="dash">—</span></td></tr>
+                <tr><td>Standard-IA</td><td>$0.0125</td><td>$0.01</td><td>128 KiB</td><td>30 d</td></tr>
+                <tr><td>One Zone-IA</td><td>$0.01</td><td>$0.01</td><td>128 KiB</td><td>30 d</td></tr>
+                <tr><td>Glacier Instant Retrieval</td><td>$0.004</td><td>$0.03</td><td>128 KiB</td><td>90 d</td></tr>
+                <tr><td>Glacier Flexible Retrieval</td><td>$0.0036</td><td>$0.01 <span class="abbr">std</span> · $0.03 <span class="abbr">exp</span> · free <span class="abbr">bulk</span></td><td>40 KiB <span class="abbr">meta</span></td><td>90 d</td></tr>
+                <tr><td>Deep Archive</td><td>$0.00099</td><td>$0.02 <span class="abbr">std</span> · $0.0025 <span class="abbr">bulk</span></td><td>40 KiB <span class="abbr">meta</span></td><td>180 d</td></tr>
+                <tr><td>Express One Zone</td><td>$0.11</td><td>$0.0006</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Intelligent-Tiering bills a separate monitoring and automation charge of $0.0025 per 1,000 objects per month. Among the classes in this table, Express One Zone is the only one priced above Standard per stored GB, at 4.8 times the first-tier rate ($0.11 ÷ $0.023). Three per-GB meters sit outside the table. Reduced Redundancy is still listed in the same price list at $0.024 for the first TB and above Standard at every tier, and AWS's storage-class documentation marks it not recommended, so it is excluded here rather than ranked. S3 Vectors and S3 Files appear on the same pricing page as separate products with their own meters, not as storage classes.</p>
+          <p class="table-legend"><span class="abbr">FA</span> Frequent Access · <span class="abbr">IA</span> Infrequent Access · <span class="abbr">AIA</span> Archive Instant Access · <span class="abbr">AA</span> Archive Access · <span class="abbr">DAA</span> Deep Archive Access. Tier ladder: first 50 TB, next 450 TB, above 500 TB. 40 KiB = 8 KiB Standard and 32 KiB Glacier metadata. Expedited from Archive Access bills at the expedited rate.</p>
+          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Intelligent-Tiering bills a separate monitoring and automation charge of $0.0025 per 1,000 objects per month, and objects under 128 KiB are not monitored or charged for it. Among the classes in this table, Express One Zone is the only one priced above Standard per stored GB, at 4.8 times the first-tier rate ($0.11 ÷ $0.023). Reduced Redundancy is still listed in the same price list at $0.024 for the first TB, and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html" target="_blank" rel="noopener noreferrer">AWS's storage-class documentation</a> marks it not recommended, so it is excluded here rather than ranked. S3 Vectors and S3 Files appear on the same pricing page as separate products with their own meters, not as storage classes.</p>
 
           <h3>Requests: the price moves with the class</h3>
           <p>A PUT into Standard and a PUT into Glacier Instant Retrieval are not the same meter. The per-request rate changes by class, and for the archive classes the write path changes too.</p>
@@ -140,7 +190,7 @@
                 <tr><td>S3 One Zone-IA</td><td>$0.01</td><td>$0.001</td></tr>
                 <tr><td>S3 Glacier Instant Retrieval</td><td>$0.02</td><td>$0.01</td></tr>
                 <tr><td>S3 Glacier Flexible Retrieval</td><td>$0.03</td><td>$0.0004</td></tr>
-                <tr><td>S3 Glacier Deep Archive</td><td>$0.05, the same rate as a lifecycle transition in</td><td>$0.0004</td></tr>
+                <tr><td>S3 Glacier Deep Archive</td><td>$0.05</td><td>$0.0004</td></tr>
                 <tr><td>S3 Express One Zone</td><td>$0.00113</td><td>$0.00003</td></tr>
               </tbody>
             </table>
@@ -148,7 +198,6 @@
           <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">LIST requests are the exception: AWS charges them at the S3 Standard PUT rate on every class, so a LIST costs $0.005 per 1,000 even where a PUT costs $0.02 or $0.03. On the write meters the spread is wide enough to change a design. A PUT costs 4 times more in Glacier Instant Retrieval than in Standard ($0.02 ÷ $0.005) and a GET costs 25 times more ($0.01 ÷ $0.0004). Express One Zone inverts it: its requests are cheaper than Standard's by 4.4 times for writes and 13.3 times for reads, which is why the $0.11 storage rate is not the whole comparison. Multipart upload parts to Glacier Flexible Retrieval bill at $0.005 per 1,000, separate from the $0.03 per 1,000 object-level writes, and Deep Archive parts bill at $0.005 per 1,000 against its $0.05 object-level write.</p>
 
           <h3>How the rate moves across four Regions</h3>
-          <p>All four Regions below are published under the same price list version, so this is a like-for-like comparison rather than a snapshot mismatch.</p>
           <div style="overflow-x:auto;">
             <table class="claimtable">
               <thead><tr><th>Region</th><th>Standard first 50 TB</th><th>Standard 50–500 TB</th><th>Standard above 500 TB</th><th>Standard-IA</th><th>Glacier Instant Retrieval</th></tr></thead>
@@ -160,12 +209,12 @@
               </tbody>
             </table>
           </div>
-          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Moving the same bucket from US East to Mumbai raises the first-tier Standard rate by 8.7% ($0.025 ÷ $0.023 = 1.087), Standard-IA by 10.4% ($0.0138 ÷ $0.0125 = 1.104) and Glacier Instant Retrieval by 25% ($0.005 ÷ $0.004 = 1.25). Request prices for these three classes are identical in all four Regions: $0.005 and $0.0004 per 1,000 for Standard, $0.01 and $0.001 for Standard-IA, $0.02 and $0.01 for Glacier Instant Retrieval. The colder request meters are not identical. A Glacier Flexible Retrieval PUT is $0.03 per 1,000 in US East and US West, $0.033 in Ireland and $0.036 in Mumbai, and a Deep Archive lifecycle transition is $0.05, $0.055 and $0.07 per 1,000 in the same order. So the storage rate is the only Regional difference among the three classes in this table, not across every S3 meter. Four Regions are a sample, not a rule; check the price list for the Region you deploy in.</p>
+          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Moving the same bucket from US East to Mumbai raises the first-tier Standard rate by 8.7% ($0.025 ÷ $0.023 = 1.087), Standard-IA by 10.4% ($0.0138 ÷ $0.0125 = 1.104) and Glacier Instant Retrieval by 25% ($0.005 ÷ $0.004 = 1.25). Request prices for these three classes are identical in all four Regions; the colder request meters are not. A Glacier Flexible Retrieval PUT is $0.03 per 1,000 in US East and US West, $0.033 in Ireland and $0.036 in Mumbai, and a Deep Archive lifecycle transition is $0.05, $0.055 and $0.07 per 1,000 in the same order. So the storage rate is the only Regional difference among the three classes in this table, not across every S3 meter. Four Regions are a sample, not a rule; check the price list for the Region you deploy in.</p>
 
-          <p>At these rates, 1,024 billable GB for a full month and 1 million PUTs and 10 million GETs is $23.55 + $5.00 + $4.00 = <strong>$32.55</strong> before retrieval and transfer. <a href="../tools/aws-s3-storage-cost-calculator.html">Run your own inputs in the S3 calculator</a>. Compute meters behave differently: the <a href="aws-ec2-pricing-model.html">EC2 pricing and billing teardown</a> prices the 60-second floor, idle Elastic IPs and capacity reservations that sit outside an instance-hour.</p>
+          <p>Section 2 turns these rates into a full monthly bill. <a href="../tools/aws-s3-storage-cost-calculator.html">Run your own inputs in the S3 calculator</a>. Compute meters behave differently: the <a href="aws-ec2-pricing-model.html">EC2 pricing and billing teardown</a> prices the 60-second floor, idle Elastic IPs and capacity reservations that sit outside an instance-hour.</p>
 
           <h3>What the free tier actually covers</h3>
-          <p>The shape of this changed in 2025. AWS's S3 pricing page states that, as of July 15, 2025, new AWS customers receive up to $200 in AWS Free Tier credits applicable to eligible services including Amazon S3, and that all Free Tier credits must be used within 12 months of account creation. The Free plan itself runs for six months: AWS's Free Tier page says the account closes six months after it is opened, or when the credits run out, whichever comes first. Either way it is a credit balance rather than a permanent monthly storage and request allowance, so a bucket does not reset to free each month once the credits are spent.</p>
+          <p>AWS's S3 pricing page states that, as of July 15, 2025, new AWS customers receive up to $200 in AWS Free Tier credits applicable to eligible services including Amazon S3, and that all Free Tier credits must be used within 12 months of account creation. The Free plan itself runs for six months: AWS's Free Tier page says the account closes six months after it is opened, or when the credits run out, whichever comes first. Either way it is a credit balance rather than a permanent monthly storage and request allowance, so a bucket does not reset to free each month once the credits are spent.</p>
           <p>The one standing allowance is on transfer: 100 GB per month of data transfer out to the internet, which AWS aggregates across all AWS services and Regions except China and GovCloud. Storage, requests and retrieval are billed at the rates above from the first byte; the transfer allowance does not offset them.</p>
 
           <h3>1 TiB storage-only comparison</h3>
@@ -184,20 +233,20 @@
               </tbody>
             </table>
           </div>
-          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Each result is 1,024 × the listed rate, rounded to cents. Unrounded: $23.552, $12.80, $10.24, $4.096, $3.6864, $1.01376 and $112.64. The Standard row uses the first 50 TB tier, and the Intelligent-Tiering Frequent Access tier is identical at $0.023 and is omitted rather than repeated. The remaining rows use their flat US East storage rates, with Deep Archive from the separate Glacier Deep Archive price list cited below. This is storage only: it excludes requests, retrieval, transfer, minimum-storage-duration charges and additional billable metadata overhead. Actual bills vary by Region, storage class, object size (including the 128 KiB minimum billable size for Standard-IA, One Zone-IA and Glacier Instant Retrieval), lifecycle, access pattern and billing rules. The table ranks storage-only cost, not total workload cost; the cheapest row is not automatically the cheapest workload.</p>
-          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Storage, retrieval and request rates come from the Amazon S3 price list, version 20261015173540, published October 15, 2026 at 17:35:40Z, re-checked October 28, 2026. The Deep Archive storage rate comes from the separate Amazon S3 Glacier Deep Archive price list, version 20260911124507, published September 11, 2026. The regional table uses the same S3 version for <code>us-west-2</code>, <code>eu-west-1</code> and <code>ap-south-1</code>, all of which are published at 20261015173540, so the four columns share one snapshot date. Object-size rules, minimum storage durations, the Intelligent-Tiering monitoring charge, the LIST pricing rule and the 100 GB transfer allowance follow AWS's S3 pricing page as read on October 28, 2026; the Free plan window follows the AWS Free Tier page read the same day. Egress tiers come from the AWSDataTransfer price list, version 20260916132208, published September 16, 2026, and are summarized in the linked teardown. List prices exclude tax, credits and negotiated discounts, and vary by Region and volume.</p>
+          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Each result is 1,024 × the listed rate, rounded to cents. Unrounded: $23.552, $12.80, $10.24, $4.096, $3.6864, $1.01376 and $112.64. The Standard row uses the first 50 TB tier, and the Intelligent-Tiering Frequent Access tier is identical at $0.023 and is omitted rather than repeated. The remaining rows use their flat US East storage rates. Deep Archive storage and retrieval rates come from a separate AWS price-list snapshot, documented in Sources and Method. This is storage only: it excludes requests, retrieval, transfer, minimum-storage-duration charges and additional billable metadata overhead. Actual bills vary by Region, storage class, object size, lifecycle, access pattern and billing rules. The table ranks storage-only cost, not total workload cost.</p>
+          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Storage, retrieval and request rates come from the Amazon S3 price list, version 20261015173540, published October 15, 2026 at 17:35:40Z, re-checked October 28, 2026. The Deep Archive storage rate comes from the separate Amazon S3 Glacier Deep Archive price list, version 20260911124507, published September 11, 2026. The four columns of the regional table share that one snapshot date. Object-size rules, minimum storage durations, the Intelligent-Tiering monitoring charge, the LIST pricing rule and the 100 GB transfer allowance follow AWS's S3 pricing page as read on October 28, 2026. Egress tiers come from the AWSDataTransfer price list, version 20260916132208, published September 16, 2026, and are summarized in the linked teardown. List prices exclude tax, credits and negotiated discounts, and vary by Region and volume.</p>
         </section>
 
         <figure class="article-figure"><img loading="eager" fetchpriority="high" decoding="async" src="../images/articles/aws-s3-pricing-model.svg" alt="Worked S3 Standard estimate: $23.55 storage, $5 PUT and $4 GET requests total $32.55 before transfer and management charges" width="1200" height="680"><figcaption>Figure 1. The same inputs used by the Buildopsy S3 calculator. The $32.55 subtotal excludes transfer and other enabled features.</figcaption></figure>
 
         <section><h2>1. The Storage Rate Is Not the Bill</h2>
-          <p>S3 pricing is a sum of usage meters. AWS lists storage, requests, retrieval, transfer, management, replication, and transform and query features as separate cost components. The right question is not “What does a gigabyte cost?” It is “How many billable bytes, operations and transfers does this workload create in each class?”</p>
-          <p>The model below uses a general-purpose bucket in S3 Standard in US East (N. Virginia). Its storage input is 1 TiB, or 1,024 billable GB. The example rate is $0.023 per billable GB-month in the first 50 TB tier. Public AWS prices vary by Region, class and volume. The rate is an input, not a permanent constant.</p>
-          <div class="callout"><strong>Boundary:</strong> S3 Standard has no per-GB retrieval fee. That does not make reads free. GET requests are billed by request count, then data leaving S3 can add a separate transfer charge.</div>
+          <p>S3 pricing is a sum of usage meters: billable bytes per storage class, requests per thousand, gigabytes retrieved and gigabytes transferred out. A per-gigabyte rate covers only the first of those, so the bill tracks the workload's object sizes, request counts and reads rather than the listed rate alone.</p>
+          <p>The model below uses a general-purpose bucket in S3 Standard in US East (N. Virginia) at the example rates in the tables above.</p>
+          <div class="callout"><strong>Boundary:</strong> S3 Standard has no per-GB retrieval fee, but reads are not free: GET requests bill by count, and data leaving S3 adds a transfer charge.</div>
         </section>
 
         <section><h2>2. Rebuild the $32.55 Worked Model</h2>
-          <p>The existing <a href="../tools/aws-s3-storage-cost-calculator.html">S3 pricing calculator</a> starts with stored volume, PUT count, GET count and retrieval. At the example rates, the arithmetic is:</p>
+          <p>The S3 calculator starts with stored volume, PUT count, GET count and retrieval. At the example rates, the arithmetic is:</p>
           <table class="claimtable">
             <thead><tr><th>Line item</th><th>Calculation</th><th>Modeled charge</th></tr></thead>
             <tbody>
@@ -208,34 +257,102 @@
               <tr><td><strong>Modeled subtotal</strong></td><td>Storage + requests + retrieval</td><td><strong>$32.55</strong></td></tr>
             </tbody>
           </table>
-          <p>Storage uses $0.023 per billable GB-month for the first 50 TB volume tier. The request inputs use the tool's editable US East example rates. The example is deliberately 1,024 billable GB, not 1,000 decimal gigabytes. AWS's S3 billing FAQ demonstrates the binary conversion from 4 GB to 4,294,967,296 bytes.</p>
-          <p>At these inputs, requests contribute $9.00. That is about 28 percent of the subtotal before any data leaves the bucket. Raising GET volume from 10 million to 100 million adds $36.00 at the same example rate. The 1 TiB storage line remains $23.55. Requests now contribute $45.00, almost twice the storage line. This is how a request-heavy workload can outgrow the number everyone quotes per gigabyte.</p>
-          <p>The model prices request counts, not payload size. One GET of a large object and one GET of a small object are each one request for this line item. Their transfer and storage consequences differ. So does a workload that repeatedly lists millions of keys. Browsing S3 in the console can also create billable GET, LIST and other requests.</p>
+          <p>The request inputs use the tool's editable US East example rates. The example is deliberately 1,024 billable GB, not 1,000 decimal gigabytes; <a href="https://aws.amazon.com/s3/faqs/" target="_blank" rel="noopener noreferrer">AWS's S3 billing FAQ</a> demonstrates the binary conversion from 4 GB to 4,294,967,296 bytes.</p>
+          <p>At these inputs requests contribute $9.00, about 28 percent of the subtotal before any data leaves the bucket. Raising GET volume to 100 million adds $36.00 at the same rate: requests then contribute $45.00 against a storage line that stays at $23.55 because stored volume never moved past 1,024 GB.</p>
+          <p>The model prices request counts, not payload size: one GET of a large object and one of a small object are the same charge with different storage and transfer consequences. Listing millions of keys, or console browsing that fires GET and LIST calls, adds its own request lines.</p>
         </section>
 
         <section><h2>3. Object Size Can Reverse the Storage-Class Choice</h2>
-          <p>S3 Standard has no minimum billable object size. Standard-IA and One Zone-IA bill at least 128 KiB per object and impose a 30-day minimum duration. Glacier Instant Retrieval has a 128 KiB minimum and a 90-day minimum. Glacier Flexible Retrieval has a 90-day minimum. Deep Archive has a 180-day minimum. Both archive classes add 40 KiB of metadata per object: 8 KiB billed at S3 Standard rates and 32 KiB billed at the applicable Glacier rate. These details matter when a pipeline creates millions of small records.</p>
+          <p>The object-size and duration rules in the columns above and the figure below apply per object rather than per gigabyte, so a pipeline creating millions of small records meets them together. The archive classes also add 40 KiB of metadata per object — 8 KiB at Standard rates and 32 KiB at the applicable Glacier rate.</p>
           <figure class="article-figure"><img loading="lazy" decoding="async" src="../images/articles/aws-s3-object-size-minimums.svg" alt="S3 Standard bills a 1 KiB object as 1 KiB. Standard-IA, One Zone-IA and Glacier Instant Retrieval bill 128 KiB, with 30- or 90-day minimums. Glacier Flexible, Deep Archive add 40 KiB metadata with 90-, and 180-day minimums." width="1200" height="680"><figcaption>Figure 2. Documented object-size and retention minimums. The diagram is not a complete class bill.</figcaption></figure>
-          <p>For a 1 KiB object in Standard-IA, the 128 KiB floor represents 128 times the payload in billable storage units before the 30-day duration rule. A class can still win when data stays long enough and is read rarely. It can lose when a job writes tiny objects, transitions each one, then deletes or overwrites them early.</p>
-          <p>Intelligent-Tiering has a different constraint. Objects under 128 KiB are not monitored for automatic tiering and remain in Frequent Access. For Glacier Flexible Retrieval or Deep Archive, each archived object also carries the documented metadata overhead. Count objects and transitions, not only terabytes.</p>
+          <p>A class can still win when data stays long enough and is read rarely, and lose when a job writes tiny objects, transitions each one, then deletes or overwrites them early.</p>
+
+          <h3 id="s3-break-even" style="scroll-margin-top:90px;">Two break-even points computed from the October 15 price list</h3>
+          <p>The tables above publish rates, not where one class stops being cheaper. Both numbers below come from the same US East offer file — <a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261015173540/us-east-1/index.json" target="_blank" rel="noopener noreferrer">Amazon S3 price list, version 20261015173540</a> — so every input is on the page.</p>
+
+          <p><strong>The first break-even is an object size.</strong> Below 128 KiB, Standard-IA bills 131,072 bytes whether the object holds 4 KiB or 100 KiB, while S3 Standard bills the bytes actually stored. Setting the two storage charges equal for an object of <em>s</em> bytes, <code>s × $0.023 = 131,072 × class rate</code>, gives the break-even size:</p>
+          <div style="overflow-x:auto;">
+            <table class="claimtable">
+              <thead><tr><th>Storage class</th><th>Storage rate per GB-month</th><th>Break-even object size</th></tr></thead>
+              <tbody>
+                <tr><td>S3 Standard-IA</td><td>$0.0125</td><td>131,072 × $0.0125 ÷ $0.023 = 71,235 bytes, about 69.6 KiB</td></tr>
+                <tr><td>S3 One Zone-IA</td><td>$0.01</td><td>131,072 × $0.01 ÷ $0.023 = 56,988 bytes, about 55.7 KiB</td></tr>
+                <tr><td>S3 Glacier Instant Retrieval</td><td>$0.004</td><td>131,072 × $0.004 ÷ $0.023 = 22,795 bytes, about 22.3 KiB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Buildopsy arithmetic on the storage rates in the table above, solved in bytes. Below its break-even size a class costs more than Standard on storage alone — a 4 KiB object in Standard-IA pays 17.4 times the Standard storage charge (131,072 × $0.0125 ÷ (4,096 × $0.023) = 17.4), before a retrieval fee or a higher GET rate is added.</p>
+
+          <p><strong>The second break-even is a read fraction.</strong> Above the floor the rate advantage is real; the open question is how much the retrieval fee eats. Take 1,000 objects of 1 MiB each, which is 1,048,576,000 bytes or 0.9765625 billable GB. Store them for a full month and let <em>r</em> be the fraction of those stored bytes read back, each read billed as one full-object GET. The month costs the same in either class when:</p>
+          <div style="overflow-x:auto;">
+            <table class="claimtable">
+              <thead><tr><th>Monthly line</th><th>S3 Standard</th><th>S3 Standard-IA</th></tr></thead>
+              <tbody>
+                <tr><td>Storage on 0.9765625 GB</td><td>0.9765625 × $0.023 = $0.0224609</td><td>0.9765625 × $0.0125 = $0.0122070</td></tr>
+                <tr><td>Retrieval on the bytes read</td><td>None</td><td>0.9765625 × <em>r</em> × $0.01 = $0.0097656<em>r</em></td></tr>
+                <tr><td>GET requests, 1,000 × <em>r</em></td><td>÷ 1,000 × $0.0004 = $0.0004<em>r</em></td><td>÷ 1,000 × $0.001 = $0.001<em>r</em></td></tr>
+                <tr><td><strong>Total</strong></td><td><strong>$0.0224609 + $0.0004<em>r</em></strong></td><td><strong>$0.0122070 + $0.0107656<em>r</em></strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Equating the two totals gives <em>r</em> = $0.0102539 ÷ $0.0103656 = <strong>0.989</strong>: Standard-IA stays cheaper than Standard until <strong>98.9%</strong> of the stored bytes are read back in the same month, and Standard wins only above that, by $0.000112 across all 1,000 objects at a full read. The margin is that thin because the $0.01 per GB retrieval fee recovers 95.2% of the $0.0105 per GB storage saving on its own, and the 2.5-times higher GET rate closes the remainder. Over that same month Glacier Instant Retrieval gives <strong>47.7%</strong>, a window shorter than the class's own 90-day minimum. Its storage saving over Standard is the larger of the two at $0.019 per GB, but it charges $0.03 for every gigabyte retrieved and $0.01 per 1,000 GETs. The 90-day comparison holds both classes for the same 90 days, allows at most one full read of the dataset in that window, and counts storage and read charges only — transfer excluded. The saving accrues three times while the read charges do not repeat, so Glacier Instant Retrieval stays cheaper at every read fraction up to and including one full pass, and nothing here covers a longer hold or a second pass.</p>
+          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">These totals cover storage and reads for a month already underway; writing the objects adds a one-time difference, because a PUT into Standard-IA costs $0.01 per 1,000 against $0.005 in Standard. Charged in the same month it holds, the break-even falls to 50.7% of bytes read; spread across twelve months of storage it moves only to 94.9%. Method: the versioned US East rates linked above, first 50 TB Standard tier, storage in binary GB as AWS bills it. Both break-evens assume the applicable minimum storage duration is satisfied — 30 days for the two IA classes, 90 days for Glacier Instant Retrieval — together with one full-object GET per read and no early deletion or lifecycle transition charges. Data transfer out is excluded because it is priced per gigabyte at the same rate whichever class holds the data, so it cancels out of the comparison.</p>
+
+          <h3 id="s3-calc-run" style="scroll-margin-top:90px;">Running the break-evens through the calculator</h3>
+          <p>The break-evens above are algebra; this run executes the same arithmetic inside the <a href="../tools/aws-s3-storage-cost-calculator.html">Buildopsy S3 calculator</a>. Inputs: one million objects of each size, storage only, retention at or above every applicable minimum, no reads. Standard enters billable gigabytes directly; the two 128 KiB classes take the object count, the average size and the minimum, and the tool substitutes the floor itself. The output is modeled cost at the October 15 list rates, not an AWS bill.</p>
+          <div style="overflow-x:auto;">
+            <table class="claimtable">
+              <thead><tr><th>Object size</th><th>S3 Standard: billable GB → cost</th><th>S3 Standard-IA: billable GB → cost</th><th>Glacier Instant Retrieval: billable GB → cost</th></tr></thead>
+              <tbody>
+                <tr><td>4 KiB</td><td>3.81 → $0.09</td><td>122.07 → $1.53</td><td>122.07 → $0.49</td></tr>
+                <tr><td>32 KiB</td><td>30.52 → $0.70</td><td>122.07 → $1.53</td><td>122.07 → $0.49</td></tr>
+                <tr><td>64 KiB</td><td>61.04 → $1.40</td><td>122.07 → $1.53</td><td>122.07 → $0.49</td></tr>
+                <tr><td>128 KiB</td><td>122.07 → $2.81</td><td>122.07 → $1.53</td><td>122.07 → $0.49</td></tr>
+                <tr><td>1 MiB</td><td>976.56 → $22.46</td><td>976.56 → $12.21</td><td>976.56 → $3.91</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Each cell is billable gigabytes → modeled monthly storage cost, rounded to cents from the calculator's own output. The crossovers bracket the break-evens above: Standard-IA first wins between 64 KiB and 128 KiB, where the table above puts 69.6 KiB, and Glacier Instant Retrieval first wins between 4 KiB and 32 KiB, where it puts 22.3 KiB.</p>
+
+          <p>Two further runs change one input at a time on the same million 1 MiB objects. Retention against Glacier Instant Retrieval's 90-day minimum: entering 30 days returns a 3.00× duration factor and $11.72 of storage — $3.91 for the month, $7.81 for the two remaining months of the 90-day minimum — entering 90 or 180 days returns 1.00× and $3.91, and entering 0 leaves the rule untriggered at $3.91. An empty field is not the same as zero: clearing retention restores the 30-day default, which against the 90-day minimum still returns 3.00×. Retrieval adds 500,000 GETs and 488.28 GB retrieved at half a pass, or 1,000,000 GETs and 976.56 GB at a full pass, each read billed as one full-object GET:</p>
+          <div style="overflow-x:auto;">
+            <table class="claimtable">
+              <thead><tr><th>Share of stored bytes read</th><th>S3 Standard</th><th>S3 Standard-IA</th><th>Glacier Instant Retrieval</th></tr></thead>
+              <tbody>
+                <tr><td>50%</td><td>$22.66</td><td>$17.59</td><td>$23.55</td></tr>
+                <tr><td>100%</td><td>$22.86</td><td>$22.97</td><td>$43.20</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Modeled monthly totals from the same run: storage and GET requests and retrieval at the rates above, transfer excluded. The rows reproduce both break-evens inside the tool. At half a pass Standard-IA is $5.07 cheaper than Standard while Glacier Instant Retrieval is $0.89 dearer, which puts it just past the 47.7% crossing. At a full pass Standard-IA sits $0.11 above Standard, the $0.000112 margin in the table above scaled to a million objects.</p>
         </section>
 
         <section><h2>4. A GET Request and a Retrieval Fee Are Different Meters</h2>
-          <p>Every class has request pricing. Some less-frequent and archive classes add per-GB retrieval pricing. Standard-IA, One Zone-IA and Glacier Instant Retrieval charge retrieval when data is read. Intelligent-Tiering has no retrieval fee for its standard and bulk retrieval paths, though its monitoring charge and optional accelerated archive retrieval have separate rules.</p>
-          <p>Restoring an object from Glacier Flexible Retrieval or Deep Archive is not the same as a normal Standard GET. A restore creates a temporary accessible copy for a chosen period. During that window, storage can be billed for both the archive and the restored Standard copy. The archive still has its minimum-duration rules.</p>
+          <p>Every class has request pricing. Standard-IA, One Zone-IA and Glacier Instant Retrieval additionally charge per GB retrieved when data is read. Intelligent-Tiering has no retrieval fee for its standard and bulk retrieval paths, though its monitoring charge and optional accelerated archive retrieval have separate rules.</p>
+          <p>Restoring an object from Glacier Flexible Retrieval or Deep Archive is not the same as a normal Standard GET. A restore creates a temporary accessible copy for a chosen period; during that window, storage bills for both the archive and the restored Standard copy, and the archive's minimum-duration rules still apply.</p>
           <p>Lifecycle is a request stream too. A rule that moves ten million objects can generate per-object transition requests. If objects are then expired before a class minimum has elapsed, the remaining minimum-duration charge can still apply.</p>
         </section>
 
         <section><h2>5. Transfer, Versioning and Features Sit Outside the Base</h2>
-          <p>Data transfer is a separate line. AWS lists a first 100 GB per month internet-transfer allowance aggregated across AWS services and Regions, with China and GovCloud exceptions. Same-Region transfers between S3 and AWS services and transfers to CloudFront have stated exceptions. Cross-Region transfer, transfer acceleration and internet egress follow their own pricing. The transfer side gets its own teardown: <a href="cdn-egress-pricing-model.html">the $0.09 toll</a>.</p>
+          <p>Data transfer is a separate line. Same-Region transfers between S3 and AWS services and transfers to CloudFront have stated exceptions. Cross-Region transfer, transfer acceleration and internet egress follow their own pricing. The transfer side gets its own teardown: <a href="cdn-egress-pricing-model.html">the $0.09 toll</a>.</p>
           <p>This is why the S3 tool leaves transfer out. Use the <a href="../tools/cloud-egress-cost-calculator.html">Cloud Egress Cost Calculator</a> with the applicable billable volume and rate. Do not subtract a free allowance twice if other services in the account already used it.</p>
           <p>Versioning changes retention. An overwrite creates a new full object version. The older version stays billable until a noncurrent-version lifecycle rule expires it or a version-specific permanent delete removes it. In a versioned bucket, a current-version expiration rule generally adds a delete marker rather than removing older versions. Cross-Region Replication creates destination storage and request and transfer charges. S3 Inventory, Storage Lens, Object Tagging, Intelligent-Tiering monitoring, S3 Select, S3 Tables and S3 Vectors add distinct cost dimensions. They are outside the $32.55 example.</p>
         </section>
 
+        <section class="sec" data-support-card hidden>
+          <div class="support-card">
+            <div class="support-card-copy">
+              <h2>Found this analysis useful?</h2>
+              <p class="fl-desc">Buildopsy is currently ad-free. If this source-linked case study helped you understand a system or failure, an optional coffee helps fund research and future analysis. It never changes coverage or conclusions.</p>
+            </div>
+            <a class="support-bmac-link" data-support-link href="https://buymeacoffee.com/buildopsy" target="_blank" rel="noopener noreferrer" aria-label="Support Buildopsy on Buy Me a Coffee"><img data-support-image alt="Buy me a coffee" width="217" height="48" src="../images/buymeacoffee-button-yellow.png"></a>
+          </div>
+        </section>
+
         <section><h2>6. Reconcile the Model With the Bill</h2>
-          <p>Use AWS Cost and Usage Reports for billed cost. S3 usage reports can break activity out by operation, usage type, Region, resource, request count and transfer volume. AWS lets you aggregate its S3 usage report hourly, daily or monthly. That is the bridge from application telemetry to the invoice.</p>
+          <p>Use AWS Cost and Usage Reports for billed cost. S3 usage reports can break activity out by operation, usage type, Region, resource, request count and transfer volume. AWS lets you aggregate its S3 usage report hourly, daily or monthly.</p>
           <h3 id="s3-billing-usage-types" style="scroll-margin-top:90px;">Representative S3 usage types in a bill</h3>
-          <p>These are representative patterns, not a complete or universal mapping. Usage-type labels can vary by Region, storage class, operation and billing configuration. A bucket only incurs the rows its class and usage trigger.</p>
+          <p>These are representative patterns, not a complete mapping: labels vary by Region, storage class, operation and billing configuration, and a bucket only incurs the rows its class and usage trigger.</p>
           <div style="overflow-x:auto;">
             <table class="claimtable">
               <thead><tr><th>Usage-type pattern</th><th>Charge</th><th>Meter to reconcile</th></tr></thead>
@@ -245,60 +362,75 @@
                 <tr><td><code>Requests-Tier2</code></td><td>GET and other applicable requests</td><td>Request count per 1,000; Standard GET has no per-GB retrieval fee, while colder classes can add retrieval.</td></tr>
                 <tr><td><code>Retrieval-SIA</code> / <code>Retrieval-GIR</code></td><td>Standard-IA and Glacier Instant Retrieval retrieval</td><td>Retrieved GB at the class rate; does not apply to S3 Standard.</td></tr>
                 <tr><td><code>DataTransfer-Out-Bytes</code></td><td>Internet data transfer out</td><td>Billable GB leaving S3, after applicable free allowances and tiers.</td></tr>
-                <tr><td><code>EarlyDelete-*</code></td><td>Minimum-storage-duration charges</td><td>Prorated GB-hours when an object leaves a class before its 30-, 90- or 180-day minimum.</td></tr>
+                <tr><td><code>EarlyDelete-SIA</code> / <code>EarlyDelete-GIR</code> / <code>EarlyDelete-GDA</code></td><td>Minimum-storage-duration charges</td><td>Prorated GB-hours when an object leaves a class before its 30-, 90- or 180-day minimum.</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Patterns follow AWS's <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report-understand.html" target="_blank" rel="noopener noreferrer">S3 billing and usage-report documentation</a>. The list is illustrative; use the usage types in your own bill and the rates for your Region and class.</p>
-          <p>For a data pipeline, retain four separate counters: average billable bytes by storage class, request counts by operation, bytes retrieved from charged classes and bytes transferred by destination. Add object counts for Intelligent-Tiering and archive workloads. Keep lifecycle transitions and retained noncurrent versions visible. A single “bucket size” metric cannot explain every line.</p>
-          <p>The Buildopsy calculator models storage, PUT requests, GET requests and entered retrieval. It accepts one editable rate for each line, then applies volume tiers, a minimum billable object size and a minimum storage duration in its realism checks when you supply an object count or a retention period. It does not choose a class, inspect an AWS bill, or add transfer. Enter your Region's rates, then model the omitted line items separately. For an account-specific estimate, use the <a href="https://calculator.aws/" target="_blank" rel="noopener noreferrer">AWS Pricing Calculator</a>.</p>
+          <p class="muted" style="font-family:var(--font-body);font-size:0.8rem;line-height:1.7;">Patterns follow AWS's <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report-understand.html" target="_blank" rel="noopener noreferrer">S3 billing and usage-report documentation</a>; use the usage types in your own bill and the rates for your Region and class.</p>
+          <p>For a data pipeline, retain four separate counters: average billable bytes by storage class, request counts by operation, bytes retrieved from charged classes and bytes transferred by destination. Keep lifecycle transitions and retained noncurrent versions visible. A single “bucket size” metric cannot explain every line.</p>
+          <p>The calculator prices storage, PUTs, GETs and entered retrieval, with editable rates and automatic volume tiers.</p>
+          <ul>
+            <li><strong>Object minimum:</strong> enter an object count and a minimum size — 128 KiB for Standard-IA, One Zone-IA and Glacier Instant Retrieval — and billable GB becomes objects × max(average size, minimum), noted “after the per-object minimum”.</li>
+            <li><strong>Minimum duration:</strong> a retention below the class minimum (30, 90 or 180 days) multiplies storage by minimum ÷ retention, noted “charged up to the minimum duration”.</li>
+          </ul>
+          <p>When the duration rule fires, the result label reads “Estimated charge for this retention”, since the figure then includes the early-deletion remainder. With the defaults — 1,024 GB, no object minimum, 30-day retention against a 30-day minimum — neither rule fires; the break-even run shows both in use.</p>
+          <p>It does not choose a class, model lifecycles or restores, add transfer, or read an AWS bill. For account-specific figures, use the <a href="https://calculator.aws/" target="_blank" rel="noopener noreferrer">AWS Pricing Calculator</a>.</p>
         </section>
 
         <section><h2>7. The Verdict: Price the Access Pattern</h2>
-          <p>The storage-class rate is a useful lower bound, not a workload estimate. A small-object archive can pay for unused minimum bytes. A hot bucket can pay more for operations or transfer than for storage. A versioned bucket can retain every overwritten byte until lifecycle rules remove it.</p>
-          <p>Start with the workload shape: object-size distribution, change rate, reads per object, retrieval volume, retention period and destination. Price each meter against the actual Region and class. Run the first four meters through the <a href="../tools/aws-s3-storage-cost-calculator.html">S3 calculator</a>, add transfer separately and reconcile the result against CUR line items. The bill hides in the boundary between stored bytes and the work required to use them.</p>
+          <p>The storage-class rate prices one meter of the bill. A small-object archive can pay for unused minimum bytes. A hot bucket can pay more for operations or transfer than for storage.</p>
+          <p>List the workload's object-size distribution, change rate, reads per object, retrieval volume, retention period and destination, then price each meter against the actual Region and class. Run the first four meters through the <a href="../tools/aws-s3-storage-cost-calculator.html">S3 calculator</a>, add transfer separately and reconcile the result against CUR line items.</p>
           <p>For a disclosed data-lake architecture with an explicit modeled bill, see <a href="notion-data-lake-cost-postmortem.html">Notion's 200 Billion Blocks and the Warehouse Bill Behind a Blank Page</a>.</p>
         </section>
 
-        <section><h2>Frequently Asked Questions</h2>
+        <section>
+          <div style="padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);">
+            <details>
+              <summary style="cursor:pointer;font-family:var(--font-body);font-size:0.88rem;font-weight:700;color:var(--paper);">Frequently Asked Questions</summary>
+              <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Frequently Asked Questions</h2>
           <h3>How much does 1 TiB of S3 Standard storage cost?</h3>
           <p>At the modeled example US East first-50-TB rate of $0.023 per billable GB-month, 1,024 billable GB costs $23.55 for a full month of storage. Requests, retrieval, transfer and other charges are extra.</p>
           <h3>How much does S3 Standard storage cost per GB?</h3>
           <p>In US East (N. Virginia), S3 Standard lists at $0.023 per GB-month for the first 50 TB, $0.022 for the next 450 TB and $0.021 above 500 TB, per the AWS price list snapshot published October 15, 2026. Request, retrieval and transfer charges are separate.</p>
           <h3>Is there an S3 free tier?</h3>
-          <p>The current S3 pricing page does not list a per-service monthly storage and request allowance. It states that, as of July 15, 2025, new AWS customers receive up to $200 in AWS Free Tier credits applicable to eligible services including Amazon S3, and that all Free Tier credits must be used within 12 months of account creation. The Free plan itself runs six months. A 100 GB per month data transfer out allowance remains, aggregated across AWS services and Regions except China and GovCloud.</p>
+          <p>The current S3 pricing page lists no per-service monthly storage and request allowance. As of July 15, 2025, new AWS customers receive up to $200 in Free Tier credits for eligible services including Amazon S3, usable within 12 months of account creation; the Free plan runs six months.</p>
           <h3>Does S3 pricing change by Region?</h3>
-          <p>Yes, and the storage rate is what moves. US East (N. Virginia), US West (Oregon) and Europe (Ireland) share the same Standard, Standard-IA and Glacier Instant Retrieval rates in the October 15, 2026 price list. Asia Pacific (Mumbai) is 8.7% higher on the first-tier Standard rate at $0.025, 10.4% higher on Standard-IA at $0.0138 and 25% higher on Glacier Instant Retrieval at $0.005. Request prices for those three classes are identical in all four Regions; the Glacier and Deep Archive request meters differ.</p>
-          <h3>Does the Buildopsy S3 calculator include data transfer out?</h3>
-          <p>No. It models storage, entered PUT and GET requests, and entered retrieval. Use the Cloud Egress Cost Calculator separately with the rate and allowance that apply to your account.</p>
-          <h3>Why can a cheaper S3 storage class cost more overall?</h3>
-          <p>Less-frequent classes can add minimum billable object sizes, minimum storage durations, retrieval fees, restore requests or lifecycle transition charges. Compare the expected access and retention pattern, not only the per-GB rate.</p>
-          <h3>How does S3 billing work?</h3>
-          <p>AWS bills separate meters: storage per billable GB-month, requests per thousand PUT/COPY/POST/LIST and GET calls, retrieval or early-deletion charges on colder classes, and data transfer out. <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-billing-reports.html" target="_blank" rel="noopener noreferrer">Cost and Usage Reports</a> break the charges down by usage type, operation and Region. See the <a href="#s3-billing-usage-types">representative S3 usage-type table</a> for the bill-code patterns behind these meters.</p>
+          <p>Yes. US East, US West and Europe share the same Standard, Standard-IA and Glacier Instant Retrieval rates in the October 15, 2026 list. Asia Pacific (Mumbai) is 8.7% higher on the first-tier Standard rate at $0.025, 10.4% higher on Standard-IA and 25% higher on Glacier Instant Retrieval. Request prices for those three classes are identical in all four Regions; the Glacier and Deep Archive meters differ.</p>
           <h3>How can I estimate my S3 storage cost?</h3>
-          <p>Enter billable gigabytes, monthly PUT and GET counts, and retrieval volume into the <a href="../tools/aws-s3-storage-cost-calculator.html">S3 cost calculator</a> with your region's rates. Model transfer out separately — it often exceeds storage.</p>
+          <p>Enter billable gigabytes, monthly PUT and GET counts, and retrieval volume into the <a href="../tools/aws-s3-storage-cost-calculator.html">S3 cost calculator</a> with your region's rates, and price transfer out separately with the <a href="../tools/cloud-egress-cost-calculator.html">Cloud Egress Cost Calculator</a>.</p>
+          <h3 id="s3-ia-breakeven" style="scroll-margin-top:90px;">At what point does Standard-IA stop being cheaper than S3 Standard?</h3>
+          <p>On storage alone, at about 69.6 KiB per object: below that size the 128 KiB minimum billable size makes Standard-IA storage cost more than Standard for the same object. Including reads in the same month, Standard-IA stays cheaper until 98.9% of the stored bytes are read back. Both figures are Buildopsy calculations from the US East price list published October 15, 2026.</p>
+            </details>
+          </div>
         </section>
 
-        <section><h2>Sources and Method</h2>
-          <p class="muted" style="font-family:var(--font-body);font-size:0.88rem;line-height:1.7;">The rate tables above combine the Amazon S3 price list, version 20261015173540 (published 2026-10-15 at 17:35:40Z, re-checked 2026-10-28), with the separate Amazon S3 Glacier Deep Archive price list, version 20260911124507 (published 2026-09-11), for the Deep Archive row. That S3 snapshot lists S3 Standard storage at $0.023/GB-month for the first 50 TB, PUT/COPY/POST/LIST at $0.005 per 1,000 requests, and GET/other requests at $0.004 per 10,000, equivalent to $0.0004 per 1,000. The same version supplies the per-class request rates, and the four-Region table is built from each Region's own index at that version rather than from a multiplier applied to US East. Free Tier terms and the 100 GB transfer allowance were read from AWS's S3 pricing page and AWS Free Tier page on 2026-10-28. Egress tiers come from the AWSDataTransfer price list, version 20260916132208 (published 2026-09-16), as summarized in the linked teardown. AWS prices vary by Region, class, volume tier and enabled feature. The examples are estimates, not a customer invoice. AWS's live price page and billing documentation control for real budgets.</p>
-          <ul style="font-family:var(--font-body);font-size:0.88rem;line-height:1.7;">
-            <li><a href="https://aws.amazon.com/s3/pricing/" target="_blank" rel="noopener noreferrer">AWS: Amazon S3 pricing</a></li>
-            <li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261015173540/us-east-1/index.json" target="_blank" rel="noopener noreferrer">AWS Price List API: Amazon S3, version 20261015173540 for US East (N. Virginia), published 2026-10-15T17:35:40Z</a></li>
-            <li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261015173540/us-west-2/index.json" target="_blank" rel="noopener noreferrer">AWS Price List API: Amazon S3, version 20261015173540 for US West (Oregon)</a></li>
-            <li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261015173540/eu-west-1/index.json" target="_blank" rel="noopener noreferrer">AWS Price List API: Amazon S3, version 20261015173540 for Europe (Ireland)</a></li>
-            <li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261015173540/ap-south-1/index.json" target="_blank" rel="noopener noreferrer">AWS Price List API: Amazon S3, version 20261015173540 for Asia Pacific (Mumbai)</a></li>
-            <li><a href="https://aws.amazon.com/free/" target="_blank" rel="noopener noreferrer">AWS: Free Tier terms, including the credit model effective July 15, 2025</a></li>
-            <li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3GlacierDeepArchive/20260911124507/us-east-1/index.json" target="_blank" rel="noopener noreferrer">AWS Price List API: Amazon S3 Glacier Deep Archive, version 20260911124507 for US East (N. Virginia), published 2026-09-11T12:45:07Z</a></li>
-            <li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/20260916132208/us-east-1/index.json" target="_blank" rel="noopener noreferrer">AWS Price List API: AWSDataTransfer, version 20260916132208 for US East (N. Virginia), published 2026-09-16T13:22:08Z</a></li>
-            <li><a href="https://www.devzero.io/blog/aws-s3-pricing" target="_blank" rel="noopener noreferrer">DevZero: US East rates fetched from the AWS Price List API (updated September 28, 2026)</a></li>
-            <li><a href="https://aws.amazon.com/s3/faqs/" target="_blank" rel="noopener noreferrer">AWS: S3 billing FAQ and binary storage-unit example</a></li>
-            <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-billing-reports.html" target="_blank" rel="noopener noreferrer">AWS: Billing reports for Amazon S3</a></li>
-            <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report.html" target="_blank" rel="noopener noreferrer">AWS: Usage reports for Amazon S3</a></li><li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/aws-usage-report-understand.html" target="_blank" rel="noopener noreferrer">AWS: Understanding your AWS billing and usage reports for Amazon S3</a></li><li><a href="cdn-egress-pricing-model.html">Buildopsy: CDN egress pricing — the transfer side of the same bill</a></li>
-            <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html" target="_blank" rel="noopener noreferrer">AWS: Understanding S3 storage classes</a></li>
-            <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html" target="_blank" rel="noopener noreferrer">AWS: How S3 Versioning works</a></li>
-            <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html" target="_blank" rel="noopener noreferrer">AWS: Minimum storage duration charges</a></li>
-          </ul>
+        <section>
+          <p style="margin:28px 0 44px;"><button type="button" id="sources-open" aria-haspopup="dialog" aria-controls="sources-modal" style="cursor:pointer;font-family:var(--font-mono);font-size:0.82rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--paper);">Sources and method</button></p>
         </section>
+
+        <div id="sources-modal" role="dialog" aria-modal="true" aria-labelledby="sources-modal-title" hidden>
+          <div class="sources-panel">
+            <div class="sources-head">
+              <span class="sources-eyebrow">Method</span>
+              <button type="button" id="sources-close" aria-label="Close sources and method">×</button>
+            </div>
+            <h2 id="sources-modal-title">Sources and Method</h2>
+            <p class="sources-lead">The tables combine the S3 price list, version 20261015173540 (October 15, 2026, re-checked October 28), with the Glacier Deep Archive list, version 20260911124507. Regional columns use each Region's own index at that version; the US East path below takes <code>us-west-2</code>, <code>eu-west-1</code> or <code>ap-south-1</code>. Free Tier terms were read October 28.</p>
+            <blockquote>Every figure is a list-price estimate, not an invoice. Tax, credits and negotiated discounts are excluded; AWS's live price page controls.</blockquote>
+            <h3>Primary sources</h3>
+            <ul>
+              <li><a href="https://aws.amazon.com/s3/pricing/" target="_blank" rel="noopener noreferrer">AWS: Amazon S3 pricing</a></li>
+              <li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261015173540/us-east-1/index.json" target="_blank" rel="noopener noreferrer">AWS Price List API: Amazon S3, version 20261015173540, US East (N. Virginia)</a></li>
+              <li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3GlacierDeepArchive/20260911124507/us-east-1/index.json" target="_blank" rel="noopener noreferrer">AWS Price List API: Glacier Deep Archive, version 20260911124507, US East (N. Virginia)</a></li>
+              <li><a href="https://aws.amazon.com/free/" target="_blank" rel="noopener noreferrer">AWS: Free Tier terms, credit model effective July 15, 2025</a></li>
+            </ul>
+            <h3>Further reading</h3>
+            <ul>
+              <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html" target="_blank" rel="noopener noreferrer">AWS: How S3 Versioning works</a></li>
+              <li><a href="cdn-egress-pricing-model.html">Buildopsy: CDN egress pricing — the transfer side of the same bill</a></li>
+            </ul>
+          </div>
+        </div>
       </article>
 
     <section class="sec" id="newsletter">
@@ -343,5 +475,29 @@
     (window.lucide?lucide.createIcons():document.addEventListener('DOMContentLoaded',function(){window.lucide&&lucide.createIcons();}));
   </script>
   <script src="../js/nav.js"></script>
+  <script>
+    (function () {
+      var modal = document.getElementById('sources-modal');
+      var openBtn = document.getElementById('sources-open');
+      var closeBtn = document.getElementById('sources-close');
+      if (!modal || !openBtn) return;
+      function open() {
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        (closeBtn || modal).focus();
+      }
+      function close() {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        openBtn.focus();
+      }
+      openBtn.addEventListener('click', open);
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (!modal.hidden && (e.key === 'Escape' || e.key === 'Esc')) close();
+      });
+    })();
+  </script>
 </body>
 </html>

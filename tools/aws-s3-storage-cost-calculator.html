@@ -38,14 +38,33 @@
     "mainEntity":[
       {"@type":"Question","name":"How much does 1 TiB of S3 Standard storage cost per month?","acceptedAnswer":{"@type":"Answer","text":"At the modeled example US East list price of $0.023 per billable GB-month, 1,024 billable GB for 1 TiB costs $23.55 a month before request and retrieval fees. This calculator adds PUT and GET fees on top."}},
       {"@type":"Question","name":"Do S3 PUT and GET requests add much to the bill?","acceptedAnswer":{"@type":"Answer","text":"They can. At the modeled example US East Standard rates, one million PUT requests cost $5.00 at $0.005 per thousand. Ten million GET requests cost $4.00 at $0.0004 per thousand. Rates vary by storage class and Region."}},
-      {"@type":"Question","name":"What costs are not included in this S3 estimate?","acceptedAnswer":{"@type":"Answer","text":"The calculator adds storage, entered PUT/GET request fees and entered retrieval, and it applies volume tiers, a per-object minimum size and a minimum storage duration when you supply the object count and average retention. It does not model data transfer out, lifecycle transitions, versioning overhead, per-object age, or request types other than PUT and GET. Check the current AWS S3 price for your Region and class."}},
-      {"@type":"Question","name":"How is the monthly S3 cost calculated?","acceptedAnswer":{"@type":"Answer","text":"Storage is split across the three volume tiers, then multiplied by the minimum-duration factor when your average retention is shorter than the class minimum. Request fees divide each count by 1,000 before applying its rate, and retrieval adds gigabytes times its rate. The defaults follow S3 Standard US East list prices with no per-object minimum and a 30-day retention, so the duration factor is 1.00× and the total is unchanged from a flat-rate estimate."}}
+      {"@type":"Question","name":"What costs are not included in this S3 estimate?","acceptedAnswer":{"@type":"Answer","text":"The calculator adds storage, entered PUT/GET request fees and entered retrieval, and it applies volume tiers, a per-object minimum size and a minimum storage duration when you supply the object count and average retention. It does not model data transfer out, lifecycle transitions, versioning overhead, per-object age, or request types other than PUT and GET. Check the current AWS S3 price for your Region and class."}}
     ]
   }
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"AWS S3 Storage Cost Calculator","url":"https://buildopsy.com/tools/aws-s3-storage-cost-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Buildopsy","url":"https://buildopsy.com/"}}
   </script>
+  <style>
+    .calc-hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; }
+    .calc-hero .page-lede { max-width: 620px; }
+    .calc-hero-note { font-family: var(--font-body); font-size: 0.8rem; line-height: 1.7; color: var(--mist); margin: 14px 0 0; max-width: 620px; }
+    .calc-hero-card { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 16px 18px; }
+    .hero-eyebrow { display: block; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a3e635; margin-bottom: 8px; }
+    .hero-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+    .hero-row small { font-family: var(--font-body); font-size: 0.74rem; color: var(--mist); }
+    .hero-row span { font-family: var(--font-mono); font-size: 0.9rem; color: var(--paper); }
+    .hero-row em { font-style: normal; color: var(--mist); font-size: 0.72rem; }
+    .hero-total { border-bottom: 0; padding-top: 10px; }
+    .hero-total span { color: #a3e635; font-size: 1.25rem; }
+    .hero-foot { margin: 6px 0 0; font-family: var(--font-body); font-size: 0.68rem; color: var(--mist); }
+    @media (max-width: 900px) { .calc-hero { grid-template-columns: 1fr; gap: 20px; } .calc-hero-card { max-width: 340px; } }
+    .calc-donut-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .calc-donut-wrap > div { display: flex; flex-direction: column; align-items: center; }
+    .radar-legend { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; }
+    .radar-legend li { display: flex; align-items: center; gap: 6px; }
+    @media (max-width: 480px) { .radar-legend { gap: 4px 12px; } }
+  </style>
 </head>
 <body class="site">
   <header class="topbar">
@@ -75,24 +94,32 @@
 
     <header style="padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:32px;">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;"><span class="fl-tag">Free Tool</span><span class="chip">Client-side</span><span class="chip">Runs locally</span><span class="chip">No signup</span></div>
-      <h1 class="page-title" style="font-family:var(--font-serif);color:var(--heading);">AWS S3 Storage Cost Calculator</h1>
-      <p class="page-lede" style="font-family:var(--font-serif);">This line-item estimate adds storage, requests and retrieval. The defaults are an editable US East S3 Standard example at $0.023 per billable GB-month, with 1 TiB represented as 1,024 GB. One million PUTs and ten million GETs bring the subtotal to $32.55 before other charges. For the full rate structure and a worked 1 TiB example, read the <a href="../system-design/aws-s3-pricing-model.html">AWS S3 pricing guide</a>.</p>
-      <p class="fl-desc" style="margin-top:12px;">Every result is pre-rendered with the default inputs, so the numbers are readable with JavaScript off. Results update as you type and nothing leaves your browser. Part of the <a href="../calculators.html">Buildopsy engineering calculators</a>.</p>
+      <div class="calc-hero">
+        <div>
+          <h1 class="page-title" style="font-family:var(--font-serif);color:var(--heading);">AWS S3 Storage Cost Calculator</h1>
+          <p class="page-lede" style="font-family:var(--font-serif);">Estimate your AWS S3 monthly costs from storage, PUT requests, GET requests and retrieval. Defaults use S3 Standard in US East (N. Virginia), with editable rates.</p>
+          <p class="calc-hero-note">Every result is pre-rendered with the default inputs, so the numbers are readable with JavaScript off. Results update as you type and nothing leaves your browser. Part of the <a href="../calculators.html">Buildopsy engineering calculators</a>.</p>
+        </div>
+        <aside class="calc-hero-card" aria-label="Default scenario">
+          <span class="hero-eyebrow">Default scenario</span>
+          <div class="hero-row"><small>Storage</small><span>1 TiB <em>(1,024 GB)</em></span></div>
+          <div class="hero-row"><small>PUT requests</small><span>1M</span></div>
+          <div class="hero-row"><small>GET requests</small><span>10M</span></div>
+          <div class="hero-row hero-total"><small>Estimate</small><span>$32.55<em> /mo</em></span></div>
+          <p class="hero-foot">Before transfer and other charges</p>
+        </aside>
+      </div>
     </header>
-
-    <aside class="tip" style="margin-bottom:24px;"><strong>Model limits:</strong> For a different class or region, update every applicable storage, request, retrieval and tier rate. Volume tiers apply to whatever billable GB you enter. The 128 KiB minimum billable object size (AWS writes 128 KB) and minimum storage durations of 30, 90 and 180 days are modeled in the realism checks below, but only from the object count and average retention you enter. They are not tracked per object, so mixed-age buckets need a per-object estimate. Still excluded: data transfer out, lifecycle transitions, versioning overhead, and request types other than PUT and GET. See <a href="https://aws.amazon.com/s3/pricing/" target="_blank" rel="noopener noreferrer">AWS S3 pricing</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html" target="_blank" rel="noopener noreferrer">storage class rules</a>.</aside>
 
     <noscript><p class="fl-desc">Live recalculation needs JavaScript. The default results above and below are already filled in. Every formula is documented in the <a href="../system-design/aws-s3-pricing-model.html">AWS S3 pricing model</a>.</p></noscript>
 
     <section class="sec" id="s3-bill">
-      <aside class="tip" style="margin:0 0 16px;"><strong>The formula:</strong> monthly bill = (billable GB × storage rate) + (PUTs ÷ 1,000 × PUT rate) + (GETs ÷ 1,000 × GET rate) + (retrieval GB × retrieval rate). Volume tiers apply automatically. The 128 KiB minimum billable object size and the minimum storage durations are applied in the realism checks below once you enter an object count or a retention period. Still excluded: data transfer out, lifecycle transitions, versioning overhead and request types other than PUT and GET.</aside>
-      <p class="fl-desc" style="margin:0 0 14px;">Enter the storage rate, request rates and retrieval volume for your selected class and region. The defaults describe S3 Standard only.</p>
       <section class="radar-card">
         <div class="radar-main">
-          <div class="radar-hero-grid calc-top">
+          <div class="radar-hero-grid calc-top" data-sticky-scope>
             <div class="radar-hero-left">
-              <span class="radar-count-label">Live result · Monthly S3 bill</span>
-              <span class="radar-count-description"> · Storage and requests and retrieval, priced for a full month.</span>
+              <span class="radar-count-label">Estimated S3 cost</span>
+              <span class="radar-count-description"> · Storage, requests and retrieval, based on your entered rates and usage.</span>
             <div class="calc-inputs">
               <div style="margin:0 0 12px;"><label class="field-label" for="s3-gb">Storage (billable GB)</label><input type="number" id="s3-gb" value="1024" class="field-input"></div>
               <div style="margin:0 0 12px;"><label class="field-label" for="s3-price">Storage price ($ / GB-month)</label><input type="number" id="s3-price" value="0.023" step="0.0001" class="field-input"></div>
@@ -104,11 +131,12 @@
               <div style="margin:0 0 12px;"><label class="field-label" for="s3-retp">Retrieval price ($ / GB)</label><input type="number" id="s3-retp" value="0" step="0.001" class="field-input"></div>
             </div>
             </div>
-            <div class="calc-side">
+            <div class="calc-side" data-sticky>
               <div class="calc-result-box">
-                <div class="radar-trend-label">Monthly bill</div>
+                <div class="radar-trend-label" id="s3-result-label">Monthly bill</div>
                 <div class="calc-result-value" id="s3-monthly">$32.55</div>
-                <div class="radar-count-description">per month · storage + requests + retrieval</div>
+                <div class="radar-count-description" id="s3-result-sub">per month · storage + requests + retrieval</div>
+                <div class="radar-count-description" id="s3-dur-split" style="display:none;font-size:0.76rem;margin-top:6px;color:var(--mist);"></div>
               </div>
               <div class="calc-donut-wrap">
                 <div>
@@ -149,21 +177,23 @@
         </div>
       </section>
 
+      <p class="fl-desc" style="margin:12px 0 0;">Estimates exclude data transfer out, lifecycle transitions, versioning overhead and request types other than PUT and GET.</p>
+
       <section class="radar-card" style="margin-top:18px;">
         <div class="radar-main">
           <div style="padding:20px 22px 8px;">
             <h2 class="sec-title" style="font-size:1.05rem;margin:0 0 8px;">Billing realism checks</h2>
-            <p class="fl-desc" style="margin:0 0 16px;">Three class-specific rules move an S3 bill more than the headline rate does: volume tiers, a minimum billable object size, and a minimum storage duration. The defaults trigger none of them: 1,024 GB sits inside the first tier, no object minimum is set, and 30-day retention meets a 30-day minimum. Enter a non-zero object count and a non-zero minimum billable size and storage is recomputed as objects × max(average size, minimum size), which replaces the billable-GB field above rather than adjusting it.</p>
+            <p class="fl-desc" style="margin:0 0 16px;">Volume tiers apply automatically; the object minimum and the minimum-duration factor apply only when you enter an object count and a retention below the class minimum.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
               <div><label class="field-label" for="s3-objs">Objects stored (0 = skip)</label><input type="number" id="s3-objs" value="0" min="0" class="field-input"></div>
               <div><label class="field-label" for="s3-objkib">Average object size (KiB)</label><input type="number" id="s3-objkib" value="100" min="0" class="field-input"></div>
               <div><label class="field-label" for="s3-minobj">Minimum billable size (KiB)</label><input type="number" id="s3-minobj" value="0" min="0" class="field-input"></div>
-              <div><label class="field-label" for="s3-retention">Average retention (days)</label><input type="number" id="s3-retention" value="30" min="0" class="field-input"></div>
+              <div><label class="field-label" for="s3-retention">Average retention (days)</label><input type="number" id="s3-retention" value="30" min="0" class="field-input"><p class="fl-desc" style="margin:6px 0 0;font-size:0.72rem;">0 turns the duration check off; clearing the field restores 30.</p></div>
               <div><label class="field-label" for="s3-mindur">Minimum duration (days)</label><input type="number" id="s3-mindur" value="30" min="0" class="field-input"></div>
               <div><label class="field-label" for="s3-price2">Tier 2 rate ($/GB, 50–500 TB)</label><input type="number" id="s3-price2" value="0.022" step="0.0001" class="field-input"></div>
               <div><label class="field-label" for="s3-price3">Tier 3 rate ($/GB, over 500 TB)</label><input type="number" id="s3-price3" value="0.021" step="0.0001" class="field-input"></div>
             </div>
-            <p class="fl-desc" style="margin:14px 0 0;">Standard-IA, One Zone-IA and Glacier Instant Retrieval bill every object at a 128 KiB minimum, so a million 10 KiB objects are charged as 122 GB. Minimum storage durations are 30 days (Standard-IA, One Zone-IA), 90 days (Glacier Instant Retrieval, Glacier Flexible Retrieval) and 180 days (Glacier Deep Archive).</p>
+            <p class="fl-desc" style="margin:14px 0 0;">Minimums: 128 KiB per object for Standard-IA, One Zone-IA and Glacier Instant Retrieval; 30-day duration for the two IA classes, 90-day for the two Glacier classes, 180-day for Deep Archive.</p>
           </div>
           <div class="radar-trend" style="padding:0 22px 18px;">
             <div class="radar-trend-block">
@@ -179,7 +209,7 @@
             </div>
             <div class="radar-trend-divider"></div>
             <div class="radar-trend-block">
-              <div class="radar-trend-label">Monthly bill</div>
+              <div class="radar-trend-label" id="s3-result-label-2">Monthly bill</div>
               <div class="radar-trend-value" id="s3-monthly-2">$32.55</div>
               <div class="radar-trend-sub">with these settings</div>
             </div>
@@ -187,28 +217,21 @@
         </div>
       </section>
 
-      <div style="margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);">
-        <p style="margin:0 0 10px;font-family:var(--font-body);font-size:0.88rem;color:var(--paper);"><strong>Which bill line item is this?</strong> Each modeled meter maps to a usage type in the AWS price list, which is the name that appears on a cost and usage report.</p>
+      <details style="margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);">
+        <summary style="cursor:pointer;font-family:var(--font-body);font-size:0.95rem;font-weight:700;color:var(--paper);">How this estimate works</summary>
+        <ul style="font-family:var(--font-body);font-size:0.86rem;line-height:1.75;color:var(--mist);margin:12px 0 0;padding-left:20px;">
+          <li><strong>Default assumptions:</strong> $0.023 per billable GB-month; 1 TiB is 1,024 GB. Defaults describe S3 Standard in US East (N. Virginia), with editable rates.</li>
+          <li><strong>Formula:</strong> storage + PUT requests + GET requests + retrieval.</li>
+          <li><strong>Changing rates:</strong> for another storage class or Region, update every applicable storage, request, retrieval and tier rate.</li>
+          <li><strong>Volume tiers:</strong> applied to the billable GB you enter.</li>
+          <li><strong>Minimum billable object size:</strong> Standard-IA, One Zone-IA and Glacier Instant Retrieval use a 128 KiB (131,072-byte) minimum.</li>
+          <li><strong>Minimum storage duration:</strong> the realism checks model minimum durations from the object count and average retention you enter. They do not track individual objects, so mixed-age buckets need a per-object estimate.</li>
+          <li><strong>Limitations:</strong> data transfer out, lifecycle transitions, versioning overhead, and request types other than PUT and GET are excluded.</li>
+          <li><strong>Sources:</strong> <a href="https://aws.amazon.com/s3/pricing/" target="_blank" rel="noopener noreferrer">AWS S3 pricing</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html" target="_blank" rel="noopener noreferrer">storage class documentation</a>. The worked model is in the <a href="../system-design/aws-s3-pricing-model.html">AWS S3 pricing guide</a>.</li>
+        </ul>
+        <p style="margin:16px 0 6px;font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mist);">Default rates</p>
         <div style="overflow-x:auto;">
-          <table class="claimtable" style="margin:0;">
-            <thead><tr><th>Price-list usage type</th><th>Meter</th><th>Modeled cost</th></tr></thead>
-            <tbody>
-              <tr><td><code>TimedStorage-ByteHrs</code></td><td>Storage GB-month, after tiers and duration</td><td id="s3-li-storage">$23.55</td></tr>
-              <tr><td><code>Requests-Tier1</code></td><td>PUT, COPY, POST, LIST</td><td id="s3-li-puts">$5.00</td></tr>
-              <tr><td><code>Requests-Tier2</code></td><td>GET and all other requests</td><td id="s3-li-gets">$4.00</td></tr>
-              <tr><td>Class-specific retrieval</td><td>Retrieval GB</td><td id="s3-li-ret">$0.00</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="fl-desc" style="margin:10px 0 0;">Usage-type names come from the AWS Price List API snapshot published October 15, 2026 (offer version 20261015173540) for US East (N. Virginia). A cost and usage report may add a Region prefix.</p>
-      </div>
-
-      <article class="feature-link" style="margin-top:18px;"><div><span class="fl-tag">Pricing model</span> <span class="chip">Data Infrastructure</span></div><h3><a class="feature-link-title" href="../system-design/aws-s3-pricing-model.html">AWS S3 Pricing and Billing: Storage, Request Fees and Egress Costs Explained</a></h3><p class="fl-desc">Trace storage, request, retrieval and transfer costs from billable bytes to a monthly estimate.</p></article>
-
-      <div style="margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);">
-        <p style="margin:0 0 10px;font-family:var(--font-body);font-size:0.88rem;color:var(--paper);"><strong>Rates used by the defaults</strong> — S3 Standard, US East (N. Virginia), list prices re-checked October 28, 2026:</p>
-        <div style="overflow-x:auto;">
-          <table class="claimtable" style="margin:0;">
+          <table class="claimtable" style="margin:0;font-size:0.82rem;">
             <thead><tr><th>Meter</th><th>Default rate</th></tr></thead>
             <tbody>
               <tr><td>Storage, first 50 TB</td><td>$0.023 per GB-month</td></tr>
@@ -220,28 +243,68 @@
             </tbody>
           </table>
         </div>
-        <p class="fl-desc" style="margin:10px 0 0;">Source: AWS Price List API snapshot published October 15, 2026 (offer version 20261015173540), re-checked October 28, 2026. See the <a href="../system-design/aws-s3-pricing-model.html#s3-rates">full S3 rate table</a> for storage classes and egress tiers.</p>
+        <p class="fl-desc" style="margin:8px 0 0;">Source: AWS Price List API snapshot published October 15, 2026 (offer version 20261015173540), re-checked October 28, 2026. See the <a href="../system-design/aws-s3-pricing-model.html#s3-rates">full S3 rate table</a> for storage classes and egress tiers.</p>
+      </details>
+
+      <section class="sec" data-support-card hidden>
+        <div class="support-card">
+          <div class="support-card-copy">
+            <h2>Did this calculator help?</h2>
+            <p class="fl-desc">These browser-based calculators are free and ad-free today. Reader support helps maintain them and build new tools.</p>
+          </div>
+          <a class="support-bmac-link" data-support-link href="https://buymeacoffee.com/buildopsy" target="_blank" rel="noopener noreferrer" aria-label="Support Buildopsy on Buy Me a Coffee"><img data-support-image alt="Buy me a coffee" width="217" height="48" src="../images/buymeacoffee-button-yellow.png"></a>
+        </div>
+      </section>
+
+      <div style="margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);">
+        <details>
+          <summary style="cursor:pointer;font-family:var(--font-body);font-size:0.88rem;font-weight:700;color:var(--paper);">Which bill line item is this?</summary>
+          <p class="fl-desc" style="margin:10px 0 10px;">Each modeled meter maps to a usage type in the AWS price list, which is the name that appears on a cost and usage report.</p>
+          <div style="overflow-x:auto;">
+            <table class="claimtable" style="margin:0;">
+              <thead><tr><th>Price-list usage type</th><th>Meter</th><th>Modeled cost</th></tr></thead>
+              <tbody>
+                <tr><td><code>TimedStorage-ByteHrs</code></td><td>Storage GB-month, after tiers and duration</td><td id="s3-li-storage">$23.55</td></tr>
+                <tr><td><code>Requests-Tier1</code></td><td>PUT, COPY, POST, LIST</td><td id="s3-li-puts">$5.00</td></tr>
+                <tr><td><code>Requests-Tier2</code></td><td>GET and all other requests</td><td id="s3-li-gets">$4.00</td></tr>
+                <tr><td>Class-specific retrieval</td><td>Retrieval GB</td><td id="s3-li-ret">$0.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fl-desc" style="margin:10px 0 0;">Usage-type names come from the AWS Price List API snapshot published October 15, 2026 (offer version 20261015173540) for US East (N. Virginia). A cost and usage report may add a Region prefix.</p>
+        </details>
       </div>
+
+      <article class="feature-link" style="margin-top:18px;"><div><span class="fl-tag">Suggested</span> <span class="chip">Data Infrastructure</span></div><h3><a class="feature-link-title" href="../system-design/aws-s3-pricing-model.html">AWS S3 Pricing and Billing: Storage, Request Fees and Egress Costs Explained</a></h3><p class="fl-desc">Trace storage, request, retrieval and transfer costs from billable bytes to a monthly estimate.</p></article>
     </section>
 
     <section class="sec" id="s3-faq">
-      <h2 class="sec-title">Frequently Asked Questions</h2>
-      <h3>How much does 1 TiB of S3 Standard storage cost per month?</h3>
-      <p class="fl-desc">At the modeled example US East list price of $0.023 per billable GB-month, 1,024 billable GB for 1 TiB costs $23.55 a month before request and retrieval fees. This calculator adds PUT and GET fees on top.</p>
-      <h3>Do S3 PUT and GET requests add much to the bill?</h3>
-      <p class="fl-desc">They can. At the modeled example US East Standard rates, one million PUT requests cost $5.00 at $0.005 per thousand. Ten million GET requests cost $4.00 at $0.0004 per thousand. Rates vary by storage class and Region.</p>
-      <h3>What costs are not included in this S3 estimate?</h3>
-      <p class="fl-desc">The calculator adds storage, entered PUT/GET request fees and entered retrieval, and it applies volume tiers, a per-object minimum size and a minimum storage duration when you supply the object count and average retention. It does not model data transfer out, lifecycle transitions, versioning overhead, per-object age, or request types other than PUT and GET. Check the current AWS S3 price for your Region and class.</p>
-      <h3>How is the monthly S3 cost calculated?</h3>
-      <p class="fl-desc">Storage is split across the three volume tiers, then multiplied by the minimum-duration factor when your average retention is shorter than the class minimum. Request fees divide each count by 1,000 before applying its rate, and retrieval adds gigabytes times its rate. The defaults follow S3 Standard US East list prices with no per-object minimum and a 30-day retention, so the duration factor is 1.00× and the total is unchanged from a flat-rate estimate.</p>
+      <div style="padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);">
+        <details>
+          <summary style="cursor:pointer;font-family:var(--font-body);font-size:0.88rem;font-weight:700;color:var(--paper);">Frequently Asked Questions</summary>
+          <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Frequently Asked Questions</h2>
+        <h3>How much does 1 TiB of S3 Standard storage cost per month?</h3>
+        <p class="fl-desc">At the modeled example US East list price of $0.023 per billable GB-month, 1,024 billable GB for 1 TiB costs $23.55 a month before request and retrieval fees. This calculator adds PUT and GET fees on top.</p>
+        <h3>Do S3 PUT and GET requests add much to the bill?</h3>
+        <p class="fl-desc">They can. At the modeled example US East Standard rates, one million PUT requests cost $5.00 at $0.005 per thousand. Ten million GET requests cost $4.00 at $0.0004 per thousand. Rates vary by storage class and Region.</p>
+        <h3>What costs are not included in this S3 estimate?</h3>
+        <p class="fl-desc">The calculator adds storage, entered PUT/GET request fees and entered retrieval, and it applies volume tiers, a per-object minimum size and a minimum storage duration when you supply the object count and average retention. It does not model data transfer out, lifecycle transitions, versioning overhead, per-object age, or request types other than PUT and GET. Check the current AWS S3 price for your Region and class.</p>
+        </details>
+      </div>
     </section>
 
     <section class="sec" id="more-tools">
-      <div class="sec-head">
-        <h2 class="sec-title"><i data-lucide="layout-grid"></i> More engineering calculators</h2>
-        <a class="sec-link" href="../calculators.html">Open the hub →</a>
-      </div>
-      <p class="fl-desc" style="margin:0 0 14px;"><a href="cloud-egress-cost-calculator.html">Cloud Egress Cost Calculator</a> · <a href="ec2-compute-cost-calculator.html">EC2 Compute Cost Calculator</a> · <a href="kubernetes-cluster-cost-calculator.html">Kubernetes Cluster Cost Calculator</a> · <a href="llm-token-cost-calculator.html">LLM Token Cost Calculator</a> · <a href="downtime-cost-calculator.html">Downtime Cost Calculator</a></p>
+      <details style="padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);">
+        <summary style="cursor:pointer;font-family:var(--font-body);font-size:0.88rem;font-weight:700;color:var(--paper);">More engineering calculators</summary>
+        <p class="fl-desc" style="margin:12px 0 10px;display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="chip" href="cloud-egress-cost-calculator.html" style="display:inline-flex;align-items:center;gap:6px;">Cloud Egress Cost Calculator <span style="font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.06em;text-transform:uppercase;color:#a3e635;">Recommended</span></a>
+          <a class="chip" href="ec2-compute-cost-calculator.html">EC2 Compute Cost Calculator</a>
+          <a class="chip" href="kubernetes-cluster-cost-calculator.html">Kubernetes Cluster Cost Calculator</a>
+          <a class="chip" href="llm-token-cost-calculator.html">LLM Token Cost Calculator</a>
+          <a class="chip" href="downtime-cost-calculator.html">Downtime Cost Calculator</a>
+        </p>
+        <p class="fl-desc" style="margin:0;"><a href="../calculators.html">Open the hub →</a></p>
+      </details>
     </section>
 
     <div class="ad-slot" data-ad-slot="aws-s3-storage-cost-calculator" role="complementary" aria-label="Advertisement">
@@ -291,6 +354,41 @@
     (window.lucide?lucide.createIcons():document.addEventListener('DOMContentLoaded',function(){window.lucide&&lucide.createIcons();}));
   </script>
   <script src="../js/calculators.js" defer></script>
+  <script src="../js/sticky-result-panel.js" defer></script>
+  <script>
+    (function () {
+      var dur = document.getElementById('s3-dur');
+      var label = document.getElementById('s3-result-label');
+      var label2 = document.getElementById('s3-result-label-2');
+      var sub = document.getElementById('s3-result-sub');
+      var split = document.getElementById('s3-dur-split');
+      var storageEl = document.getElementById('s3-storage');
+      if (!dur || !label) return;
+      function money(n) { return '$' + n.toFixed(2); }
+      function sync() {
+        var multiplied = dur.textContent.trim() !== '1.00×';
+        var text = multiplied ? 'Estimated charge for this retention' : 'Monthly bill';
+        label.textContent = text;
+        if (label2) label2.textContent = text;
+        if (sub) sub.textContent = multiplied ? 'includes the minimum-duration remainder' : 'per month · storage + requests + retrieval';
+        if (split) {
+          var factor = parseFloat(dur.textContent) || 1;
+          var storage = storageEl ? parseFloat((storageEl.textContent || '').replace(/[^0-9.]/g, '')) : NaN;
+          if (multiplied && factor > 0 && isFinite(storage)) {
+            var monthlyPart = storage / factor;
+            split.textContent = money(monthlyPart) + ' monthly storage · ' + money(storage - monthlyPart) + ' minimum-duration remainder';
+            split.style.display = '';
+          } else {
+            split.textContent = '';
+            split.style.display = 'none';
+          }
+        }
+      }
+      new MutationObserver(sync).observe(dur, {childList: true, characterData: true, subtree: true});
+      if (storageEl) new MutationObserver(sync).observe(storageEl, {childList: true, characterData: true, subtree: true});
+      sync();
+    })();
+  </script>
 <script src="../js/nav.js"></script>
 </body>
 </html>
