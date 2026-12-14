@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Six viral claims from 9–14 December 2026 checked against the primary record. Our read: a patch gap and a Host Agent bug, not the internet on fire.">
+  <meta name="author" content="Mukul Kumar Mishra">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://buildopsy.com/system-design/december-2026-hacked-weekend-claim-ledger.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Weekend Everything Was Hacked: A Claim Ledger for 9–14 December 2026">
+  <meta property="og:description" content="Six viral claims checked against the primary record. Our read: a patch gap and a Host Agent bug, not the internet on fire.">
+  <meta property="og:image" content="https://buildopsy.com/images/articles/claim-ledger-banner.png">
+  <meta property="og:image:alt" content="Illustrative banner: generated art of the NASA logo, a rocket, the US Capitol and a hooded figure, with two quoted posts — Reuters on a wave of AI-powered hacks against NASA, the Department of Energy and the Patent Office, and a Microsoft 365 status notice.">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1908">
+  <meta property="og:image:height" content="824">
+  <meta property="og:url" content="https://buildopsy.com/system-design/december-2026-hacked-weekend-claim-ledger.html">
+  <meta property="og:site_name" content="Buildopsy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Weekend Everything Was Hacked: A Claim Ledger for 9–14 December 2026">
+  <meta name="twitter:description" content="Six viral claims checked against the primary record — and our read: a patch gap and a Host Agent bug, not the internet on fire.">
+  <meta name="twitter:image" content="https://buildopsy.com/images/articles/claim-ledger-banner.png">
+  <meta name="twitter:image:alt" content="Illustrative banner with two quoted posts: Reuters on AI-powered hacks hitting NASA, the Department of Energy and the Patent Office, and a Microsoft 365 status notice.">
+  <title>The Weekend Everything Was Hacked: A Claim Ledger | Buildopsy</title>
+  <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>if (localStorage.getItem('pf-theme') !== 'light') document.documentElement.classList.add('dark');</script>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"TechArticle",
+    "headline":"The Weekend Everything Was Hacked: A Claim Ledger for 9–14 December 2026",
+    "description":"Six viral claims from 9–14 December 2026 checked against the primary record. Our read: a patch gap and a Host Agent bug, not the internet on fire.",
+    "author":{"@type":"Person","name":"Mukul Kumar Mishra","url":"https://buildopsy.com/about.html#author-mukul","sameAs":["https://www.linkedin.com/in/mukul-kumar-b9b33b428/"]},
+    "publisher":{"@type":"Organization","name":"Buildopsy","url":"https://buildopsy.com/","logo":{"@type":"ImageObject","url":"https://buildopsy.com/images/logo.png"}},
+    "datePublished":"2026-12-15",
+    "dateModified":"2026-12-15",
+    "mainEntityOfPage":{"@type":"WebPage","@id":"https://buildopsy.com/system-design/december-2026-hacked-weekend-claim-ledger.html"},
+    "keywords":"Azure Storage outage, Meta outage, NemesIIS, CVE-2026-142748, ARTEX, claim audit, incident timeline, AI-assisted cyberattack",
+    "image":"https://buildopsy.com/images/articles/claim-ledger-banner.png"
+  }
+  </script>
+  <style>
+    main.ledger-wrap { padding-top: 32px; padding-bottom: 12px; flex: 1; }
+    .ledger {
+      --l-ink: #171412; --l-paper: #fbf7ef; --l-panel: #f4eadb; --l-line: #d8c9b3;
+      --l-accent: #8f2d2d; --l-gold: #8a6212; --l-green: #2f6b3a; --l-blue: #2c5d7c; --l-stone: #5f574d;
+      --l-muted: rgba(23, 20, 18, 0.66); --l-faint: rgba(23, 20, 18, 0.12);
+      background: var(--l-paper); color: var(--l-ink);
+      border-top: 5px solid var(--l-accent); border-radius: 14px; overflow: clip;
+      font-family: var(--font-body);
+    }
+    :root.dark .ledger {
+      --l-ink: #f3eadc; --l-paper: #211b19; --l-panel: #2b211e; --l-line: #604c40;
+      --l-accent: #f08a72; --l-gold: #e6bd62; --l-green: #8fd19e; --l-blue: #8fb9d6; --l-stone: #b8ab9c;
+      --l-muted: rgba(243, 234, 220, 0.68); --l-faint: rgba(243, 234, 220, 0.14);
+    }
+    .ledger-grid { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+    .ledger-rail { border-right: 1px solid var(--l-line); padding: 26px 18px 26px 22px; }
+    .ledger-rail-inner { position: sticky; top: 86px; display: flex; flex-direction: column; gap: 14px; }
+    .rail-kicker { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--l-accent); margin: 0; }
+    .rail-date { margin: 0; font-size: 1.42rem; font-weight: 800; line-height: 1.1; color: var(--l-ink); letter-spacing: -0.01em; }
+    .rail-stats { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; font-size: 0.68rem; color: var(--l-muted); }
+    .rail-stats b { color: var(--l-ink); }
+    .rail-nav { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+    .rail-nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; font-size: 0.76rem; line-height: 1.4; color: var(--l-ink); text-decoration: none; }
+    .rail-nav a:hover { color: var(--l-accent); }
+    .rail-nav .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--v, var(--l-muted)); }
+    .rail-links { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; padding-top: 8px; }
+    .rail-links a { font-size: 0.68rem; color: var(--l-muted); text-decoration: none; }
+    .rail-links a:hover { color: var(--l-accent); }
+    .ledger-main { min-width: 0; padding: 32px clamp(20px, 4vw, 46px) 34px; }
+    .ledger-main h1, .ledger-main h2, .ledger-main h3, .ledger-main h4 { font-family: var(--font-body); }
+    .hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--l-accent); border: 1px solid color-mix(in srgb, var(--l-accent) 38%, var(--l-line)); background: color-mix(in srgb, var(--l-accent) 7%, transparent); border-radius: 999px; padding: 5px 10px; }
+    .hero-chip { display: inline-flex; align-items: center; font-size: 0.66rem; font-weight: 700; color: var(--l-muted); border: 1px solid var(--l-line); border-radius: 999px; padding: 4px 9px; }
+    .ledger h1 { margin: 0; font-size: clamp(2rem, 4.6vw, 3.15rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; color: var(--l-ink); }
+    .hero-sub { margin: 12px 0 0; font-size: clamp(1rem, 1.8vw, 1.22rem); font-weight: 700; line-height: 1.35; color: var(--l-accent); }
+    .hero-deck { margin: 16px 0 0; font-size: 0.98rem; line-height: 1.72; color: var(--l-ink); }
+    .article-byline { margin: 22px 0 0; font-size: 0.74rem; line-height: 1.6; color: var(--l-muted); }
+    .byline-in { display: inline-flex; align-items: center; vertical-align: -2px; margin-left: 4px; }
+    .byline-in svg { width: 13px; height: 13px; }
+    .ledger-banner { margin: 22px 0 4px; }
+    .ledger-banner img { display: block; width: 100%; height: auto; border: 1px solid var(--l-line); border-radius: 12px; background: #0b0a09; }
+    .ledger-banner figcaption { margin-top: 8px; font-size: 0.72rem; line-height: 1.55; color: var(--l-muted); max-width: 76ch; }
+    .ledger h2 { margin: 40px 0 12px; padding-left: 12px; border-left: 4px solid var(--l-gold); font-size: clamp(1.3rem, 2.6vw, 1.72rem); font-weight: 800; line-height: 1.24; color: var(--l-accent); letter-spacing: -0.01em; scroll-margin-top: 92px; }
+    .ledger h3 { color: var(--l-ink); }
+    .ledger p { color: var(--l-ink); }
+    .ledger .section-intro { margin: 0 0 16px; font-size: 0.92rem; line-height: 1.7; }
+    .ledger a { color: var(--l-accent); text-decoration: none; font-style: italic; overflow-wrap: anywhere; }
+    .ledger a:hover { color: var(--l-ink); }
+    .v-key { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; align-items: baseline; margin: 12px 0 4px; padding: 14px 16px; border: 1px solid var(--l-line); border-radius: 12px; }
+    .v-key dt { margin: 0; }
+    .v-key dd { margin: 0; font-size: 0.78rem; line-height: 1.55; color: var(--l-muted); }
+    .verdict { --v: var(--l-muted); display: inline-flex; align-items: center; gap: 6px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--v); border: 1px solid currentColor; background: color-mix(in srgb, var(--v) 9%, transparent); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+    .v-correct { --v: var(--l-green); }
+    .v-partly { --v: var(--l-gold); }
+    .v-norecord { --v: var(--l-stone); }
+    .v-false { --v: var(--l-accent); }
+    .v-open { --v: var(--l-blue); }
+    .shot-strip { display: grid; gap: 18px; margin: 10px 0 0; max-width: 820px; }
+    .slot { margin: 0; }
+    .slot-frame { position: relative; aspect-ratio: 3.4 / 1; border: 1px solid var(--l-line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; display: block; opacity: 0; }
+    .slot-empty { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 16px 14px; background: var(--l-panel); }
+    .slot--loaded .slot-empty { display: none; }
+    .slot--loaded img { opacity: 1; }
+    .slot-kicker { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--l-accent); }
+    .slot-empty strong { font-size: 0.84rem; color: var(--l-ink); }
+    .slot-hint { font-size: 0.62rem; line-height: 1.45; color: var(--l-muted); padding-top: 2px; margin-top: 2px; }
+    .slot figcaption { margin-top: 10px; font-size: 0.76rem; line-height: 1.55; color: var(--l-muted); max-width: 72ch; }
+    .slot figcaption a { font-weight: 700; white-space: nowrap; }
+    .claim { border: 1px solid var(--l-line); border-left: 4px solid var(--v, var(--l-line)); border-radius: 14px; background: var(--l-panel); margin: 16px 0; overflow: hidden; scroll-margin-top: 96px; }
+    .claim-head { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; padding: 13px 17px; }
+    .claim-no { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; color: var(--l-muted); }
+    .claim-head h3 { flex: 1 1 250px; margin: 0; font-size: 1rem; line-height: 1.34; font-weight: 800; color: var(--l-ink); }
+    .claim-body { padding: 0 17px 15px; }
+    .claim-body p { margin: 0 0 10px; font-size: 0.885rem; line-height: 1.7; }
+    .claim-body p:last-child { margin-bottom: 0; }
+    .claim-body strong { font-weight: 800; }
+    .table-wrap { overflow-x: auto; margin: 12px 0 6px; }
+    .count-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.74rem; color: var(--l-ink); }
+    .count-table th { text-align: left; padding: 7px 9px; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--l-muted); border-bottom: 1px solid var(--l-line); }
+    .count-table td { padding: 8px 9px; vertical-align: top; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .count-table tr:last-child td { border-bottom: 0; }
+    .count-table td:first-child { font-weight: 700; white-space: nowrap; }
+    .tl-day { margin: 24px 0 6px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--l-accent); }
+    .tl { list-style: none; margin: 0; padding: 0; }
+    .tl-item { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: start; padding: 5px 0; }
+    .tl-time { font-size: 0.66rem; font-weight: 700; color: var(--l-muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+    .tl-body { position: relative; padding-left: 15px; font-size: 0.83rem; line-height: 1.55; }
+    .tl-body::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 5px; height: 5px; border-radius: 50%; background: var(--l-accent); }
+    .tl-body a { font-weight: 700; }
+    .owed { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+    .owed li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 13px 15px; border: 1px solid var(--l-line); border-radius: 12px; background: var(--l-panel); }
+    .owed strong { font-size: 0.86rem; line-height: 1.4; }
+    .owed span.owed-text { font-size: 0.8rem; line-height: 1.62; color: var(--l-muted); }
+    .owed .verdict { justify-self: start; margin-top: 2px; }
+    .owed-state { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--l-gold); }
+    .deploy-box { border: 1px solid var(--l-line); border-left: 4px solid var(--l-gold); border-radius: 12px; background: var(--l-panel); padding: 18px 20px; margin: 22px 0 0; }
+    .deploy-box h3 { margin: 0 0 4px; font-size: 1.04rem; }
+    .deploy-box > p { margin: 0 0 6px; font-size: 0.87rem; line-height: 1.68; }
+    .deploy-box ol { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+    .deploy-box li { font-size: 0.85rem; line-height: 1.62; }
+    .read-box { border: 1px solid var(--l-line); border-left: 4px solid var(--l-accent); border-radius: 14px; background: var(--l-panel); padding: 18px 20px; margin: 18px 0 0; }
+    .read-box h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .read-box ol { margin: 0; padding-left: 20px; display: grid; gap: 11px; }
+    .read-box li { font-size: 0.88rem; line-height: 1.68; }
+    .read-box li strong { font-weight: 800; }
+    .read-box .read-hedge { margin: 14px 0 0; font-size: 0.8rem; line-height: 1.62; color: var(--l-muted); }
+    .closing { margin: 22px 0 0; font-size: 0.9rem; line-height: 1.7; padding: 14px 16px; border: 1px solid var(--l-line); border-radius: 12px; background: color-mix(in srgb, var(--l-gold) 7%, transparent); }
+    details.src { margin-top: 28px; border: 1px solid var(--l-line); border-radius: 12px; background: var(--l-panel); padding: 0 16px; }
+    details.src summary { cursor: pointer; padding: 14px 0; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-accent); }
+    details.src[open] summary { border-bottom: 1px solid var(--l-line); }
+    details.src .src-body { padding-bottom: 6px; }
+    .src-note { font-size: 0.82rem; line-height: 1.66; color: var(--l-ink); }
+    .calc-list { margin: 8px 0 4px; padding-left: 20px; font-size: 0.79rem; line-height: 1.6; color: var(--l-muted); }
+    .calc-list code { font-family: var(--font-mono); font-size: 0.76rem; color: var(--l-ink); }
+    .src-group h4 { margin: 14px 0 2px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; color: var(--l-muted); }
+    .src-group ul { list-style: none; margin: 0 0 6px; padding: 0; }
+    .src-group li { padding: 5px 0; font-size: 0.78rem; line-height: 1.55; }
+    .src-group a { overflow-wrap: anywhere; }
+    .ledger-sub { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; justify-content: space-between; border: 1px solid var(--l-line); border-left: 4px solid var(--l-accent); border-radius: 14px; background: var(--l-panel); padding: 16px 18px; margin: 22px 0; }
+    .ledger-sub .sub-tag { display: block; margin: 0 0 4px; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--l-accent); }
+    .ledger-sub .sub-title { margin: 0 0 4px; font-size: 0.98rem; font-weight: 800; line-height: 1.3; color: var(--l-ink); }
+    .ledger-sub .sub-desc { margin: 0; max-width: 52ch; font-size: 0.78rem; line-height: 1.55; color: var(--l-muted); }
+    .ledger-sub form { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ledger-sub .field-input { min-width: 190px; }
+    .ledger .support-card { margin-top: 26px; background: var(--l-panel); border: 1px solid var(--l-line); border-left: 4px solid var(--l-accent); border-radius: 14px; }
+    .ledger .support-card h2 { margin: 6px 0 6px; padding: 0; border: 0; font-size: 1.06rem; color: var(--l-ink); }
+    .ledger .support-card .fl-desc { color: var(--l-muted); }
+    .ledger-foot { border-top: 1px solid var(--l-line); padding: 16px clamp(20px, 4vw, 46px); font-size: 0.78rem; }
+    .ledger-foot > span:first-child a { color: var(--l-ink); font-weight: 700; text-decoration: none; }
+    .ledger-foot .share-row a.chip { color: var(--l-ink); border-color: var(--l-line); background: var(--l-paper); }
+    .ledger-foot .share-row a.chip:hover { color: var(--l-accent); border-color: var(--l-accent); }
+    .ledger > .ledger-foot > a:last-child { color: var(--l-accent); }
+    .footer a { text-decoration: none; font-style: italic; }
+    @media (max-width: 960px) {
+      .ledger-grid { grid-template-columns: minmax(0, 1fr); }
+      .ledger-rail { display: none; }
+      .ledger-main { padding: 26px 18px 28px; }
+    }
+    @media (max-width: 560px) {
+      .ledger h2 { margin-top: 32px; }
+      .v-key { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+      .v-key dd { margin: 0 0 8px; }
+      .tl-item { grid-template-columns: 48px minmax(0, 1fr); }
+      .tl-time { font-size: 0.62rem; }
+      .claim-head { padding: 12px 14px 4px; }
+      .claim-body { padding: 0 14px 12px; }
+      .slot-frame { aspect-ratio: 3.2 / 1; }
+      .table-wrap { overflow: visible; }
+      .count-table { display: block; min-width: 0; }
+      .count-table thead { display: none; }
+      .count-table tbody, .count-table tr, .count-table td { display: block; }
+      .count-table tr { padding: 10px 0 12px; }
+      .count-table td { border: 0; padding: 2px 0; }
+      .count-table td:first-child { white-space: normal; }
+      .count-table td::before { content: attr(data-label); display: block; margin-bottom: 1px; font-size: 0.54rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--l-muted); }
+      .ledger-sub { padding: 14px; }
+      .ledger-sub form { width: 100%; }
+      .ledger-sub .field-input { flex: 1 1 140px; min-width: 0; }
+    }
+  </style>
+</head>
+<body class="site">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand brand-logo" href="../index.html"><img loading="eager" fetchpriority="high" decoding="async" class="logo-dark" src="../images/logo.png" alt="Buildopsy" width="2078" height="757"><img loading="eager" decoding="async" class="logo-light" src="../images/logo-white.png" alt="Buildopsy" width="1894" height="548" aria-hidden="true"></a>
+      <nav class="topnav" id="topnav">
+        <a href="index.html" class="on">System Design</a>
+        <a href="ai-slop.html">AI Slop Watch</a>
+        <a href="../calculators.html">Calculators</a><a href="course.html">Courses</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="iconbtn" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <i data-lucide="sun" class="ic-sun"></i>
+          <i data-lucide="moon" class="ic-moon" style="display:none;"></i>
+        </button>
+        <button class="iconbtn navToggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap ledger-wrap">
+    <div class="ledger">
+      <div class="ledger-grid">
+        <aside class="ledger-rail" aria-label="Ledger contents">
+          <div class="ledger-rail-inner">
+            <p class="rail-kicker">Buildopsy / Claim Ledger</p>
+            <p class="rail-date">09–14 DEC<br>2026</p>
+            <p class="rail-stats"><span><b>6</b> claims</span><span><b>5</b> threads</span><span><b>28</b> days</span></p>
+            <nav class="rail-nav" aria-label="Claims in this ledger">
+              <a href="#claim-1"><span class="dot" style="--v:var(--l-stone)"></span>Social media</a>
+              <a href="#claim-2"><span class="dot" style="--v:var(--l-blue)"></span>Microsoft / Azure</a>
+              <a href="#claim-3"><span class="dot" style="--v:var(--l-gold)"></span>Banks</a>
+              <a href="#claim-4"><span class="dot" style="--v:var(--l-gold)"></span>81 .gov servers</a>
+              <a href="#claim-5"><span class="dot" style="--v:var(--l-accent)"></span>One campaign</a>
+              <a href="#claim-6"><span class="dot" style="--v:var(--l-stone)"></span>AI lab bans</a>
+            </nav>
+            <p class="rail-links"><a href="#our-read">Our read</a><a href="#timeline">Timeline</a><a href="#owed">Open questions</a><a href="#deploy">Deploy checks</a><a href="#sources">Sources</a></p>
+          </div>
+        </aside>
+
+        <div class="ledger-main">
+          <header>
+            <div class="hero-kicker">
+              <span class="hero-tag">Claim Ledger</span>
+              <span class="hero-chip">Mukul Kumar Mishra</span>
+              <span class="hero-chip">15 December 2026</span>
+              <span class="hero-chip">20 min read</span>
+            </div>
+            <h1>The Weekend Everything Was Hacked</h1>
+            <p class="hero-sub">A claim ledger for 9–14 December 2026</p>
+          </header>
+          <figure class="ledger-banner">
+            <img src="../images/articles/claim-ledger-banner.png" alt="Illustrative banner: generated art of the NASA logo, a rocket, the US Capitol, the Microsoft logo and a hooded figure at a laptop, overlaid with two X posts. Reuters reports a fresh wave of AI-powered hacks hitting NASA, the Department of Energy and the Patent Office, and nearly 80 other government agencies. Microsoft 365 Status says it is investigating a network-level issue affecting multiple Microsoft 365 services." width="1908" height="824" fetchpriority="high" decoding="async">
+            <figcaption>Illustrative composite. The background art is generated; the two posts are quoted as captured. The Microsoft 365 notice is a service update from the same window and names no cause.</figcaption>
+          </figure>
+          <p class="hero-deck">Over one weekend the feed turned an Azure Storage failure, a Meta disruption, bank login failures and an IIS exploitation wave into one story: everything was hacked at once, and the companies were covering it up. The primary record is less dramatic and stranger in the details. Five threads stretch across 28 days, and in three of them a named company says the cause was not an attack or that no evidence of one has turned up yet. Each viral claim below gets matched to the document it would have to survive. <strong>Buildopsy's reading</strong> is that the two serious events belong to different failure classes: a reliability failure inside Microsoft's own storage fleet and a fast exploitation wave against an IIS flaw patched the day before the first recorded web shell.</p>
+          <h2 id="screenshots">Three posts from the feed</h2>
+          <p class="section-intro">These three captures are what a reader actually saw during the weekend: an outage report, a countdown prediction and an AI-risk warning sharing the same feed. None of them proves anything about the others. Two map to claims below; the third is here because it is what else the algorithm was serving while everyone shouted “hacked”.</p>
+          <div class="shot-strip" role="list" aria-label="Posts under audit">
+            <figure class="slot" role="listitem" id="shot-1">
+              <div class="slot-frame">
+                <img src="../images/articles/claim-ledger-post-01.jpg" alt="X post from The Hormuz Letter: BREAKING: Instagram, WhatsApp and Facebook hit by major global outage, per user reports. 164 replies, 1.1K reposts, 5.6K likes, 1M views." width="1080" height="340" loading="lazy" decoding="async" onload="this.closest('.slot').classList.add('slot--loaded');">
+                <div class="slot-empty"><span class="slot-kicker">Screenshot 01</span><strong>Social media went down, so it is being attacked.</strong><span class="slot-hint">Image did not load</span></div>
+              </div>
+              <figcaption><strong>The Hormuz Letter.</strong> The post reports an outage at Instagram, WhatsApp and Facebook and attributes it to user reports. It names no cause. <a href="#claim-1">Claim 01</a> is the conclusion people jumped to.</figcaption>
+            </figure>
+            <figure class="slot" role="listitem" id="shot-2">
+              <div class="slot-frame">
+                <img src="../images/articles/claim-ledger-post-02.jpg" alt="X post from Skynet: In 42 hours, the Internet will shut down. 11K replies, 22K reposts, 116K likes, 21M views." width="1080" height="264" loading="lazy" decoding="async" onload="this.closest('.slot').classList.add('slot--loaded');">
+                <div class="slot-empty"><span class="slot-kicker">Screenshot 02</span><strong>It all happened in two or three days as one campaign.</strong><span class="slot-hint">Image did not load</span></div>
+              </div>
+              <figcaption><strong>Skynet.</strong> A countdown with no source attached: “In 42 hours, the Internet will shut down.” That is not a report, it is a horoscope. <a href="#claim-5">Claim 05</a> tests the timeline it implies.</figcaption>
+            </figure>
+            <figure class="slot" role="listitem" id="shot-3">
+              <div class="slot-frame">
+                <img src="../images/articles/claim-ledger-post-03.jpg" alt="X post from Watcher Guru: JUST IN: UK Prime Minister warns AI could lead to catastrophe. 104 replies, 65 reposts, 395 likes, 81K views." width="1080" height="280" loading="lazy" decoding="async" onload="this.closest('.slot').classList.add('slot--loaded');">
+                <div class="slot-empty"><span class="slot-kicker">Screenshot 03</span><strong>The AI labs are mass-banning accounts to bury this.</strong><span class="slot-hint">Image did not load</span></div>
+              </div>
+              <figcaption><strong>Watcher Guru.</strong> The post attributes an AI-catastrophe warning to the UK Prime Minister. The ledger does not test that statement; the capture shows the AI-risk material sharing a feed with the outage posts.</figcaption>
+            </figure>
+          </div>
+
+          <h2 id="ledger">The claim ledger</h2>
+          <p class="section-intro">Verdicts are narrow on purpose. Company statements are quoted, not swallowed; counts pulled from an operator's leaked files are stamped as operator records; an unfinished investigation stays unresolved even after the feed has moved on to the next panic. Half-right claims get corrections, not a pass.</p>
+          <dl class="v-key" aria-label="Verdict key">
+            <dt><span class="verdict v-correct">Holds, with corrections</span></dt>
+            <dd>The core survives. A number, unit or scope still needs fixing.</dd>
+            <dt><span class="verdict v-partly">Partly holds</span></dt>
+            <dd>Some instances are confirmed; others are contradicted or unrelated.</dd>
+            <dt><span class="verdict v-norecord">Not on the record</span></dt>
+            <dd>No primary source backs it, and at least one named source says otherwise.</dd>
+            <dt><span class="verdict v-false">Does not hold</span></dt>
+            <dd>The dated record contradicts the claim as written.</dd>
+            <dt><span class="verdict v-open">Unresolved</span></dt>
+            <dd>The primary source hasn't finished yet.</dd>
+          </dl>
+
+          <article class="claim v-norecord" id="claim-1">
+            <div class="claim-head">
+              <span class="claim-no">CLAIM 01</span>
+              <h3>Social media went down, so it is being attacked.</h3>
+              <span class="verdict v-norecord">Not on the record</span>
+            </div>
+            <div class="claim-body">
+              <p>Meta's Instagram, Facebook and WhatsApp wobbled on 14 December, and Downdetector even caught reports about Muse, its AI agent. On Instagram the tracker showed about 34,000 reports at 11:45 p.m. Eastern on Sunday, which is 04:45 UTC on 14 December, down to fewer than 200 by 6:40 a.m. Eastern, or 11:40 UTC. Meta spokesperson Andy Stone then posted the line that killed the weekend's best theory: <strong>“A technical issue in an internal system disrupted some of our services. This was not a cyber attack. We resolved the issue as quickly as possible, and we apologize for any inconvenience.”</strong></p>
+              <p>Meta still has not said which internal system fell over. Android Police noted that the company had not said whether the outage was linked to Azure's earlier mess, and nothing in this ledger offers evidence of a link. A company denial is not a root-cause report. It is, however, the only direct account of cause in play, and nobody in these sources contradicts it.</p>
+            </div>
+          </article>
+
+          <article class="claim v-open" id="claim-2">
+            <div class="claim-head">
+              <span class="claim-no">CLAIM 02</span>
+              <h3>The Azure outage is another Microsoft hack.</h3>
+              <span class="verdict v-open">Unresolved</span>
+            </div>
+            <div class="claim-body">
+              <p>At 17:20 UTC on 13 December Microsoft's status history (tracking ID YG6T-SK8) logs the start of an Azure Storage failure across a subset of clusters in multiple regions. By 19:15 UTC engineers had fingered a suspect mechanism in the Host Agent, RDAgent, which was dying or refusing to start. Five minutes later Microsoft paused deployment activity across its standard deployment systems. After that, new server failures stopped climbing.</p>
+              <p>The entry says that <strong>“during the early stages of our investigation”</strong> it found <strong>“no evidence that this incident was caused by a cybersecurity event”</strong> and cites indications of memory corruption inside the agent. It also admits nobody has pinned down the precise change or the mechanism behind the corruption. That is a status page, not a post-mortem. Recovery crawled from 7% of impacted scale units mitigated at 20:11 UTC, to approximately 97.8% of affected storage nodes restored at 00:28 UTC, to the remaining 2.2% (a complement derived from that approximate figure) at 04:30 UTC. The last sliver alone took 4 hours 2 minutes. Pricing a window like that is what the <a href="../tools/downtime-cost-calculator.html">downtime cost calculator</a> is for: monthly revenue at risk times minutes down, and any SLA credit owed.</p>
+              <p>A preliminary post-incident review is due within 72 hours of full mitigation, which puts the deadline at <strong>04:30 UTC on Thursday 17 December</strong>; a final review follows. Until then, “attack” is not on the record, and neither is “software change”. Microsoft gives no region count, no customer count and no data-loss statement. It says only that actual impact varied between customers and resources.</p>
+            </div>
+          </article>
+          <article class="claim v-partly" id="claim-3">
+            <div class="claim-head">
+              <span class="claim-no">CLAIM 03</span>
+              <h3>Banks are being hit.</h3>
+              <span class="verdict v-partly">Partly holds</span>
+            </div>
+            <div class="claim-body">
+              <p>Four separate episodes are hiding behind that sentence, and nothing in the record connects them. On 16 November JPMorgan Chase blamed a transaction outage on a software bug in an on-premise hardware system and told the Associated Press through spokesman Joe Evangelisti that it was <strong>“not cyber-related”</strong>. Other banks got dragged in only as parties to Chase transactions; Zelle payments queued up.</p>
+              <p>Principal Financial Group, which owns Principal Bank, spotted suspicious activity late on 2 December. Within minutes it was investigating and pulling certain back-end systems offline; on 3 December it took customer-facing systems offline as a precaution. Its 14 December update says bringing systems back online requires rigorous security checks and testing, gives no confirmed date for full restoration, and keeps the investigation into the incident ongoing. Nobody has been named. A Principal spokesperson told the Business Record that its investigation had not found any impact to customer data or customer accounts.</p>
+              <p>On 2 December Wells Fargo customers reported login failures; as of 3 December the bank still had not publicly explained why. On 11 December Chase admitted another access issue while Bank of America and Wells Fargo customers reported problems too, with no common cause established. None of the four names an AI tool. Principal's investigation opened 12 days before Meta's outage reports. What joins these episodes is when people noticed them, not what caused them.</p>
+            </div>
+          </article>
+          <section class="ledger-sub" aria-label="Newsletter">
+            <div>
+              <span class="sub-tag">Newsletter</span>
+              <p class="sub-title">Research notes by email</p>
+              <p class="sub-desc">One email when a new audit ships: primary sources, the arithmetic, and the limits of the record. No fixed schedule. Unsubscribe anytime.</p>
+            </div>
+            <form action="https://buttondown.email/api/emails/embed-subscribe/buildopsy" method="post" target="_blank">
+              <input type="email" name="email" required placeholder="you@example.com" class="field-input" aria-label="Email address">
+              <input type="hidden" name="embed" value="1">
+              <button class="btn btn-primary" type="submit">Subscribe</button>
+            </form>
+          </section>
+
+          <article class="claim v-partly" id="claim-4">
+            <div class="claim-head">
+              <span class="claim-no">CLAIM 04</span>
+              <h3>AI broke into 81 US government sites in under 13 hours.</h3>
+              <span class="verdict v-partly">Partly holds</span>
+            </div>
+            <div class="claim-body">
+              <p>CVE-2026-142748, NemesIIS to its friends, is a code-injection flaw in the ASP.NET runtime compilation pipeline in .NET Framework 3.5 and 4.6.2 to 4.8.1 that lets an unauthenticated attacker run code on IIS servers. Microsoft patched it on 8 December. CISA put it on the Known Exploited Vulnerabilities list on 9 December. SOCRadar dates the first public proof-of-concept commit to 07:58 UTC that day.</p>
+              <p>Infrawatch got hold of an exposed register the operator kept and counted working web shells on <strong>81 U.S. government servers at 65 government bodies</strong> between 13:24 UTC on 9 December and 02:09 UTC on 10 December: 12 hours 45 minutes. On 31 servers the operator logged SYSTEM-level control. The register held 144 shells on 92 servers; 123 answered the operator's test on the 81 counted servers. The task counter went from 3726 to 4654, at least 928 tasks, or 1.21 a minute over the 765-minute window. Attempts against at least 1,386 U.S. military servers all failed.</p>
+              <p>So was it AI? Microsoft's Threat Intelligence team says it <strong>directly observed ARTEX</strong>, an agentic offensive framework, in “many of the attacks” exploiting CVE-2026-142748, alongside other unidentified frameworks. Infrawatch assesses the operator almost certainly used ARTEX or a fork based on task naming, folder layout and helper scripts. SOCRadar, reading the same operator's files, calls the activity consistent with an agentic framework at low-to-moderate confidence and found no framework name, configuration or API key on the server to confirm it. The AI label therefore rests on one vendor's direct observation and two vendors' structural assessments, and it is not confirmed for every one of the 81.</p>
+              <div class="table-wrap">
+                <table class="count-table">
+                  <thead><tr><th scope="col">Source</th><th scope="col">Count</th><th scope="col">What is being counted</th></tr></thead>
+                  <tbody>
+                    <tr><td data-label="Source">Infrawatch</td><td data-label="Count">81 servers · 65 bodies · 31 SYSTEM</td><td data-label="What is being counted">Working web shell in the operator's register through 02:09 UTC, 10 Dec</td></tr>
+                    <tr><td data-label="Source">SOCRadar (updated 13 Dec)</td><td data-label="Count">92 hosts · 78 organisations · 150 shells · 38 SYSTEM · code execution at 96 organisations</td><td data-label="What is being counted">Operator files through 11 Dec; first count was 83 hosts at 65 organisations</td></tr>
+                    <tr><td data-label="Source">Hudson Rock</td><td data-label="Count">91 hostnames (90 .gov) · 57 identity records across 44 hostnames (43 .gov) · SYSTEM on 14 hostnames</td><td data-label="What is being counted">One exposed workspace's files; not independently confirmed breaches</td></tr>
+                    <tr><td data-label="Source">Reuters</td><td data-label="Count">about 80 victims</td><td data-label="What is being counted">Logs reviewed; named NASA, DOE, Patent Office, Park Service, Oak Ridge and Nevada National Security Site</td></tr>
+                    <tr><td data-label="Source">TechCrunch / Anurag Sen</td><td data-label="Count">1,800 unpatched .gov servers</td><td data-label="What is being counted">Exposure, not victims</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>The table also corrects the post. “Sites” should be servers: <strong>81 servers at 65 bodies</strong>, not 81 websites. And 81 is one cut-off from one operator's register, not a grand total for the wave. SOCRadar's later read of the same operator reaches 92 hosts at 78 organisations, and Reuters reports that Hudson Rock and SOCRadar put potential victims from two operators above 300. The AI element is established for part of the activity, not all of it, which is why this one lands as Partly holds rather than a clean pass.</p>
+              <p>The wave is wider than the U.S. government. SOCRadar's 12 December report describes a second, separate operator that left in-memory loaders on 532 hosts in 56 countries and ran ARTEX with a DeepSeek model. It found no shared infrastructure, tooling or victims between the two.</p>
+              <p>Two victims have confirmed publicly. The U.S. Patent Office reported a “deliberate intrusion” with “very limited” impact and no evidence that sensitive data was compromised. Kentucky's state government said it detected malicious activity and isolated the server. Reuters said the vast majority of roughly 80 victims did not respond to its questions.</p>
+              <p>Patching a server is not the same as evicting whoever is already on it. SOCRadar's read of the operator files says the web shell pulled the ASP.NET MachineKey from memory, which would let an attacker keep signing ViewState after the CVE is closed. Hudson Rock's workspace notes also mention machine-key inspection, though Hudson Rock cautions its files do not establish usable extracted keys. <a href="php2shell-patch-window-audit.html">The PHP2Shell audit</a> traced the same gap between a published fix and a patched fleet.</p>
+            </div>
+          </article>
+          <article class="claim v-false" id="claim-5">
+            <div class="claim-head">
+              <span class="claim-no">CLAIM 05</span>
+              <h3>It all happened in two or three days as one campaign.</h3>
+              <span class="verdict v-false">Does not hold</span>
+            </div>
+            <div class="claim-body">
+              <p>The threads are real. The single-campaign story is not. Chase's software bug is 16 November, Principal's suspicious activity 2 December, the NemesIIS exploitation 9–10 December, Azure Storage 13 December and Meta's disruption 14 December. First to last is <strong>28 days</strong>, not two or three.</p>
+              <p>They are also different species of failure: a software defect, a security incident with an unidentified initial vector, an exploitation campaign against an unpatched web vulnerability, a host-agent failure under investigation, and an internal technical issue at a social network. No named firm or agency in this ledger attributes the Azure or Meta failures to the IIS campaign, and the firms that documented the campaign scoped their findings to NemesIIS.</p>
+              <p>A feed shows six screenshots in a row, so the events feel simultaneous. The Azure failure began four days after the first recorded web shell and about eleven and a half hours before Meta's outage reports. No published evidence links the IIS campaign to either.</p>
+            </div>
+          </article>
+
+          <article class="claim v-norecord" id="claim-6">
+            <div class="claim-head">
+              <span class="claim-no">CLAIM 06</span>
+              <h3>The AI labs are mass-banning accounts to bury this.</h3>
+              <span class="verdict v-norecord">Not on the record</span>
+            </div>
+            <div class="claim-body">
+              <p>Anthropic's help centre lists the grounds for a ban — repeated usage-policy violations, creating an account from an unsupported location, terms-of-service violations — and says a banned user can still log in and appeal. Enforcement is real, and so are false positives. Issue threads describe Claude Code review loops, extension background activity and reconnect loops triggering suspensions (<a href="https://github.com/anthropics/claude-code/issues/41046">#41046</a>, <a href="https://github.com/anthropics/claude-code/issues/100182">#100182</a>, <a href="https://github.com/anthropics/claude-code-action/issues/641">#641</a>), and an r/Anthropic thread describes a Max account disabled for “cybersecurity” after a fictional game-design conversation.</p>
+              <p>Those are user reports and issue threads, not company admissions. They describe an abuse classifier having a bad day. None of it is a document about Azure, Meta or the NemesIIS wave. The arithmetic-prompt suspension anecdote that circulated with this cycle did not survive verification and is out. A classifier that mistakes a prompt for an attack is a bug in the bouncer, not evidence that a storage agent crashed four days later. Related audits of AI systems failing in public are on <a href="ai-slop.html">AI Slop Watch</a>.</p>
+            </div>
+          </article>
+
+          <h2 id="our-read">Our read: a patch gap and a Host Agent bug, not the internet on fire</h2>
+          <p class="section-intro">Six verdicts tell you which document backs which claim. They do not tell you what we think happened. That argument is below, kept separate from the sourced facts so you can disagree with the judgment without arguing about the numbers.</p>
+          <div class="read-box">
+            <h3>What we think the record actually shows</h3>
+            <ol>
+              <li><strong>The feed mashed two completely different failures into one plot.</strong> Azure Storage fell over inside Microsoft's own fleet. The status entry names the Host Agent, RDAgent, says early in its investigation that it found no evidence of a cybersecurity event, and shows that pausing standard deployments at 19:20 UTC stopped new failures climbing. Meanwhile NemesIIS is an ordinary, ugly patch story: CVE-2026-142748 was patched on 8 December, and the operator's first logged web shell lands at 13:24 UTC on 9 December. A bad cloud day and a fast patching gap are not “the internet being hacked”. Treating them as one event makes the reliability failure sound like an attack and the exploitation wave sound like a shutdown.</li>
+              <li><strong>The “AI hack” label is real, just smaller than the headline.</strong> Microsoft says it directly observed ARTEX in “many of the attacks”, with other unidentified frameworks in the mix. Infrawatch calls ARTEX or a fork almost certain from the operator's tooling. SOCRadar says the activity is consistent with an agentic framework at low-to-moderate confidence and found no framework name, configuration or API key on the server. We would write “agent-assisted”, not “AI hacked 81 sites”. What changed is throughput: 928 tasks in 12 hours 45 minutes, 1.21 a minute, with the first exploit attempt at 07:28 UTC on 9 December landing 30 minutes before the first public proof-of-concept commit at 07:58.</li>
+              <li><strong>The number to plan around is 12 hours 45 minutes, not 81.</strong> 81 servers at 65 bodies is one cut-off from one operator's register. SOCRadar's later read of the same files reaches 92 hosts at 78 organisations, and a second operator reaches 532 hosts in 56 countries. All of those are attacker-side numbers, not victim confirmations, so we treat them as a floor. We also treat the sub-13-hour window as the real finding: patched 8 December, on CISA's exploited list 9 December, SYSTEM-level control on 31 of the 81 counted servers by 02:09 UTC on 10 December. If your patch-and-reimage cycle takes longer than a day, this cadence is already ahead of you.</li>
+              <li><strong>The Azure tail is the bit your incident plan gets wrong.</strong> The remaining roughly 2.2% of affected storage nodes, derived from Microsoft's approximately 97.8% restored, took 4 hours 2 minutes: about 36% of the 11 h 10 min incident. “97.8% restored” sounds like the finish line; for customers on the remaining nodes the outage had another four hours to run. If the preliminary PIR confirms a change inside Microsoft's deployment systems, the question for the rest of us is why a standard rollout could put a fleet in that state, and why the freeze that stopped it only arrived at 19:20 UTC, two hours after impact began at 17:20.</li>
+              <li><strong>The victim count is the attackers' paperwork, not an audit.</strong> Only two named victims, the U.S. Patent Office and Kentucky, had publicly confirmed an intrusion in the sources reviewed here; everything else came from files the operators left exposed. We do not think that gap is a cover-up. We think it is a reporting limit: a number pulled from an attacker's logs is a lead, and until named agencies confirm their own breaches, “about 80 victims” is a tally from the hackers' side of the table.</li>
+            </ol>
+            <p class="read-hedge"><strong>What would change our mind.</strong> A preliminary PIR naming a specific change and a memory-corruption mechanism inside RDAgent would settle claim 02 and leave our split reading intact; evidence tying an IIS operator to Azure or Meta would break it. Victim confirmations from named agencies above the operator-file counts would move those totals from lead to finding. And if Microsoft's final review finds evidence of a cybersecurity event its initial analysis missed, claim 02 flips verdict.</p>
+          </div>
+
+          <h2 id="timeline">Four weeks, five threads</h2>
+          <p class="section-intro">The events behind the six claims on one clock. Times are UTC; where a source gives only a date, the clock column stays empty because we are not inventing a time for it.</p>
+
+          <p class="tl-day">Mon 16 Nov 2026</p>
+          <ul class="tl">
+            <li class="tl-item"><span class="tl-time"></span><div class="tl-body">JPMorgan Chase attributes a transaction disruption to a software bug in an on-premise hardware system, <strong>“not cyber-related”</strong>. Zelle payments at other banks are delayed.</div></li>
+          </ul>
+
+          <p class="tl-day">Wed 2 Dec 2026</p>
+          <ul class="tl">
+            <li class="tl-item"><span class="tl-time"></span><div class="tl-body">Principal detects suspicious activity late in the day, takes back-end systems offline within minutes, and takes customer-facing systems offline on 3 December as a precaution.</div></li>
+            <li class="tl-item"><span class="tl-time"></span><div class="tl-body">Wells Fargo customers report login failures; the bank has not explained the cause as of 3 December.</div></li>
+          </ul>
+
+          <p class="tl-day">Tue 8 Dec 2026</p>
+          <ul class="tl">
+            <li class="tl-item"><span class="tl-time"></span><div class="tl-body">Microsoft releases the .NET Framework update for CVE-2026-142748 (NemesIIS).</div></li>
+          </ul>
+
+          <p class="tl-day">Wed 9 Dec 2026</p>
+          <ul class="tl">
+            <li class="tl-item"><span class="tl-time">07:28</span><div class="tl-body">Infrawatch sensors record the first exploit attempt.</div></li>
+            <li class="tl-item"><span class="tl-time">07:58</span><div class="tl-body">First public proof-of-concept commit, per SOCRadar.</div></li>
+            <li class="tl-item"><span class="tl-time">13:24</span><div class="tl-body">Operator's first logged record: a working web shell on a city server and attempts on six federal servers.</div></li>
+            <li class="tl-item"><span class="tl-time"></span><div class="tl-body">CISA adds CVE-2026-142748 to the Known Exploited Vulnerabilities catalog.</div></li>
+          </ul>
+
+          <p class="tl-day">Thu 10 Dec 2026</p>
+          <ul class="tl">
+            <li class="tl-item"><span class="tl-time">02:09</span><div class="tl-body">Infrawatch's last count from the register: <strong>81 U.S. government servers</strong> with a working web shell.</div></li>
+            <li class="tl-item"><span class="tl-time">09:46</span><div class="tl-body">The operator's working folder becomes publicly readable.</div></li>
+            <li class="tl-item"><span class="tl-time"></span><div class="tl-body">Out-of-band update for a separate IIS flaw, CVE-2026-105519.</div></li>
+          </ul>
+
+          <p class="tl-day">Fri 11 Dec 2026</p>
+          <ul class="tl">
+            <li class="tl-item"><span class="tl-time"></span><div class="tl-body">Microsoft Threat Intelligence says ARTEX was directly observed in many NemesIIS attacks. Infrawatch and Hudson Rock publish their analyses.</div></li>
+          </ul>
+
+          <p class="tl-day">Sun 13 Dec 2026</p>
+          <ul class="tl">
+            <li class="tl-item"><span class="tl-time">17:20</span><div class="tl-body">Azure Storage impact begins across a subset of clusters in multiple regions.</div></li>
+            <li class="tl-item"><span class="tl-time">19:15</span><div class="tl-body">Engineers identify a suspected failure mechanism in the Host Agent, RDAgent.</div></li>
+            <li class="tl-item"><span class="tl-time">19:20</span><div class="tl-body">Standard deployments paused; the rate of new server failures stabilises.</div></li>
+            <li class="tl-item"><span class="tl-time">20:11</span><div class="tl-body">Recovery procedure validated; 7% of impacted scale units mitigated.</div></li>
+            <li class="tl-item"><span class="tl-time">23:46</span><div class="tl-body">Recovery expanded across affected clusters; the majority of remaining scale units mitigated.</div></li>
+          </ul>
+
+          <p class="tl-day">Mon 14 Dec 2026</p>
+          <ul class="tl">
+            <li class="tl-item"><span class="tl-time">00:28</span><div class="tl-body">Approximately 97.8% of affected storage nodes restored; a recovery limitation remains.</div></li>
+            <li class="tl-item"><span class="tl-time">04:30</span><div class="tl-body">Remaining nodes restored. The 72-hour preliminary PIR clock starts, ending 04:30 UTC on 17 December.</div></li>
+            <li class="tl-item"><span class="tl-time">04:45</span><div class="tl-body">About 34,000 Instagram problem reports on Downdetector, 11:45 p.m. Eastern on Sunday. Meta's disruption has begun; Andy Stone will call it “not a cyber attack”.</div></li>
+          </ul>
+
+          <p class="tl-day">Tue 15 Dec 2026</p>
+          <ul class="tl">
+            <li class="tl-item"><span class="tl-time"></span><div class="tl-body">This ledger published.</div></li>
+          </ul>
+          <h2 id="owed">What the record still owes</h2>
+          <p class="section-intro">Every item below is a hole the sources leave open. Some have a document and a deadline attached; others just have a gap where an answer should be.</p>
+          <ul class="owed">
+            <li><span class="owed-state">Awaiting</span><strong>Azure preliminary PIR</strong><span class="owed-text">Due by 04:30 UTC on Thursday 17 December, 72 hours after full mitigation. Read it for the specific change, the corruption mechanism, the affected region and service list, and whether deployment safety gates change.</span></li>
+            <li><span class="owed-state">Open</span><strong>A victim-confirmed count for the NemesIIS wave</strong><span class="owed-text">Infrawatch 81 servers at 65 bodies, SOCRadar 92 hosts at 78 organisations, Hudson Rock 91 hostnames: all derive from operator files. In the sources reviewed here, the U.S. Patent Office and Kentucky are the only two named victims that have publicly confirmed an intrusion.</span></li>
+            <li><span class="owed-state">Open</span><strong>Whether the two IIS operators overlap</strong><span class="owed-text">SOCRadar says the operator behind 532 hosts in 56 countries shares no infrastructure, tooling or victims with the government-focused operator. Both used NemesIIS; no shared link is established.</span></li>
+            <li><span class="owed-state">Open</span><strong>Meta's internal system</strong><span class="owed-text">Meta has not said which system failed or published a root cause. Its statement rules out a cyberattack; it does not explain the failure.</span></li>
+            <li><span class="owed-state">Open</span><strong>Who ran the IIS campaign</strong><span class="owed-text">Infrawatch describes a Chinese-speaking actor on the basis of working notes partly in Chinese. No government or company in this ledger attributes the campaign to a named group or state.</span></li>
+          </ul>
+
+          <h2 id="deploy">If your deploy is the suspect</h2>
+          <div class="deploy-box">
+            <h3>Five checks from the Azure timeline</h3>
+            <p>Azure may be a mess, but its status history is the best worked example we have of a question every deploy owner faces: was it our change? Watch how long Microsoft keeps that question open before answering it.</p>
+            <ol>
+              <li><strong>Put a deploy marker on every log line.</strong> Build SHA and deploy ID, joined to error onset. Without the marker, “was it the deploy?” is answered from memory, which is another way of saying answered by whoever has the loudest recollection.</li>
+              <li><strong>Freeze and watch the derivative.</strong> Microsoft paused deployments at 19:20 and new server failures stopped climbing. That is a correlation test, and the status entry treats it as a lead rather than a confirmed cause. Treat it the same way in your own incident notes.</li>
+              <li><strong>Compare cohorts before blaming the fleet.</strong> Canary against stable, one service against all of them. A fleet-wide symptom with no cohort boundary is a reason to keep looking, not a licence to point at the last release.</li>
+              <li><strong>Validate recovery on a small set first.</strong> At 20:11 Microsoft had cleared agent state and reset health on multiple affected servers before fleet-wide automation at 23:46. The spread was 7% at 20:11, 97.8% at 00:28, the rest at 04:30.</li>
+              <li><strong>Write the PIR clock down before the incident.</strong> Microsoft committed to a preliminary review within 72 hours of full mitigation. A deadline turns “we are investigating” into a checkable promise. An <a href="../tools/error-budget-calculator.html">error budget calculator</a> turns an SLO into minutes per month and shows how long the budget lasts at a given burn.</li>
+            </ol>
+          </div>
+
+          <p class="closing">Nothing in this record shows one campaign. The five threads span 28 days, and the two that landed closest together, Azure Storage at 17:20 UTC on 13 December and the peak of Meta's outage reports at 04:45 UTC on 14 December, sit less than twelve hours apart with no published link between them. Our reading is simpler than the feed's: a patch gap and a Host Agent bug shared a calendar, and the panic did the rest. The nearest test is the preliminary PIR: if it names a specific change and a mechanism for the memory corruption, claim 02 stops being unresolved. Until then a deployment pause is a lead, and a real exploitation wave is not an explanation for a storage failure four days later.</p>
+
+          <p class="article-byline">By <a href="../about.html#author-mukul">Mukul Kumar Mishra</a> <a class="byline-in" href="https://www.linkedin.com/in/mukul-kumar-b9b33b428/" target="_blank" rel="me noopener noreferrer" aria-label="Mukul Kumar Mishra on LinkedIn" title="Mukul Kumar Mishra on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.09 2.09 0 1 0 0 4.18 2.09 2.09 0 0 0 0-4.18zM3 9h3.96v12H3zM9 9h3.8v1.64h.05c.53-1.01 1.83-2.08 3.76-2.08 4.02 0 4.77 2.65 4.77 6.1V21h-3.96v-5.62c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98V21H9z"/></svg></a> &middot; Claim audit &middot; Published 15 December 2026 &middot; All times UTC unless stated &middot; Sources checked 14 December 2026, 18:00 UTC</p>
+
+          <details class="src" id="sources">
+            <summary>Sources and method (checked 14 December 2026)</summary>
+            <div class="src-body">
+              <p class="src-note"><strong>Next check.</strong> Azure preliminary PIR due by 04:30 UTC, Thursday 17 December. Verdict 02 changes when it lands.</p>
+              <p class="src-note"><strong>Method.</strong> Cut-off 14 December 2026, 18:00 UTC. We rigorously vetted our research and findings against the primary documents behind every claim: status pages, vendor advisories, incident reports, company statements and the operators' own exposed files where those were the only record. We checked the quoted wording against the page, recomputed every figure, and dropped claims we could not trace. Company statements are attributed, not adopted; counts from operator files are labelled operator records, not confirmed breaches; unfinished investigations stay unresolved. The method is the one we use across claim audits: quote the claim, find the document it rests on, check the number.</p>
+              <p class="src-note"><strong>Arithmetic performed here.</strong></p>
+              <ul class="calc-list">
+                <li>Azure impact: 17:20 UTC 13 Dec to 04:30 UTC 14 Dec = <code>11 h 10 min = 670 min</code>.</li>
+                <li>Remaining share (derived): 100 − 97.8 = <code>2.2%</code> of affected storage nodes; 00:28 to 04:30 UTC = <code>4 h 02 min = 242 min</code>; 242 ÷ 670 = <code>36.1%</code> of the incident window.</li>
+                <li>First exploit attempt 07:28 UTC to first public PoC commit 07:58 UTC on 9 Dec = <code>30 min</code>.</li>
+                <li>7% mitigated at 20:11 to “majority” at 23:46 = <code>3 h 35 min</code>.</li>
+                <li>Preliminary PIR deadline: 04:30 UTC 14 Dec + 72 h = <code>04:30 UTC 17 Dec</code>.</li>
+                <li>Infrawatch window: 13:24 UTC 9 Dec to 02:09 UTC 10 Dec = <code>12 h 45 min = 765 min</code>; 928 tasks ÷ 765 min = <code>1.21 tasks/min</code>.</li>
+                <li>16 Nov to 14 Dec = <code>28 days</code>. Azure 17:20 UTC 13 Dec to Meta's 04:45 UTC 14 Dec count = <code>11 h 25 min</code>; 04:45 UTC = 11:45 p.m. Eastern Standard Time (UTC−5) on 13 December.</li>
+                <li>Infrawatch register: 144 shells on 92 servers; 123 working shells on the 81 counted servers.</li>
+              </ul>
+              <div class="src-group">
+                <h4>Primary documents</h4>
+                <ul>
+                  <li><a href="https://azure.status.microsoft/en-us/status/history/?trackingId=YG6T-SK8">Azure status history, tracking ID YG6T-SK8</a>, 14 December 2026.</li>
+                  <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security Blog, NemesIIS exploitation and Defender guidance</a>, 11 December 2026.</li>
+                  <li><a href="https://infrawatch.com/blog/artex-us-government-servers-nemesiis">Infrawatch, ARTEX and the U.S. government server register</a>, 11 December 2026.</li>
+                  <li><a href="https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/">SOCRadar, U.S. government exploitation</a>, 11 December, updated 13 December 2026.</li>
+                  <li><a href="https://www.principal.com/service-update">Principal Financial Group service update</a>, updated 14 December 2026.</li>
+                </ul>
+              </div>
+              <p class="src-note"><strong>Also reviewed, without links here:</strong> CISA alert (10 Dec); Hudson Rock (11 Dec); SOCRadar second-operator report (12 Dec); Reuters via CNA and The Globe and Mail (14 Dec); TechCrunch (14 Dec); CNBC and Reuters via Investing.com (14 Dec); Fortune via Yahoo Finance (6 Dec); Business Record (7 Dec); TMC Insight (11 Dec); Anthropic Help Center; GitHub issues #41046, #100182 and #641; r/Anthropic thread. Counts from operator files remain operator records, not confirmed breaches.</p>
+            </div>
+          </details>
+
+          <section data-support-card hidden>
+            <div class="support-card">
+              <div class="support-card-copy">
+                <h2>Did this ledger help?</h2>
+                <p class="fl-desc">Research like this is free and ad-free today. Reader support helps maintain the sources and build new tools.</p>
+              </div>
+              <a class="support-bmac-link" data-support-link href="https://buymeacoffee.com/buildopsy" target="_blank" rel="noopener noreferrer" aria-label="Support Buildopsy on Buy Me a Coffee"><img data-support-image alt="Buy me a coffee" width="217" height="48" src="../images/buymeacoffee-button-yellow.png"></a>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer class="ledger-foot">
+        <span><a href="../about.html#author-mukul">Mukul Kumar Mishra</a></span>
+        <div class="share-row" data-share-row>
+          <a class="chip" data-share="x" href="#" rel="noopener" target="_blank" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.038 9.189L24 22.846h-7.406l-5.804-7.584-6.64 7.584H.47l8.6-9.831L0 1.153h7.594l5.247 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a>
+          <a class="chip" data-share="hn" href="#" rel="noopener" target="_blank" aria-label="Share on Hacker News" title="Share on Hacker News"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 7.5 12 13l4.5-5.5M12 13v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="chip" data-share="reddit" href="#" rel="noopener" target="_blank" aria-label="Share on Reddit" title="Share on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="12.5" r="1.1" fill="currentColor"/><circle cx="15" cy="12.5" r="1.1" fill="currentColor"/><path d="M8.5 16c2.2 1.6 4.8 1.6 7 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 5.5l1.1-2.4 2.4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="3.6" r="1.1" fill="currentColor"/></svg></a>
+          <a class="chip" data-share="linkedin" href="#" rel="noopener" target="_blank" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.09 2.09 0 1 0 0 4.18 2.09 2.09 0 0 0 0-4.18zM3 9h3.96v12H3zM9 9h3.8v1.64h.05c.53-1.01 1.83-2.08 3.76-2.08 4.02 0 4.77 2.65 4.77 6.1V21h-3.96v-5.62c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98V21H9z"/></svg></a>
+          <a class="chip" data-share="copy" href="#" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        </div>
+        <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i data-lucide="arrow-up"></i> Back to Top</a>
+      </footer>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <span>&copy; <span id="year"></span> Buildopsy</span>
+      <span class="footer-links"><a href="../about.html">About</a> &middot; <a href="../pricing.html">Pricing</a> &middot; <a href="../contact.html">Contact</a> &middot; <a href="../privacy.html">Privacy</a><span class="footer-social"><a class="brand-social-link" href="https://x.com/BuildOpsy" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on X" title="Buildopsy on X"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.038 9.189L24 22.846h-7.406l-5.804-7.584-6.64 7.584H.47l8.6-9.831L0 1.153h7.594l5.247 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a><a class="brand-social-link" href="https://www.linkedin.com/company/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on LinkedIn" title="Buildopsy on LinkedIn"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.09 2.09 0 1 0 0 4.18 2.09 2.09 0 0 0 0-4.18zM3 9h3.96v12H3zM9 9h3.8v1.64h.05c.53-1.01 1.83-2.08 3.76-2.08 4.02 0 4.77 2.65 4.77 6.1V21h-3.96v-5.62c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98V21H9z"/></svg></a><a class="brand-social-link" href="https://www.instagram.com/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on Instagram" title="Buildopsy on Instagram"><svg class="brand-icon-outline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.25"/><circle cx="12" cy="12" r="4.25"/><circle class="brand-icon-dot" cx="18.1" cy="5.9" r="0.8"/></svg></a></span></span>
+    </div>
+  </footer>
+  <script>
+    (function(){var row=document.querySelector('.share-row[data-share-row]');if(!row)return;var c=document.querySelector('link[rel="canonical"]');var u=c?c.getAttribute('href'):location.href;var t=document.title;function q(s){return encodeURIComponent(s);}var links={x:'https://twitter.com/intent/tweet?url='+q(u)+'&text='+q(t),hn:'https://news.ycombinator.com/submitlink?u='+q(u)+'&t='+q(t),reddit:'https://www.reddit.com/submit?url='+q(u)+'&title='+q(t),linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+q(u)};var as=row.querySelectorAll('a[data-share]');for(var i=0;i<as.length;i++)(function(a){var k=a.getAttribute('data-share');if(k==='copy'){a.addEventListener('click',function(e){e.preventDefault();var done=function(){a.classList.add('is-copied');a.setAttribute('aria-label','Link copied');setTimeout(function(){a.classList.remove('is-copied');a.setAttribute('aria-label','Copy link');},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,done);}else{var ta=document.createElement('textarea');ta.value=u;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(err){}document.body.removeChild(ta);done();}});}else if(links[k]){a.setAttribute('href',links[k]);}})(as[i]);})();
+  </script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var root = document.documentElement;
+    if (localStorage.getItem('pf-theme') === 'dark') root.classList.add('dark');
+    function syncIcons() { var dark = root.classList.contains('dark'); document.querySelector('.ic-sun').style.display = dark ? 'none' : ''; document.querySelector('.ic-moon').style.display = dark ? '' : 'none'; }
+    syncIcons();
+    document.getElementById('themeToggle').addEventListener('click', function () { root.classList.toggle('dark'); localStorage.setItem('pf-theme', root.classList.contains('dark') ? 'dark' : 'light'); syncIcons(); });
+    (window.lucide?lucide.createIcons():document.addEventListener('DOMContentLoaded',function(){window.lucide&&lucide.createIcons();}));
+  </script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/support.js"></script>
+</body>
+</html>
