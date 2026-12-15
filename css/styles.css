@@ -75,6 +75,8 @@ a:hover { color: var(--lime); }
 a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 2px; }
 p a, li a, td a, th a, dd a, dt a, blockquote a, figcaption a, .prose a, .bio a, .fl-desc a, .page-lede a, .article-byline a, .tip a, .footer-links a, .sec-link, .sd-path-links a, .sd-crumb a { font-style: italic; }
 .btn, .chip, .brand, .topnav a, .feature-link, .feature-link-title, .article-card, .calc-directory-card, .social-link, .brand-social-link, .share-row a, .iconbtn { font-style: normal; }
+#articleList .feature-link, #slopList .feature-link { position: relative; }
+#articleList .feature-link-title::after, #slopList .feature-link-title::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);

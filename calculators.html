@@ -29,6 +29,42 @@
   <script>if (localStorage.getItem('pf-theme') !== 'light') document.documentElement.classList.add('dark');</script>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/radar.css">
+  <style>
+    .cl-page { --cl-accent: #0369a1; --cl-accent-2: #16a34a; --cl-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding-bottom: 12px; }
+    :root.dark .cl-page { --cl-accent: #38bdf8; --cl-accent-2: #a3e635; }
+    .cl-crumb-wrap { padding-top: 16px; }
+    .cl-crumb { margin: 0; }
+    .cl-crumb a { display: inline-flex; align-items: center; gap: 6px; color: var(--mist); font-family: var(--cl-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+    .cl-crumb a:hover { color: var(--cl-accent); }
+    .cl-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background-color: var(--card); background-image: linear-gradient(color-mix(in srgb, var(--cl-accent) 10%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--cl-accent) 10%, transparent) 1px, transparent 1px), radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--cl-accent-2) 16%, transparent), transparent 36%); background-size: 36px 36px, 36px 36px, auto; }
+    .cl-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 7px; background: linear-gradient(90deg, var(--cl-accent), var(--cl-accent-2)); transform-origin: left center; animation: cl-line-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .cl-hero-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr); gap: 28px; align-items: end; padding-top: clamp(26px, 4vw, 46px); padding-bottom: clamp(26px, 4vw, 42px); animation: cl-rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .cl-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+    .cl-tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--cl-accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cl-accent) 36%, var(--line)); color: var(--cl-accent); font-family: var(--cl-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .cl-chip { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--mist); font-family: var(--cl-mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .cl-hero h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 5.8vw, 4.8rem); line-height: 0.96; letter-spacing: -0.045em; color: var(--heading); }
+    .cl-hero h1 span { color: var(--cl-accent); }
+    .cl-lede { margin: 16px 0 0; max-width: 52ch; color: var(--mist); font-size: 1rem; line-height: 1.62; }
+    .cl-hero-panel { display: grid; gap: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .cl-panel-title { margin: 0 0 6px; font-family: var(--cl-mono); font-size: 0.58rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--cl-accent); }
+    .cl-hero-panel a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--paper); font-size: 0.82rem; text-decoration: none; }
+    .cl-hero-panel a:last-child { border-bottom: 0; }
+    .cl-hero-panel a b { color: var(--cl-accent); font-family: var(--cl-mono); font-size: 0.74rem; font-weight: 700; }
+    .cl-hero-panel a:hover { color: var(--cl-accent); }
+    .cl-hero-panel a.cl-panel-all { color: var(--cl-accent); font-weight: 700; }
+    .cl-main { padding-top: 26px; }
+    @keyframes cl-line-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+    @keyframes cl-rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .cl-hero::before, .cl-hero-in { animation: none; } }
+    @media (max-width: 840px) {
+      .cl-hero-in { grid-template-columns: 1fr; gap: 20px; }
+      .cl-hero-panel { max-width: 520px; }
+    }
+    @media (max-width: 640px) {
+      .cl-hero-in { padding-top: 24px; padding-bottom: 24px; }
+      .cl-hero h1 { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+    }
+  </style>
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <script type="application/ld+json">
   {
@@ -66,17 +102,29 @@
     </div>
   </header>
 
-  <main class="wrap" style="padding-top:44px;padding-bottom:12px;flex:1;">
-    <p style="margin:0 0 18px;"><a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-family:var(--font-mono);text-decoration:none;">
-      <i data-lucide="arrow-left"></i> Back to Home
-    </a></p>
-
-    <header style="padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:32px;">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;"><span class="fl-tag">Free tools</span><span class="chip">Runs locally</span></div>
-      <h1 class="page-title" style="font-family:var(--font-serif);color:var(--heading);">Free Engineering Calculators</h1>
-      <p class="page-lede" style="font-family:var(--font-serif);max-width:none;">31 free calculators for AI cost, cloud spend, storage, traffic and SRE. Everything runs in your browser.</p>
+  <main class="cl-page">
+    <div class="wrap cl-crumb-wrap">
+      <p class="cl-crumb"><a href="index.html"><i data-lucide="arrow-left"></i> Back to Home</a></p>
+    </div>
+    <header class="cl-hero">
+      <div class="wrap cl-hero-in">
+        <div class="cl-hero-copy">
+          <p class="cl-kicker"><span class="cl-tag">Free tools</span><span class="cl-chip">Runs locally</span><span class="cl-chip">No signup</span></p>
+          <h1>Free Engineering <span>Calculators</span></h1>
+          <p class="cl-lede">31 free calculators for AI cost, cloud spend, storage, traffic and SRE. Everything runs in your browser.</p>
+        </div>
+        <nav class="cl-hero-panel" aria-label="Popular calculators">
+          <p class="cl-panel-title">Jump into a tool</p>
+          <a href="tools/aws-s3-storage-cost-calculator.html"><span>AWS S3 storage cost</span><b>→</b></a>
+          <a href="tools/ec2-compute-cost-calculator.html"><span>EC2 compute cost</span><b>→</b></a>
+          <a href="tools/downtime-cost-calculator.html"><span>Downtime cost + SLA credit</span><b>→</b></a>
+          <a href="tools/error-budget-calculator.html"><span>Error budget</span><b>→</b></a>
+          <a class="cl-panel-all" href="#calculator-directory">All 31 calculators <b>↓</b></a>
+        </nav>
+      </div>
     </header>
 
+    <div class="wrap cl-main">
     <details class="calc-quick-tools" id="quick-calculators" open>
       <summary>Quick calculators on this page</summary>
     <div class="calc-tabs" role="tablist" aria-label="Quick calculators">
@@ -861,7 +909,7 @@
       <span class="ad-slot-label">Advertisement</span>
       <div class="ad-slot-body" id="ad-calculators-below-tools"></div>
     </div>
-
+  </div>
   </main>
 
   <footer class="footer">

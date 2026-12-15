@@ -84,6 +84,66 @@
     ]
   }
   </script>
+  <style>
+    .hm-page { --hm-accent: #6d28d9; --hm-accent-2: #f59e0b; --hm-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding-bottom: 12px; }
+    :root.dark .hm-page { --hm-accent: #b197fc; --hm-accent-2: #fbbf24; }
+    .hm-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background-color: var(--card); background-image: linear-gradient(color-mix(in srgb, var(--hm-accent) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--hm-accent) 9%, transparent) 1px, transparent 1px), radial-gradient(circle at 88% 10%, color-mix(in srgb, var(--hm-accent) 22%, transparent), transparent 38%); background-size: 42px 42px, 42px 42px, auto; }
+    .hm-hero-in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(290px, 0.7fr); gap: 30px; align-items: end; padding-top: clamp(28px, 4.6vw, 54px); padding-bottom: clamp(28px, 4.6vw, 50px); }
+    .hm-kicker { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--hm-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--hm-accent); }
+    .hm-kicker .sep { color: var(--mist); }
+    .hm-masthead h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(3.3rem, 8vw, 6.4rem); line-height: 0.9; letter-spacing: -0.055em; color: var(--heading); }
+    .hm-tagline { margin: 14px 0 0; max-width: 18ch; color: var(--hm-accent); font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; }
+    .hm-lede { margin: 12px 0 0; max-width: 46ch; color: var(--mist); font-size: 0.9rem; line-height: 1.62; }
+    .hm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+    .hm-shelves { display: grid; gap: 10px; }
+    .hm-shelf { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); text-decoration: none; color: var(--paper); transition: border-color 0.15s ease, transform 0.15s ease; }
+    .hm-shelf:hover { border-color: var(--hm-accent); transform: translateY(-1px); }
+    .hm-shelf-no { flex: none; font-family: var(--hm-mono); font-size: 0.6rem; color: var(--hm-accent); }
+    .hm-shelf-body { flex: 1; min-width: 0; }
+    .hm-shelf strong { display: block; color: var(--heading); font-size: 0.92rem; }
+    .hm-shelf small { display: block; margin-top: 2px; color: var(--mist); font-size: 0.72rem; line-height: 1.4; }
+    .hm-shelf-arrow { flex: none; color: var(--hm-accent); font-family: var(--hm-mono); font-size: 0.78rem; }
+    .hm-main { padding-top: 28px; }
+    .hm-section { margin: 0 0 40px; }
+    .hm-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 0 0 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .hm-eyebrow { display: block; margin: 0 0 5px; font-family: var(--hm-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hm-accent); }
+    .hm-sec-head h2 { margin: 0; color: var(--heading); font-size: clamp(1.35rem, 2.5vw, 1.95rem); line-height: 1.08; letter-spacing: -0.025em; }
+    .hm-sec-link { font-family: var(--hm-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hm-accent); text-decoration: none; }
+    .hm-picks { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 14px; }
+    .hm-pick-lead { display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid color-mix(in srgb, var(--hm-accent) 38%, var(--line)); border-radius: 18px; background: linear-gradient(140deg, color-mix(in srgb, var(--hm-accent) 12%, var(--card)), var(--card) 68%); color: var(--paper); text-decoration: none; transition: border-color 0.15s ease; }
+    .hm-pick-kicker { font-family: var(--hm-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hm-accent); }
+    .hm-pick-lead h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.02; letter-spacing: -0.03em; color: var(--heading); }
+    .hm-pick-lead p { margin: 0; max-width: 46ch; color: var(--mist); font-size: 0.9rem; line-height: 1.65; }
+    .hm-pick-arrow { margin-top: auto; padding-top: 10px; color: var(--hm-accent); font-family: var(--hm-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hm-pick-stack { display: grid; gap: 10px; }
+    .hm-pick-sm { display: flex; flex-direction: column; gap: 5px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--paper); text-decoration: none; transition: border-color 0.15s ease; }
+    .hm-pick-lead:hover, .hm-pick-sm:hover { border-color: var(--hm-accent); }
+    .hm-pick-sm h3 { margin: 0; color: var(--heading); font-size: 0.95rem; line-height: 1.3; }
+    .hm-pick-sm .hm-pick-arrow { padding-top: 2px; }
+    .hm-paths-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .hm-path-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .hm-path-card h3 { margin: 0 0 10px; color: var(--heading); font-size: 0.95rem; line-height: 1.25; }
+    .hm-path-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .hm-path-card li { margin: 0; }
+    .hm-path-card a { color: var(--cyan); font-size: 0.82rem; line-height: 1.45; text-decoration: none; }
+    .hm-main .sec-head { border-top: 1px solid var(--line); padding-top: 14px; }
+    .hm-main #articleGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .hm-main .article-card { border: 1px solid var(--line); border-radius: 16px; box-shadow: none; }
+    .hm-main .article-card:hover { border-color: var(--hm-accent); }
+    .hm-main .newsletter-band { border-left: 4px solid var(--hm-accent); }
+    .hm-main .support-card { border-left: 4px solid var(--hm-accent); }
+    @media (max-width: 960px) {
+      .hm-hero-in { grid-template-columns: 1fr; gap: 22px; }
+      .hm-picks { grid-template-columns: 1fr; }
+      .hm-paths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .hm-hero-in { padding-top: 26px; padding-bottom: 26px; }
+      .hm-paths-grid { grid-template-columns: 1fr; }
+      .hm-pick-lead { padding: 22px; }
+      .hm-main #articleGrid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body class="site">
   <header class="topbar">
@@ -107,72 +167,67 @@
     </div>
   </header>
 
-  <main class="wrap" style="padding-top:44px;padding-bottom:12px;flex:1;">
-
-    <!-- Publication hero -->
-    <header class="profile-hero">
-      <div class="profile-hero-copy">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;">
-          <span class="tag">Engineering, priced to the unit.</span>
-          <span style="font-size:0.78rem;font-family:var(--font-mono);color:var(--mist);">Independent · Source-linked · Reproducible</span>
+  <main class="hm-page">
+    <header class="hm-hero">
+      <div class="wrap hm-hero-in">
+        <div class="hm-masthead">
+          <p class="hm-kicker">Independent engineering publication <span class="sep">/</span> Sources · Math · Receipts</p>
+          <h1>Buildopsy</h1>
+          <p class="hm-tagline">Read the document. Then read the argument.</p>
+          <p class="hm-lede">Case files on what broke, what it cost and what the documents actually say.</p>
+          <div class="hm-actions">
+            <a class="btn btn-primary" href="system-design/index.html">System Design case files</a>
+            <a class="btn btn-ghost" href="system-design/ai-slop.html">AI Slop Watch</a>
+            <a class="btn btn-ghost" href="calculators.html">31 calculators</a>
+          </div>
         </div>
-        <h1 class="page-title" style="color:var(--heading);">Buildopsy</h1>
-        <p class="page-lede" style="margin-top:14px;">
-          Case studies connect what teams have publicly disclosed to what the architecture costs per request, task, or event.
-        </p>
-        <div class="profile-hero-actions">
-          <a class="btn btn-primary" href="system-design/index.html">
-            <i data-lucide="cpu"></i> System Design Case Studies
-          </a>
-          <a class="btn btn-ghost" href="calculators.html">
-            <i data-lucide="calculator"></i> Engineering Calculators
-          </a>
-          <a class="btn btn-ghost" href="tools/aws-s3-storage-cost-calculator.html">
-            <i data-lucide="database"></i> S3 cost calculator
-          </a>
-          <a class="btn btn-ghost" href="pricing.html">What’s free</a>
+        <div class="hm-shelves" aria-label="Buildopsy shelves">
+          <a class="hm-shelf" href="system-design/index.html"><span class="hm-shelf-no">01</span><span class="hm-shelf-body"><strong>System Design</strong><small>76 case files: outages, cloud bills, architecture</small></span><span class="hm-shelf-arrow">→</span></a>
+          <a class="hm-shelf" href="system-design/ai-slop.html"><span class="hm-shelf-no">02</span><span class="hm-shelf-body"><strong>AI Slop Watch</strong><small>35 incident files on AI failures and claims</small></span><span class="hm-shelf-arrow">→</span></a>
+          <a class="hm-shelf" href="calculators.html"><span class="hm-shelf-no">03</span><span class="hm-shelf-body"><strong>Calculators</strong><small>31 free browser tools: cost, SLO, capacity</small></span><span class="hm-shelf-arrow">→</span></a>
+          <a class="hm-shelf" href="system-design/course.html"><span class="hm-shelf-no">04</span><span class="hm-shelf-body"><strong>Courses</strong><small>Free field guides with diagrams and exercises</small></span><span class="hm-shelf-arrow">→</span></a>
         </div>
-        <p class="fl-desc" style="margin-top:14px;"><a href="about.html#editorial-policy">Editorial standards and accountability</a> · <a href="about.html">About Buildopsy</a></p>
       </div>
     </header>
 
-    <!-- Stats -->
-    <section class="sec">
-      <div class="grid3">
-        <div class="stat"><div class="num">50+ Teardowns</div><div class="lbl">Postmortems &amp; RFCs</div></div>
-        <div class="stat"><div class="num">30 Tools</div><div class="lbl">Free browser calculators</div></div>
-        <div class="stat"><div class="num">$0</div><div class="lbl">Articles, courses, and tools</div></div>
-      </div>
-    </section>
+    <div class="wrap hm-main">
+      <section class="hm-section" id="start" aria-labelledby="hm-start-title">
+        <div class="hm-sec-head">
+          <div><span class="hm-eyebrow">Start here</span><h2 id="hm-start-title">What to read first</h2></div>
+          <a class="hm-sec-link" href="system-design/index.html">All case files →</a>
+        </div>
+        <div class="hm-picks">
+          <a class="hm-pick-lead" href="system-design/december-2026-hacked-weekend-claim-ledger.html">
+            <span class="hm-pick-kicker">New claim ledger · 14 Dec 2026</span>
+            <h3>The Weekend Everything Was Hacked</h3>
+            <p>Six viral claims from the AI-hack weekend matched to the primary record. Our read: a patch gap and a Host Agent bug, not one collapse.</p>
+            <span class="hm-pick-arrow">Open the file →</span>
+          </a>
+          <div class="hm-pick-stack">
+            <a class="hm-pick-sm" href="system-design/microsoft-365-gateway-ejection-loop-postmortem.html">
+              <span class="hm-pick-kicker">Postmortem</span>
+              <h3>The Ejection Loop: How Microsoft 365's Failover Spread Its Own Outage</h3>
+              <span class="hm-pick-arrow">Read →</span>
+            </a>
+            <a class="hm-pick-sm" href="system-design/php2shell-patch-window-audit.html">
+              <span class="hm-pick-kicker">Security audit</span>
+              <h3>PHP2Shell: The Fix Was Ready. The Shutdowns Happened Anyway.</h3>
+              <span class="hm-pick-arrow">Read →</span>
+            </a>
+            <a class="hm-pick-sm" href="system-design/datadog-observability-bill-postmortem.html">
+              <span class="hm-pick-kicker">Cost teardown</span>
+              <h3>Coinbase's $65M Datadog Bill: Per-Host, Per-GB and Per-Event Meters</h3>
+              <span class="hm-pick-arrow">Read →</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
-    <!-- Featured -->
-    <section class="sec">
-      <div class="sec-head">
-        <h2 class="sec-title"><i data-lucide="layers"></i> Featured Analysis</h2>
-        <a class="sec-link" href="system-design/index.html">View All RFCs <i data-lucide="chevron-right"></i></a>
-      </div>
-      <a class="feature-link article-card featured-article" href="system-design/microsoft-365-gateway-ejection-loop-postmortem.html">
-        <img loading="eager" fetchpriority="high" decoding="async" src="images/articles/m365-gateway-ejection-loop.png" alt="Illustrative gateway host sketch with eight contended CPU cores and a queue pressed against a padlock, beside a four-step cycle: probes fail, host ejected, load moves to survivors, the next host trips. A card reads 83 of 103 hosts unresponsive at the low point, a model of the loop rather than Microsoft telemetry." width="1200" height="630" onerror="this.style.display='none'">
-        <div class="article-card-body">
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <span class="fl-tag">Featured Postmortem</span>
-          <span class="chip">Cloud Control Plane</span>
-        </div>
-        <h3>The Ejection Loop: How Microsoft 365's Failover Spread Its Own Outage</h3>
-        <p class="fl-desc">Microsoft's 15 November preliminary report names a latent lock-contention defect, not a network misconfiguration. The health checks that pulled servers out of rotation were the instrument; with more than 80 percent of the gateway fleet unresponsive within two hours, every ejection added load to the neighbours still answering.</p>
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
-          <span class="chip">Microsoft 365</span><span class="chip">Health Checks</span><span class="chip">Load Balancers</span><span class="chip">Rook</span>
-        </div>
-        <span class="article-read">Read the postmortem <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-    </section>
-
-    <!-- Recent engineering writing -->
-    <section class="sec">
-      <div class="sec-head">
-        <h2 class="sec-title"><i data-lucide="newspaper"></i> Recent Engineering Writing</h2>
-        <a class="sec-link" href="system-design/index.html">Browse All Articles <i data-lucide="chevron-right"></i></a>
+    <!-- Latest -->
+    <section class="sec hm-recent" id="latest" aria-labelledby="hm-latest-title">
+      <div class="hm-sec-head">
+        <div><span class="hm-eyebrow">The archive</span><h2 id="hm-latest-title">Latest case files</h2></div>
+        <a class="hm-sec-link" href="system-design/index.html">All case files →</a>
       </div>
       <div class="article-grid" id="articleGrid">
         <a class="feature-link article-card" data-article-card href="system-design/december-2026-hacked-weekend-claim-ledger.html">
@@ -608,6 +663,51 @@
       <button class="btn btn-ghost load-more" id="loadMoreArticles" type="button">Load more articles</button>
     </section>
 
+    <section class="hm-section hm-paths" id="find" aria-labelledby="hm-find-title">
+      <div class="hm-sec-head">
+        <div><span class="hm-eyebrow">Find it by question</span><h2 id="hm-find-title">Pick a problem, not a feed</h2></div>
+        <a class="hm-sec-link" href="system-design/index.html">Browse by question →</a>
+      </div>
+      <div class="hm-paths-grid">
+        <div class="hm-path-card">
+          <h3>Price a cloud bill</h3>
+          <ul>
+            <li><a href="system-design/aws-s3-pricing-model.html">AWS S3 pricing</a></li>
+            <li><a href="system-design/aws-ec2-pricing-model.html">AWS EC2 pricing</a></li>
+            <li><a href="system-design/cdn-egress-pricing-model.html">The $0.09 egress toll</a></li>
+            <li><a href="system-design/datadog-observability-bill-postmortem.html">Coinbase's $65M Datadog bill</a></li>
+          </ul>
+        </div>
+        <div class="hm-path-card">
+          <h3>Trace an outage</h3>
+          <ul>
+            <li><a href="system-design/microsoft-365-gateway-ejection-loop-postmortem.html">Microsoft 365 ejection loop</a></li>
+            <li><a href="system-design/github-august-capacity-failure-postmortem.html">GitHub capacity failure</a></li>
+            <li><a href="system-design/starlink-core-network-outage-postmortem.html">Starlink core outage</a></li>
+            <li><a href="system-design/cloudflare-r2-credential-rotation-outage.html">Cloudflare R2 rotation</a></li>
+          </ul>
+        </div>
+        <div class="hm-path-card">
+          <h3>Audit a claim</h3>
+          <ul>
+            <li><a href="system-design/december-2026-hacked-weekend-claim-ledger.html">The hacked-weekend ledger</a></li>
+            <li><a href="system-design/php2shell-patch-window-audit.html">PHP2Shell audit</a></li>
+            <li><a href="system-design/tesla-roadster-thruster-claims-audit.html">Roadster cold-gas math</a></li>
+            <li><a href="system-design/ai-slop.html">AI Slop Watch shelf</a></li>
+          </ul>
+        </div>
+        <div class="hm-path-card">
+          <h3>Run the numbers</h3>
+          <ul>
+            <li><a href="calculators.html">All 31 calculators</a></li>
+            <li><a href="tools/aws-s3-storage-cost-calculator.html">S3 storage cost</a></li>
+            <li><a href="tools/downtime-cost-calculator.html">Downtime cost + SLA credit</a></li>
+            <li><a href="tools/error-budget-calculator.html">Error budget</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <div class="ad-slot" data-ad-slot="homepage-below-recent" role="complementary" aria-label="Advertisement">
       <span class="ad-slot-label">Advertisement</span>
       <div class="ad-slot-body" id="ad-homepage-below-recent"></div>
@@ -673,7 +773,7 @@
         <div style="min-width:0;">
           <span class="fl-tag">Newsletter</span>
           <h2 class="sec-title" style="margin:10px 0 6px;"><i data-lucide="mail"></i> Research notes by email</h2>
-          <p class="fl-desc" style="margin:0;">One email when a new audit ships: primary sources, the arithmetic, and the limits of the record. No fixed schedule. Unsubscribe anytime.</p>
+          <p class="fl-desc" style="margin:0;">One email when a new case file ships. No fixed schedule.</p>
         </div>
         <form action="https://buttondown.email/api/emails/embed-subscribe/buildopsy" method="post" target="_blank">
           <input type="email" name="email" required placeholder="you@example.com" class="field-input" style="min-width:220px;" aria-label="Email address">
@@ -687,12 +787,12 @@
       <div class="support-card">
         <div class="support-card-copy">
           <h2>Support Buildopsy</h2>
-          <p class="fl-desc">Buildopsy is currently ad-free. If a case study or tool helped with your work, an optional coffee helps fund the research behind the next one. No paywall, no pressure, and support never affects coverage or conclusions.</p>
+          <p class="fl-desc">Buildopsy is free and ad-free. If this helped, an optional coffee funds the next audit.</p>
         </div>
         <a class="support-bmac-link" data-support-link href="#" target="_blank" rel="noopener noreferrer" aria-label="Support Buildopsy on Buy Me a Coffee"><img data-support-image alt="Buy me a coffee" width="217" height="48"></a>
       </div>
     </section>
-
+    </div>
   </main>
 
   <footer class="footer">
@@ -741,16 +841,5 @@
 
   <style>@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}</style>
 <script src="js/nav.js"></script>
-<script>
-  (function () {
-    var box = document.getElementById('trustBox');
-    if (!box) return;
-    if (localStorage.getItem('buildopsy-trust-box-dismissed') === '1') { box.remove(); return; }
-    document.getElementById('trustBoxClose').addEventListener('click', function () {
-      localStorage.setItem('buildopsy-trust-box-dismissed', '1');
-      box.remove();
-    });
-  })();
-</script>
 </body>
 </html>

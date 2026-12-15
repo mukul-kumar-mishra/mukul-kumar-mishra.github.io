@@ -79,18 +79,27 @@
     .as-crumb a { color: var(--mist); text-decoration: none; }
     .as-crumb a:hover { color: var(--as-accent); }
     .as-crumb span[aria-hidden] { opacity: 0.45; }
-    .as-hero { position: relative; overflow: hidden; margin: 0 0 30px; padding: clamp(30px, 4.8vw, 54px) clamp(22px, 4vw, 48px) clamp(24px, 3.6vw, 38px); border: 1px solid var(--line); border-radius: 8px; background-color: var(--card); background-image: radial-gradient(color-mix(in srgb, var(--as-accent) 16%, transparent) 1px, transparent 1px), radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--as-accent) 16%, transparent), transparent 34%); background-size: 22px 22px, auto; }
-    .as-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 9px; background: repeating-linear-gradient(-45deg, var(--as-accent) 0 9px, var(--as-accent-2) 9px 18px); }
+    .as-hero { position: relative; overflow: hidden; margin: 0 0 30px; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background-color: var(--card); background-image: radial-gradient(color-mix(in srgb, var(--as-accent) 16%, transparent) 1px, transparent 1px), radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--as-accent) 16%, transparent), transparent 34%); background-size: 22px 22px, auto; }
+    .as-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 9px; background: repeating-linear-gradient(-45deg, var(--as-accent) 0 9px, var(--as-accent-2) 9px 18px); transform-origin: left center; animation: as-stripe-in 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .as-hero-inner { position: relative; z-index: 1; padding-top: clamp(30px, 4.8vw, 54px); padding-bottom: clamp(24px, 3.6vw, 38px); animation: as-hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
     .as-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 26px; }
     .as-kicker { margin: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--as-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--as-accent); }
     .as-rec { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--as-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--as-accent) 20%, transparent); }
     .as-kicker .sep { color: var(--mist); }
     .as-count-chip { margin: 0; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--as-accent) 38%, var(--line)); border-radius: 3px; background: color-mix(in srgb, var(--as-accent) 8%, transparent); color: var(--mist); font-family: var(--as-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; }
     .as-count-chip strong { color: var(--as-accent); }
-    .as-hero h1 { margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(3.5rem, 11vw, 9.6rem); line-height: 0.86; letter-spacing: -0.055em; color: var(--heading); }
+    .as-hero h1 { margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 10vw, 9rem); line-height: 0.86; letter-spacing: -0.055em; white-space: nowrap; color: var(--heading); animation: as-title-in 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
     .as-hero h1 span { color: var(--as-accent); }
     .as-lede { margin: 18px 0 0; max-width: 54ch; color: var(--mist); font-size: 1rem; line-height: 1.62; }
+    .as-hero .as-lede, .as-hero .as-rule { animation: as-fade-in 0.7s ease 0.22s both; }
     .as-rule { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--as-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); }
+    @keyframes as-stripe-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+    @keyframes as-hero-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes as-title-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+    @keyframes as-fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .as-hero::before, .as-hero-inner, .as-hero h1, .as-hero .as-lede, .as-hero .as-rule { animation: none; }
+    }
     .as-rule b { color: var(--as-accent); font-weight: 700; }
     .as-picks { margin: 0 0 40px; }
     .as-eyebrow { margin: 0 0 10px; font-family: var(--as-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--as-accent); }
@@ -128,8 +137,8 @@
       .as-pick:last-child { border-bottom: 0; }
     }
     @media (max-width: 600px) {
-      .as-hero { padding: 26px 18px 22px; }
-      .as-hero h1 { font-size: clamp(3.1rem, 19vw, 5.2rem); }
+      .as-hero-inner { padding-top: 26px; padding-bottom: 22px; }
+      .as-hero h1 { font-size: clamp(2rem, 10vw, 9rem); }
       .as-side { padding: 16px; }
       #slopList .feature-link { padding: 16px; }
     }
@@ -158,21 +167,26 @@
     </div>
   </header>
 
-  <main class="wrap as-page">
-    <nav class="as-crumb" aria-label="Breadcrumb">
-      <a href="../index.html">Buildopsy</a><span aria-hidden="true">/</span><a href="index.html">System Design</a><span aria-hidden="true">/</span><span>AI Slop Watch</span>
-    </nav>
+  <main class="as-page">
+    <div class="wrap">
+      <nav class="as-crumb" aria-label="Breadcrumb">
+        <a href="../index.html">Buildopsy</a><span aria-hidden="true">/</span><a href="index.html">System Design</a><span aria-hidden="true">/</span><span>AI Slop Watch</span>
+      </nav>
+    </div>
 
     <header class="as-hero">
-      <div class="as-hero-top">
-        <p class="as-kicker"><span class="as-rec" aria-hidden="true"></span> AI Slop Watch <span class="sep" aria-hidden="true">/</span> Incident files from the frontier</p>
-        <p class="as-count-chip"><strong>35</strong> files on the shelf</p>
+      <div class="wrap as-hero-inner">
+        <div class="as-hero-top">
+          <p class="as-kicker"><span class="as-rec" aria-hidden="true"></span> AI Slop Watch <span class="sep" aria-hidden="true">/</span> Incident files from the frontier</p>
+          <p class="as-count-chip"><strong>35</strong> files on the shelf</p>
+        </div>
+        <h1>AI Slop <span>Watch</span></h1>
+        <p class="as-lede">Postmortems on AI systems and the incidents surrounding their use.</p>
+        <div class="as-rule" aria-hidden="true"><span>Claim</span><b>→</b><span>Document</span><b>→</b><span>Receipt</span></div>
       </div>
-      <h1>AI Slop <span>Watch</span></h1>
-      <p class="as-lede">This shelf collects postmortems on AI systems and the incidents surrounding their use.</p>
-      <div class="as-rule" aria-hidden="true"><span>Claim</span><b>→</b><span>Document</span><b>→</b><span>Receipt</span></div>
     </header>
 
+    <div class="wrap">
     <section class="as-picks" aria-label="Start with these files">
       <p class="as-eyebrow">Start with these</p>
       <div class="as-pick-grid">
@@ -507,6 +521,7 @@
     <aside class="as-more" aria-label="More from Buildopsy">
       <p><strong>More from the desk:</strong> <a href="index.html">System Design case files</a> and <a href="../calculators.html">31 free calculators</a>.</p>
     </aside>
+    </div>
   </main>
 
   <footer class="footer">
