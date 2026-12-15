@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Free engineering calculators for AI token cost, reliability, scaling, storage, traffic, and cloud spend. Thirty-one browser-based tools with transparent assumptions.">
+  <meta name="description" content="Free engineering calculators for AI cost, cloud spend, reliability, scaling, storage and traffic. 31 browser-based tools, no signup.">
   <meta name="author" content="Buildopsy">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://buildopsy.com/calculators.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Free Engineering Calculators: Cost, SLO, Scaling | Buildopsy">
-  <meta property="og:description" content="Thirty-one free browser-based calculators for unit economics, AI cost, reliability, scaling, storage, and cloud spend. No signup; assumptions are explained.">
+  <meta property="og:description" content="31 free browser-based calculators for AI cost, cloud spend, reliability, scaling, storage and traffic. No signup.">
   <meta property="og:url" content="https://buildopsy.com/calculators.html">
   <meta property="og:image" content="https://buildopsy.com/images/og/calculators.png">
   <meta property="og:image:alt" content="Free Engineering Calculators — engineering calculators on Buildopsy">
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Engineering Calculators: Cost, SLO, Scaling | Buildopsy">
-  <meta name="twitter:description" content="Thirty-one free browser-based calculators for unit economics, AI cost, reliability, scaling, storage, and cloud spend. No signup; assumptions are explained.">
+  <meta name="twitter:description" content="31 free browser-based calculators for AI cost, cloud spend, reliability, scaling, storage and traffic. No signup.">
   <meta name="twitter:image:alt" content="Free Engineering Calculators — engineering calculators on Buildopsy">
   <meta name="twitter:image" content="https://buildopsy.com/images/og/calculators.png">
   <title>Free Engineering Calculators: Cost, SLO, Scaling | Buildopsy</title>
@@ -74,14 +74,11 @@
     <header style="padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:32px;">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;"><span class="fl-tag">Free tools</span><span class="chip">Runs locally</span></div>
       <h1 class="page-title" style="font-family:var(--font-serif);color:var(--heading);">Free Engineering Calculators</h1>
-      <p class="page-lede" style="font-family:var(--font-serif);">Thirty-one free tools for AI inference, cloud costs, storage, traffic capacity, scaling, and SRE. Change inputs in your browser; calculator values stay on your device. Each model explains its assumptions and limitations.</p>
-      <p class="fl-desc" style="margin-top:12px;">Jump to <a href="#quick-calculators">Quick calculators on this page</a> · <a href="#calculator-directory">All standalone tools</a>. Results are estimates, not provider quotes.</p>
-      <p class="fl-desc" style="margin-top:12px;">Start with <a href="tools/unit-economics-calculator.html">cost per successful request</a>, or model <a href="tools/aws-s3-storage-cost-calculator.html">AWS S3</a>, <a href="tools/ec2-compute-cost-calculator.html">EC2</a>, <a href="tools/serverless-function-cost-calculator.html">Lambda</a>, <a href="tools/cloud-egress-cost-calculator.html">egress</a>, <a href="tools/kubernetes-cluster-cost-calculator.html">Kubernetes</a>, and <a href="tools/downtime-cost-calculator.html">downtime</a>. If you need the rate card before the model, the <a href="system-design/aws-s3-pricing-model.html">AWS S3 pricing and billing breakdown</a> lists all eight storage classes and their request fees, and the <a href="system-design/aws-ec2-pricing-model.html">AWS EC2 pricing breakdown</a> does the same for instance-hours, the 60-second floor and the meters around them.</p>
+      <p class="page-lede" style="font-family:var(--font-serif);max-width:none;">31 free calculators for AI cost, cloud spend, storage, traffic and SRE. Everything runs in your browser.</p>
     </header>
 
     <details class="calc-quick-tools" id="quick-calculators" open>
       <summary>Quick calculators on this page</summary>
-      <p class="fl-desc">Use one of the nine embedded calculators here, or open its standalone page from the directory.</p>
     <div class="calc-tabs" role="tablist" aria-label="Quick calculators">
       <button class="calc-tab" role="tab" data-target="token-bill" aria-selected="true">Token Bill</button>
       <button class="calc-tab" role="tab" data-target="rps-bill" aria-selected="false">RPS Envelope</button>
@@ -100,7 +97,6 @@
         <h2 class="sec-title"><i data-lucide="coins"></i> Token Bill Calculator</h2>
         <a class="sec-link" href="tools/llm-token-cost-calculator.html">Open dedicated calculator page →</a>
       </div>
-      <p class="fl-desc" style="margin:0 0 14px;">Price one agent turn from context mix, then scale to a month. Starts from a heavy agent session: 80k input tokens at 87.5 percent cache hits and 1.5k output tokens.</p>
       <section class="radar-card">
         <div class="radar-main">
           <div class="radar-hero-grid calc-top">
@@ -162,7 +158,6 @@
         <h2 class="sec-title"><i data-lucide="activity"></i> RPS Envelope Estimator</h2>
         <a class="sec-link" href="tools/edge-request-cost-calculator.html">Open dedicated calculator page →</a>
       </div>
-      <p class="fl-desc" style="margin:0 0 14px;">Turn events per second into a monthly envelope: edge rate times seconds per month at a blended price, and fixed platform spend.</p>
       <section class="radar-card">
         <div class="radar-main">
           <div class="radar-hero-grid calc-top">
@@ -225,7 +220,6 @@
         <h2 class="sec-title"><i data-lucide="scissors"></i> Compaction Survival Calculator</h2>
         <a class="sec-link" href="tools/context-compaction-calculator.html">Open dedicated calculator page →</a>
       </div>
-      <p class="fl-desc" style="margin:0 0 14px;">A context window goes in, a summary comes out. See what survives and what the re-read bill looks like. The 575k-token window, 0.75% survival rate, and 28 reread steps are illustrative defaults—not a measured median. Replace them with observations from your own workload.</p>
       <section class="radar-card">
         <div class="radar-main">
           <div class="radar-hero-grid calc-top">
@@ -289,7 +283,6 @@
         <h2 class="sec-title"><i data-lucide="refresh-cw"></i> Retry-Storm Cost Calculator</h2>
         <a class="sec-link" href="tools/agent-retry-cost-calculator.html">Open dedicated calculator page →</a>
       </div>
-      <p class="fl-desc" style="margin:0 0 14px;">Failed agent attempts rebill every retry. Multiply tasks by retries by attempt cost and watch the storm's share of the budget.</p>
       <section class="radar-card">
         <div class="radar-main">
           <div class="radar-hero-grid calc-top">
@@ -346,7 +339,6 @@
         <h2 class="sec-title"><i data-lucide="shield-alert"></i> Error Budget Burn Calculator</h2>
         <a class="sec-link" href="tools/error-budget-calculator.html">Open dedicated calculator page →</a>
       </div>
-      <p class="fl-desc" style="margin:0 0 14px;">Turn an SLO into minutes. A 99.9 percent objective leaves 43.2 minutes a month. Enter what is already burned and the current burn multiple to see when the budget runs dry.</p>
       <section class="radar-card">
         <div class="radar-main">
           <div class="radar-hero-grid calc-top">
@@ -408,7 +400,6 @@
         <h2 class="sec-title"><i data-lucide="layers"></i> HPA Replica Estimator</h2>
         <a class="sec-link" href="tools/kubernetes-hpa-calculator.html">Open dedicated calculator page →</a>
       </div>
-      <p class="fl-desc" style="margin:0 0 14px;">A basic single-metric HPA estimate: desired replicas equal current replicas times current utilization over target utilization, rounded up and clamped to the minimum and maximum. CPU utilization is relative to the pod CPU request. It assumes at least one replica. Other HPA behaviors are not modeled.</p>
       <section class="radar-card">
         <div class="radar-main">
           <div class="radar-hero-grid calc-top">
@@ -473,7 +464,6 @@
         <h2 class="sec-title"><i data-lucide="activity"></i> Observability Sampling Fitter</h2>
         <a class="sec-link" href="tools/trace-sampling-rate-calculator.html">Open dedicated calculator page →</a>
       </div>
-      <p class="fl-desc" style="margin:0 0 14px;">Spans per second times bytes per span is your daily ingest. Price it, then compute the keep rate that fits the budget. Defaults ingest 50k spans a second at 2 KB against a $20k monthly budget.</p>
       <section class="radar-card">
         <div class="radar-main">
           <div class="radar-hero-grid calc-top">
@@ -537,7 +527,6 @@
         <h2 class="sec-title"><i data-lucide="database"></i> Connection Pool Sizer</h2>
         <a class="sec-link" href="tools/connection-pool-calculator.html">Open dedicated calculator page →</a>
       </div>
-      <p class="fl-desc" style="margin:0 0 14px;">Conservative p99-based pool sizing: peak RPS times p99 latency in seconds, times a safety factor, spread across pods. This heuristic differs from formal Little's Law, which uses mean time in system.</p>
       <section class="radar-card">
         <div class="radar-main">
           <div class="radar-hero-grid calc-top">
@@ -601,7 +590,6 @@
         <h2 class="sec-title"><i data-lucide="coins"></i> Downtime Cost Calculator</h2>
         <a class="sec-link" href="tools/downtime-cost-calculator.html">Open dedicated calculator page →</a>
       </div>
-      <p class="fl-desc" style="margin:0 0 14px;">Minutes down times revenue per minute, and the SLA credit on the cloud bill. Assumes a 43,800-minute month. Defaults model a four-hour outage against $4M monthly revenue at risk.</p>
       <section class="radar-card">
         <div class="radar-main">
           <div class="radar-hero-grid calc-top">
@@ -671,7 +659,7 @@
         <i data-lucide="search" aria-hidden="true"></i>
         <input id="calculatorSearch" type="search" placeholder="Try unit economics, AWS S3, EC2 cost or downtime" aria-label="Search all 31 calculators" autocomplete="off">
       </div>
-      <p class="fl-desc" id="calculatorDirectoryStatus" role="status" aria-live="polite">Showing 10 of 31. Search or expand to see all.</p>
+      <p class="fl-desc" id="calculatorDirectoryStatus" role="status" aria-live="polite">Showing 10 of 31.</p>
       <div class="calc-directory-grid" id="calculatorDirectoryFeatured">
         <a class="calc-directory-card" href="tools/unit-economics-calculator.html" data-calculator-card data-search="cost per successful request unit economics per successful operation retry tax availability reliability monthly spend">
           <span class="calc-directory-category">Unit economics</span>
@@ -879,7 +867,7 @@
   <footer class="footer">
     <div class="wrap">
       <span>&copy; <span id="year"></span> Buildopsy</span>
-      <span class="footer-links"><a href="about.html">About</a> &middot; <a href="pricing.html">Pricing</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a><span class="footer-social"><a class="brand-social-link" href="https://x.com/BuildOpsy" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on X" title="Buildopsy on X"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.038 9.189L24 22.846h-7.406l-5.804-7.584-6.64 7.584H.47l8.6-9.831L0 1.153h7.594l5.247 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a><a class="brand-social-link" href="https://www.linkedin.com/company/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on LinkedIn" title="Buildopsy on LinkedIn"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.09 2.09 0 1 0 0 4.18 2.09 2.09 0 0 0 0-4.18zM3 9h3.96v12H3zM9 9h3.8v1.64h.05c.53-1.01 1.83-2.08 3.76-2.08 4.02 0 4.77 2.65 4.77 6.1V21h-3.96v-5.62c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98V21H9z"/></svg></a><a class="brand-social-link" href="https://www.instagram.com/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on Instagram" title="Buildopsy on Instagram"><svg class="brand-icon-outline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.25"/><circle cx="12" cy="12" r="4.25"/><circle class="brand-icon-dot" cx="18.1" cy="5.9" r="0.8"/></svg></a></span></span>
+      <span class="footer-links"><a href="about.html">About</a> &middot; <a href="pricing.html">Pricing</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="disclaimer.html">Disclaimer</a><span class="footer-social"><a class="brand-social-link" href="https://x.com/BuildOpsy" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on X" title="Buildopsy on X"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.038 9.189L24 22.846h-7.406l-5.804-7.584-6.64 7.584H.47l8.6-9.831L0 1.153h7.594l5.247 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a><a class="brand-social-link" href="https://www.linkedin.com/company/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on LinkedIn" title="Buildopsy on LinkedIn"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.09 2.09 0 1 0 0 4.18 2.09 2.09 0 0 0 0-4.18zM3 9h3.96v12H3zM9 9h3.8v1.64h.05c.53-1.01 1.83-2.08 3.76-2.08 4.02 0 4.77 2.65 4.77 6.1V21h-3.96v-5.62c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98V21H9z"/></svg></a><a class="brand-social-link" href="https://www.instagram.com/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on Instagram" title="Buildopsy on Instagram"><svg class="brand-icon-outline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.25"/><circle cx="12" cy="12" r="4.25"/><circle class="brand-icon-dot" cx="18.1" cy="5.9" r="0.8"/></svg></a></span></span>
     </div>
   </footer>
 

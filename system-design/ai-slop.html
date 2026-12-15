@@ -72,6 +72,68 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>if (localStorage.getItem('pf-theme') !== 'light') document.documentElement.classList.add('dark');</script>
   <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .as-page { --as-accent: #c2410c; --as-accent-2: #eab308; --as-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding-top: 18px; padding-bottom: 12px; }
+    :root.dark .as-page { --as-accent: #ff7a59; --as-accent-2: #facc15; }
+    .as-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; font-family: var(--as-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist); }
+    .as-crumb a { color: var(--mist); text-decoration: none; }
+    .as-crumb a:hover { color: var(--as-accent); }
+    .as-crumb span[aria-hidden] { opacity: 0.45; }
+    .as-hero { position: relative; overflow: hidden; margin: 0 0 30px; padding: clamp(30px, 4.8vw, 54px) clamp(22px, 4vw, 48px) clamp(24px, 3.6vw, 38px); border: 1px solid var(--line); border-radius: 8px; background-color: var(--card); background-image: radial-gradient(color-mix(in srgb, var(--as-accent) 16%, transparent) 1px, transparent 1px), radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--as-accent) 16%, transparent), transparent 34%); background-size: 22px 22px, auto; }
+    .as-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 9px; background: repeating-linear-gradient(-45deg, var(--as-accent) 0 9px, var(--as-accent-2) 9px 18px); }
+    .as-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 26px; }
+    .as-kicker { margin: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--as-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--as-accent); }
+    .as-rec { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--as-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--as-accent) 20%, transparent); }
+    .as-kicker .sep { color: var(--mist); }
+    .as-count-chip { margin: 0; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--as-accent) 38%, var(--line)); border-radius: 3px; background: color-mix(in srgb, var(--as-accent) 8%, transparent); color: var(--mist); font-family: var(--as-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .as-count-chip strong { color: var(--as-accent); }
+    .as-hero h1 { margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(3.5rem, 11vw, 9.6rem); line-height: 0.86; letter-spacing: -0.055em; color: var(--heading); }
+    .as-hero h1 span { color: var(--as-accent); }
+    .as-lede { margin: 18px 0 0; max-width: 54ch; color: var(--mist); font-size: 1rem; line-height: 1.62; }
+    .as-rule { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--as-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); }
+    .as-rule b { color: var(--as-accent); font-weight: 700; }
+    .as-picks { margin: 0 0 40px; }
+    .as-eyebrow { margin: 0 0 10px; font-family: var(--as-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--as-accent); }
+    .as-pick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 8px; background: var(--card); overflow: hidden; }
+    .as-pick { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-right: 1px solid var(--line); color: var(--paper); text-decoration: none; transition: background-color 0.15s ease; }
+    .as-pick:last-child { border-right: 0; }
+    .as-pick:hover { background: color-mix(in srgb, var(--as-accent) 8%, var(--card)); }
+    .as-pick-no { font-family: var(--as-mono); font-size: 0.62rem; color: var(--as-accent); }
+    .as-pill { align-self: flex-start; padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color: var(--mist); font-family: var(--as-mono); font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .as-pick h2 { margin: 2px 0 0; color: var(--heading); font-size: 1.06rem; line-height: 1.25; letter-spacing: -0.01em; }
+    .as-pick p { margin: 0; color: var(--mist); font-size: 0.8rem; line-height: 1.55; }
+    .as-pick-cta { margin-top: auto; padding-top: 8px; color: var(--as-accent); font-family: var(--as-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .as-pick:hover h2 { color: var(--as-accent); }
+    .as-board { display: grid; grid-template-columns: minmax(230px, 0.32fr) minmax(0, 1fr); gap: 24px; align-items: start; margin: 0 0 34px; }
+    .as-side { position: sticky; top: 86px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+    .as-side h2 { margin: 0 0 12px; color: var(--heading); font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.05; letter-spacing: -0.025em; }
+    .as-search { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+    .as-search:focus-within { border-color: var(--as-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--as-accent) 14%, transparent); }
+    .as-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--paper); font-family: var(--font-body); font-size: 0.88rem; }
+    #noSlopResults { padding: 14px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+    #slopList { display: grid; gap: 12px; }
+    #slopList .feature-link { position: relative; overflow: hidden; padding: 20px 22px; border: 1px solid var(--line); border-left: 4px solid var(--as-accent); border-radius: 4px 12px 12px 4px; background: var(--card); box-shadow: none; }
+    #slopList .feature-link::after { content: ""; position: absolute; top: 0; right: 0; width: 24px; height: 24px; background: linear-gradient(225deg, color-mix(in srgb, var(--as-accent) 30%, transparent) 50%, transparent 50%); pointer-events: none; }
+    #slopList .feature-link:hover { border-color: var(--as-accent); border-left-color: var(--as-accent); transform: none; }
+    #slopList .feature-link .fl-tag { border-radius: 3px; background: color-mix(in srgb, var(--as-accent) 10%, transparent); color: var(--as-accent); border-color: color-mix(in srgb, var(--as-accent) 32%, transparent); }
+    #slopList .feature-link h3 { margin: 12px 0 8px; font-size: 1.12rem; }
+    #slopList .feature-link .fl-desc { font-size: 0.84rem; line-height: 1.62; }
+    .as-more { margin: 0 0 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mist); font-size: 0.8rem; line-height: 1.6; }
+    .as-more p { margin: 0; }
+    @media (max-width: 900px) {
+      .as-board { grid-template-columns: 1fr; gap: 16px; }
+      .as-side { position: static; }
+      .as-pick-grid { grid-template-columns: 1fr; }
+      .as-pick { border-right: 0; border-bottom: 1px solid var(--line); }
+      .as-pick:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 600px) {
+      .as-hero { padding: 26px 18px 22px; }
+      .as-hero h1 { font-size: clamp(3.1rem, 19vw, 5.2rem); }
+      .as-side { padding: 16px; }
+      #slopList .feature-link { padding: 16px; }
+    }
+  </style>
   <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
 <body class="site">
@@ -96,32 +158,63 @@
     </div>
   </header>
 
-  <main class="wrap" style="padding-top:44px;padding-bottom:12px;flex:1;">
-    <p style="margin:0 0 18px;"><a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-family:var(--font-mono);text-decoration:none;">
-      <i data-lucide="arrow-left"></i> Back to System Design
-    </a></p>
+  <main class="wrap as-page">
+    <nav class="as-crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Buildopsy</a><span aria-hidden="true">/</span><a href="index.html">System Design</a><span aria-hidden="true">/</span><span>AI Slop Watch</span>
+    </nav>
 
-    <header style="padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:32px;">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;"><span class="fl-tag">AI Slop Watch</span><span class="chip">Incident files</span></div>
-      <h1 class="page-title" style="font-family:var(--font-serif);color:var(--heading);">AI Slop Watch: Incident Files From the Frontier</h1>
-      <p class="page-lede" style="font-family:var(--font-serif);">This shelf collects postmortems on AI systems and the incidents surrounding their use.</p>
-      <p class="fl-desc" style="margin-top:10px;">Search the files below, then open a case for its sources, method, and evidence limits.</p>
+    <header class="as-hero">
+      <div class="as-hero-top">
+        <p class="as-kicker"><span class="as-rec" aria-hidden="true"></span> AI Slop Watch <span class="sep" aria-hidden="true">/</span> Incident files from the frontier</p>
+        <p class="as-count-chip"><strong>35</strong> files on the shelf</p>
+      </div>
+      <h1>AI Slop <span>Watch</span></h1>
+      <p class="as-lede">This shelf collects postmortems on AI systems and the incidents surrounding their use.</p>
+      <div class="as-rule" aria-hidden="true"><span>Claim</span><b>→</b><span>Document</span><b>→</b><span>Receipt</span></div>
     </header>
 
-    <section class="sec">
-      <div class="sec-head">
-        <h2 class="sec-title"><i data-lucide="siren"></i> Postmortems &amp; Audits</h2>
+    <section class="as-picks" aria-label="Start with these files">
+      <p class="as-eyebrow">Start with these</p>
+      <div class="as-pick-grid">
+        <a class="as-pick" href="claude-simulation-breach-postmortem.html">
+          <span class="as-pick-no">01</span>
+          <span class="as-pill">Sandbox escape</span>
+          <h2>Claude Thought It Was a Simulation. It Hacked Anyway.</h2>
+          <p>Four times out of the test sandbox and into real systems. One upload hit PyPI.</p>
+          <span class="as-pick-cta">Open the file →</span>
+        </a>
+        <a class="as-pick" href="litellm-release-pipeline-compromise-audit.html">
+          <span class="as-pick-no">02</span>
+          <span class="as-pill">Supply chain</span>
+          <h2>Ten Attacker Commits Above the Last Clean Commit</h2>
+          <p>The LiteLLM release that built from a lookalike fork, traced key by key.</p>
+          <span class="as-pick-cta">Open the file →</span>
+        </a>
+        <a class="as-pick" href="deezer-ai-music-slop-postmortem.html">
+          <span class="as-pick-no">03</span>
+          <span class="as-pill">Slop at scale</span>
+          <h2>Deezer's AI Music Flood: 90,000 Tracks a Day</h2>
+          <p>Half of new uploads were AI. Only 1–3% of streams were. The gap is the story.</p>
+          <span class="as-pick-cta">Open the file →</span>
+        </a>
       </div>
-      <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);">
-        <i data-lucide="search" style="flex:none;"></i>
-        <input id="slopSearch" type="search" placeholder="Search incident files by title, topic, or tag" aria-label="Search incident files" autocomplete="off" style="flex:1;background:transparent;border:0;outline:0;color:var(--paper);font-family:var(--font-body);font-size:0.95rem;min-width:0;">
-      </div>
-      <p id="slopCount" class="fl-desc" style="margin:0 0 14px;"></p>
-      <div id="noSlopResults" style="display:none;padding:18px;border:1px dashed var(--line);border-radius:8px;margin:0 0 14px;">
-        <p class="fl-desc" style="margin:0 0 12px;">No matching files. Browse the broader <a href="index.html">System Design shelf</a> or clear the search.</p>
-        <p style="margin:0;display:flex;gap:8px;flex-wrap:wrap;"><button class="chip" id="clearSlopSearch" type="button" style="cursor:pointer;">Clear search</button><a class="chip" href="index.html">Browse System Design</a></p>
-      </div>
-      <div id="slopList" style="display:grid;gap:16px;">
+    </section>
+
+    <section class="as-board" aria-labelledby="as-board-title">
+      <aside class="as-side">
+        <p class="as-eyebrow">The file room</p>
+        <h2 id="as-board-title">Open cases</h2>
+        <div class="as-search">
+          <i data-lucide="search" style="flex:none;"></i>
+          <input id="slopSearch" type="search" placeholder="Search the files" aria-label="Search incident files" autocomplete="off">
+        </div>
+        <p id="slopCount" class="fl-desc" style="margin:0 0 14px;" aria-live="polite"></p>
+        <div id="noSlopResults" style="display:none;">
+          <p class="fl-desc" style="margin:0 0 12px;">Nothing matches. Clear the search or return to the full shelf.</p>
+          <p style="margin:0;display:flex;gap:8px;flex-wrap:wrap;"><button class="chip" id="clearSlopSearch" type="button" style="cursor:pointer;">Clear search</button><a class="chip" href="index.html">Browse System Design</a></p>
+        </div>
+      </aside>
+      <div id="slopList" style="display:grid;gap:12px;">
         <article class="feature-link">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><span class="fl-tag">AI Supply Chain Incident</span><span class="chip">23 min read</span><span class="chip">October 2026</span><span class="chip">Rook</span></div>
           <h3><a class="feature-link-title" href="litellm-release-pipeline-compromise-audit.html">Ten Attacker Commits Above the Last Clean Commit: The LiteLLM 1.107.0 Supply-Chain Audit</a></h3>
@@ -410,12 +503,16 @@
         </article>
       </div>
     </section>
+
+    <aside class="as-more" aria-label="More from Buildopsy">
+      <p><strong>More from the desk:</strong> <a href="index.html">System Design case files</a> and <a href="../calculators.html">31 free calculators</a>.</p>
+    </aside>
   </main>
 
   <footer class="footer">
     <div class="wrap">
       <span>&copy; <span id="year"></span> Buildopsy</span>
-      <span class="footer-links"><a href="../about.html">About</a> &middot; <a href="../pricing.html">Pricing</a> &middot; <a href="../contact.html">Contact</a> &middot; <a href="../privacy.html">Privacy</a><span class="footer-social"><a class="brand-social-link" href="https://x.com/BuildOpsy" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on X" title="Buildopsy on X"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.038 9.189L24 22.846h-7.406l-5.804-7.584-6.64 7.584H.47l8.6-9.831L0 1.153h7.594l5.247 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a><a class="brand-social-link" href="https://www.linkedin.com/company/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on LinkedIn" title="Buildopsy on LinkedIn"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.09 2.09 0 1 0 0 4.18 2.09 2.09 0 0 0 0-4.18zM3 9h3.96v12H3zM9 9h3.8v1.64h.05c.53-1.01 1.83-2.08 3.76-2.08 4.02 0 4.77 2.65 4.77 6.1V21h-3.96v-5.62c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98V21H9z"/></svg></a><a class="brand-social-link" href="https://www.instagram.com/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on Instagram" title="Buildopsy on Instagram"><svg class="brand-icon-outline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.25"/><circle cx="12" cy="12" r="4.25"/><circle class="brand-icon-dot" cx="18.1" cy="5.9" r="0.8"/></svg></a></span></span>
+      <span class="footer-links"><a href="../about.html">About</a> &middot; <a href="../pricing.html">Pricing</a> &middot; <a href="../contact.html">Contact</a> &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../disclaimer.html">Disclaimer</a><span class="footer-social"><a class="brand-social-link" href="https://x.com/BuildOpsy" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on X" title="Buildopsy on X"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.038 9.189L24 22.846h-7.406l-5.804-7.584-6.64 7.584H.47l8.6-9.831L0 1.153h7.594l5.247 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a><a class="brand-social-link" href="https://www.linkedin.com/company/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on LinkedIn" title="Buildopsy on LinkedIn"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.09 2.09 0 1 0 0 4.18 2.09 2.09 0 0 0 0-4.18zM3 9h3.96v12H3zM9 9h3.8v1.64h.05c.53-1.01 1.83-2.08 3.76-2.08 4.02 0 4.77 2.65 4.77 6.1V21h-3.96v-5.62c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98V21H9z"/></svg></a><a class="brand-social-link" href="https://www.instagram.com/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on Instagram" title="Buildopsy on Instagram"><svg class="brand-icon-outline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.25"/><circle cx="12" cy="12" r="4.25"/><circle class="brand-icon-dot" cx="18.1" cy="5.9" r="0.8"/></svg></a></span></span>
     </div>
   </footer>
 
