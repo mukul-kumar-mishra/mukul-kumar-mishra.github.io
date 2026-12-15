@@ -73,7 +73,7 @@
   <script>if (localStorage.getItem('pf-theme') !== 'light') document.documentElement.classList.add('dark');</script>
   <link rel="stylesheet" href="../css/styles.css">
   <style>
-    .as-page { --as-accent: #c2410c; --as-accent-2: #eab308; --as-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding-top: 18px; padding-bottom: 12px; }
+    .as-page { --as-accent: #c2410c; --as-accent-2: #eab308; --as-mono: var(--font-mono); padding-top: 18px; padding-bottom: 12px; }
     :root.dark .as-page { --as-accent: #ff7a59; --as-accent-2: #facc15; }
     .as-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; font-family: var(--as-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist); }
     .as-crumb a { color: var(--mist); text-decoration: none; }
@@ -121,12 +121,12 @@
     .as-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--paper); font-family: var(--font-body); font-size: 0.88rem; }
     #noSlopResults { padding: 14px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
     #slopList { display: grid; gap: 12px; }
-    #slopList .feature-link { position: relative; overflow: hidden; padding: 20px 22px; border: 1px solid var(--line); border-left: 4px solid var(--as-accent); border-radius: 4px 12px 12px 4px; background: var(--card); box-shadow: none; }
+    #slopList .feature-link { position: relative; overflow: hidden; padding: 38px 30px; border: 1px solid var(--line); border-left: 4px solid var(--as-accent); border-radius: 4px 12px 12px 4px; background: var(--card); box-shadow: none; }
     #slopList .feature-link::after { content: ""; position: absolute; top: 0; right: 0; width: 24px; height: 24px; background: linear-gradient(225deg, color-mix(in srgb, var(--as-accent) 30%, transparent) 50%, transparent 50%); pointer-events: none; }
     #slopList .feature-link:hover { border-color: var(--as-accent); border-left-color: var(--as-accent); transform: none; }
     #slopList .feature-link .fl-tag { border-radius: 3px; background: color-mix(in srgb, var(--as-accent) 10%, transparent); color: var(--as-accent); border-color: color-mix(in srgb, var(--as-accent) 32%, transparent); }
-    #slopList .feature-link h3 { margin: 12px 0 8px; font-size: 1.12rem; }
-    #slopList .feature-link .fl-desc { font-size: 0.84rem; line-height: 1.62; }
+    #slopList .feature-link h3 { margin: 16px 0 10px; font-size: 1.18rem; }
+    #slopList .feature-link .fl-desc { font-size: 0.88rem; line-height: 1.7; }
     .as-more { margin: 0 0 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mist); font-size: 0.8rem; line-height: 1.6; }
     .as-more p { margin: 0; }
     @media (max-width: 900px) {

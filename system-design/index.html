@@ -117,18 +117,18 @@
   <link rel="stylesheet" href="../css/styles.css">
   <style>
     .sd-page { padding-top: 22px; padding-bottom: 12px; }
-    .sd-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .sd-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mist); }
+    .sd-mono { font-family: var(--font-mono); }
+    .sd-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mist); }
     .sd-crumb a { color: var(--mist); text-decoration: none; }
     .sd-crumb a:hover { color: var(--lime); }
     .sd-crumb .sep { opacity: 0.45; }
     .sd-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.65fr); gap: 20px; align-items: stretch; margin: 0 0 42px; }
     .sd-hero-copy { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; padding: clamp(24px, 4.4vw, 52px); background: radial-gradient(circle at 98% 2%, color-mix(in srgb, var(--lime) 16%, transparent), transparent 36%), linear-gradient(145deg, var(--card), color-mix(in srgb, var(--card) 86%, var(--cyan) 14%)); box-shadow: var(--shadow); }
     .sd-hero-copy::after { content: "076"; position: absolute; right: -14px; bottom: -52px; font: 900 clamp(120px, 17vw, 250px)/1 var(--font-display); letter-spacing: -0.09em; color: color-mix(in srgb, var(--lime) 10%, transparent); pointer-events: none; }
-    .sd-kicker { position: relative; z-index: 1; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--lime); }
+    .sd-kicker { position: relative; z-index: 1; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--lime); }
     .sd-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 18%, transparent); }
     .sd-kicker .sep { color: var(--mist); }
-    .sd-hero h1 { position: relative; z-index: 1; margin: 18px 0 16px; max-width: 13ch; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(2.6rem, 5.5vw, 4.75rem); line-height: 0.98; letter-spacing: -0.045em; color: var(--heading); }
+    .sd-hero h1 { position: relative; z-index: 1; margin: 18px 0 16px; max-width: 13ch; font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.6rem, 5.5vw, 4.75rem); line-height: 0.98; letter-spacing: -0.045em; color: var(--heading); }
     .sd-lede { position: relative; z-index: 1; margin: 0; max-width: 62ch; color: var(--mist); font-size: clamp(0.95rem, 1.4vw, 1.08rem); line-height: 1.72; }
     .sd-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
     .sd-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--paper); font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
@@ -139,25 +139,25 @@
     .sd-btn-ghost { background: transparent; }
     .sd-stats { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 22px; margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
     .sd-stats div { display: flex; flex-direction: column; gap: 3px; }
-    .sd-stats strong { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.45rem; line-height: 1; letter-spacing: -0.04em; color: var(--heading); }
+    .sd-stats strong { font-family: var(--font-mono); font-size: 1.45rem; line-height: 1; letter-spacing: -0.04em; color: var(--heading); }
     .sd-stats span { color: var(--mist); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; }
     .sd-rules { display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); padding: 22px; box-shadow: var(--shadow); }
-    .sd-rules-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.6rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--mist); }
+    .sd-rules-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--mist); }
     .sd-file-no { color: var(--lime); }
     .sd-rules ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
     .sd-rules li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; }
-    .sd-rule-no { padding-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.64rem; color: var(--lime); }
+    .sd-rule-no { padding-top: 2px; font-family: var(--font-mono); font-size: 0.64rem; color: var(--lime); }
     .sd-rules strong { display: block; margin-bottom: 3px; color: var(--heading); font-size: 0.85rem; }
     .sd-rules li div { color: var(--mist); font-size: 0.76rem; line-height: 1.56; }
     .sd-latest { margin-top: auto; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--lime) 32%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--lime) 9%, var(--card)); text-decoration: none; }
     .sd-latest:hover { border-color: var(--lime); }
-    .sd-latest-k { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); }
+    .sd-latest-k { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); }
     .sd-latest strong { color: var(--heading); font-size: 0.9rem; line-height: 1.3; }
     .sd-latest-link { color: var(--mist); font-size: 0.74rem; }
     .sd-latest:hover strong { color: var(--lime); }
     .sd-section { margin: 0 0 42px; }
     .sd-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 0 0 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .sd-eyebrow { display: block; margin: 0 0 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); }
+    .sd-eyebrow { display: block; margin: 0 0 6px; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); }
     .sd-sec-head h2 { margin: 0; color: var(--heading); font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.08; letter-spacing: -0.025em; }
     .sd-sec-note { margin: 0; max-width: 42ch; color: var(--mist); font-size: 0.8rem; line-height: 1.55; }
     .sd-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -165,8 +165,8 @@
     .sd-pick:hover { border-color: var(--lime); transform: translateY(-2px); }
     .sd-pick-feature { border-color: color-mix(in srgb, var(--lime) 40%, var(--line)); background: linear-gradient(140deg, color-mix(in srgb, var(--lime) 13%, var(--card)), var(--card) 64%); }
     .sd-pick-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .sd-pick-no { margin-right: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.66rem; color: var(--lime); }
-    .sd-pill { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--mist); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .sd-pick-no { margin-right: 4px; font-family: var(--font-mono); font-size: 0.66rem; color: var(--lime); }
+    .sd-pill { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--mist); font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
     .sd-pick h3 { margin: 2px 0 0; color: var(--heading); font-size: 1.16rem; line-height: 1.25; letter-spacing: -0.01em; }
     .sd-pick-feature h3 { font-size: 1.4rem; }
     .sd-pick p { margin: 0; color: var(--mist); font-size: 0.84rem; line-height: 1.62; }
@@ -175,16 +175,16 @@
     .sd-path { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr); gap: 22px; padding: 22px 24px; border-bottom: 1px solid var(--line); }
     .sd-path:last-child { border-bottom: 0; }
     .sd-path-label { display: flex; gap: 14px; align-items: flex-start; }
-    .sd-path-num { padding-top: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.64rem; color: var(--lime); }
+    .sd-path-num { padding-top: 3px; font-family: var(--font-mono); font-size: 0.64rem; color: var(--lime); }
     .sd-path h3 { margin: 0 0 6px; color: var(--heading); font-size: 1.1rem; line-height: 1.25; letter-spacing: -0.01em; }
     .sd-path-label p { margin: 0; color: var(--mist); font-size: 0.78rem; line-height: 1.55; }
     .sd-path-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; align-content: start; }
     .sd-path-links a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--paper); font-size: 0.82rem; line-height: 1.45; text-decoration: none; }
-    .sd-path-links a span { flex: none; color: var(--lime); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.68rem; }
+    .sd-path-links a span { flex: none; color: var(--lime); font-family: var(--font-mono); font-size: 0.68rem; }
     .sd-path-links a:hover { color: var(--lime); }
     .sd-manifesto { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 26px; margin: 0 0 42px; padding: clamp(24px, 4vw, 42px); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(140deg, var(--card), color-mix(in srgb, var(--panel) 78%, var(--lime) 8%)); }
     .sd-manifesto::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--cyan) 17%, transparent), transparent 34%); pointer-events: none; }
-    .sd-manifesto blockquote { position: relative; margin: 8px 0 14px; max-width: 18ch; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.8rem, 3.3vw, 3rem); line-height: 1.02; letter-spacing: -0.035em; color: var(--heading); }
+    .sd-manifesto blockquote { position: relative; margin: 8px 0 14px; max-width: 18ch; font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.8rem, 3.3vw, 3rem); line-height: 1.02; letter-spacing: -0.035em; color: var(--heading); }
     .sd-manifesto p { position: relative; margin: 0; max-width: 52ch; color: var(--mist); font-size: 0.88rem; line-height: 1.68; }
     .sd-manifesto .sd-actions { margin-top: 20px; }
     .sd-proof { position: relative; display: grid; align-content: start; }
@@ -197,7 +197,7 @@
     .sd-search:focus-within { border-color: var(--lime); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 14%, transparent); }
     .sd-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--paper); font-family: var(--font-body); font-size: 0.95rem; }
     .sd-library-bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 16px; }
-    .sd-sort-note { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist); }
+    .sd-sort-note { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist); }
     #noResults { padding: 18px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     #articleList { display: grid; gap: 12px; }
     #articleList .feature-link { padding: 18px 20px; border-radius: 16px; background: var(--card); border-left: 3px solid color-mix(in srgb, var(--lime) 42%, var(--line)); box-shadow: none; }

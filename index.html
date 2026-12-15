@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>if (localStorage.getItem('pf-theme') !== 'light') document.documentElement.classList.add('dark');</script>
+  <script>if (localStorage.getItem('pf-theme') !== 'light') document.documentElement.classList.add('dark'); if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hp-anim');</script>
   <link rel="stylesheet" href="css/styles.css">
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
@@ -85,13 +85,13 @@
   }
   </script>
   <style>
-    .hm-page { --hm-accent: #6d28d9; --hm-accent-2: #f59e0b; --hm-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding-bottom: 12px; }
+    .hm-page { --hm-accent: #6d28d9; --hm-accent-2: #f59e0b; --hm-mono: var(--font-mono); padding-bottom: 12px; }
     :root.dark .hm-page { --hm-accent: #b197fc; --hm-accent-2: #fbbf24; }
     .hm-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background-color: var(--card); background-image: linear-gradient(color-mix(in srgb, var(--hm-accent) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--hm-accent) 9%, transparent) 1px, transparent 1px), radial-gradient(circle at 88% 10%, color-mix(in srgb, var(--hm-accent) 22%, transparent), transparent 38%); background-size: 42px 42px, 42px 42px, auto; }
     .hm-hero-in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(290px, 0.7fr); gap: 30px; align-items: end; padding-top: clamp(28px, 4.6vw, 54px); padding-bottom: clamp(28px, 4.6vw, 50px); }
     .hm-kicker { margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--hm-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--hm-accent); }
     .hm-kicker .sep { color: var(--mist); }
-    .hm-masthead h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(3.3rem, 8vw, 6.4rem); line-height: 0.9; letter-spacing: -0.055em; color: var(--heading); }
+    .hm-masthead h1 { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: clamp(3.3rem, 8vw, 6.4rem); line-height: 0.9; letter-spacing: -0.055em; color: var(--heading); }
     .hm-tagline { margin: 14px 0 0; max-width: 18ch; color: var(--hm-accent); font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; }
     .hm-lede { margin: 12px 0 0; max-width: 46ch; color: var(--mist); font-size: 0.9rem; line-height: 1.62; }
     .hm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
@@ -112,7 +112,7 @@
     .hm-picks { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 14px; }
     .hm-pick-lead { display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid color-mix(in srgb, var(--hm-accent) 38%, var(--line)); border-radius: 18px; background: linear-gradient(140deg, color-mix(in srgb, var(--hm-accent) 12%, var(--card)), var(--card) 68%); color: var(--paper); text-decoration: none; transition: border-color 0.15s ease; }
     .hm-pick-kicker { font-family: var(--hm-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hm-accent); }
-    .hm-pick-lead h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.02; letter-spacing: -0.03em; color: var(--heading); }
+    .hm-pick-lead h3 { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.02; letter-spacing: -0.03em; color: var(--heading); }
     .hm-pick-lead p { margin: 0; max-width: 46ch; color: var(--mist); font-size: 0.9rem; line-height: 1.65; }
     .hm-pick-arrow { margin-top: auto; padding-top: 10px; color: var(--hm-accent); font-family: var(--hm-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; }
     .hm-pick-stack { display: grid; gap: 10px; }
@@ -143,6 +143,115 @@
       .hm-pick-lead { padding: 22px; }
       .hm-main #articleGrid { grid-template-columns: 1fr; }
     }
+    .hp-page { --hm-accent: #1d4ed8; --hp-mono: var(--font-mono); }
+    :root.dark .hp-page { --hm-accent: #60a5fa; }
+    .hp-masthead { position: relative; overflow: hidden; display: flex; min-height: clamp(420px, 42vw, 560px); border-bottom: 1px solid var(--line); background-color: #03081c; background-image: linear-gradient(90deg, rgba(3, 7, 20, 0.98) 0%, rgba(3, 7, 20, 0.95) 27%, rgba(3, 7, 20, 0.68) 40%, rgba(3, 7, 20, 0.18) 64%, rgba(3, 7, 20, 0.02) 100%), url("images/Futuristic%20Orbital%20Engineering%20Hub%20(1).png"); background-size: cover; background-position: center 38%; background-repeat: no-repeat; --heading: #ffffff; --mist: #dbeafe; --line: rgba(255, 255, 255, 0.18); --hm-accent: #7dd3fc; }
+    .hp-masthead::before { display: none; }
+    .hp-masthead .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; min-height: inherit; padding-top: 20px; padding-bottom: 22px; }
+    .hp-mast-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-family: var(--hp-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); }
+    .hp-kicker { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--hm-accent); font-weight: 700; }
+    .hp-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 20%, transparent); }
+    .hp-nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .hp-issue { font-family: var(--hp-mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist); }
+    .hp-nav a { color: var(--mist); font-family: var(--hp-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+    .hp-nav a:hover { color: var(--hm-accent); }
+    .hp-mast-main { display: block; max-width: 34%; margin-top: auto; padding: 26px 0 0; }
+    .hp-mast-main h1 { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.7rem, 4.8vw, 4.2rem); line-height: 0.9; letter-spacing: -0.055em; color: var(--heading); animation: hp-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .hp-tagline { margin: 14px 0 0; max-width: 28ch; color: var(--mist); font-family: var(--font-serif); font-size: clamp(1rem, 1.5vw, 1.22rem); line-height: 1.35; text-align: left; animation: hp-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
+    .hp-feature-wrap { margin: 26px 0 22px; }
+    .hp-feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--paper); text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; animation: hp-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.14s both; }
+    .hp-feature:hover { border-color: var(--hm-accent); transform: translateY(-2px); }
+    .hp-feature-media { min-height: 0; background: #0b0a09; display: flex; align-items: stretch; }
+    .hp-feature-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hp-feature-copy { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: clamp(18px, 2.2vw, 28px); background: linear-gradient(140deg, var(--card), color-mix(in srgb, var(--hm-accent) 10%, var(--card))); }
+    .hp-feature-kicker { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--hp-mono); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist); }
+    .hp-label { padding: 3px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--hm-accent) 36%, var(--line)); background: color-mix(in srgb, var(--hm-accent) 10%, transparent); color: var(--hm-accent); font-weight: 700; }
+    .hp-feature h2 { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.5rem, 2.4vw, 2.15rem); line-height: 1.02; letter-spacing: -0.03em; color: var(--heading); }
+    .hp-feature p { margin: 0; max-width: 48ch; color: var(--mist); font-size: 0.82rem; line-height: 1.55; }
+    .hp-cta { margin-top: 2px; color: var(--hm-accent); font-family: var(--hp-mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hp-cta b { font-weight: 700; }
+    .hp-shelves-wrap { margin: 0 0 34px; }
+    .hp-shelves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .hp-shelf { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 7px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--paper); text-decoration: none; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .hp-shelf::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--hp-shelf-accent); }
+    .hp-sd { --hp-shelf-accent: #16a34a; }
+    .hp-slop { --hp-shelf-accent: #ea580c; }
+    .hp-calc { --hp-shelf-accent: #0284c7; }
+    .hp-course { --hp-shelf-accent: #7c3aed; }
+    :root.dark .hp-sd { --hp-shelf-accent: #a3e635; }
+    :root.dark .hp-slop { --hp-shelf-accent: #ff7a59; }
+    :root.dark .hp-calc { --hp-shelf-accent: #38bdf8; }
+    :root.dark .hp-course { --hp-shelf-accent: #b197fc; }
+    .hp-shelf:hover { transform: translateY(-2px); border-color: var(--hp-shelf-accent); }
+    .hp-shelf-no { font-family: var(--hp-mono); font-size: 1.6rem; line-height: 1; font-weight: 700; color: var(--hp-shelf-accent); }
+    .hp-shelf-k { font-family: var(--hp-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); }
+    .hp-shelf h2 { margin: 2px 0 0; color: var(--heading); font-size: 1.02rem; line-height: 1.25; letter-spacing: -0.01em; }
+    .hp-shelf p { margin: 0; color: var(--mist); font-size: 0.78rem; line-height: 1.5; }
+    .hp-shelf-cta { margin-top: auto; padding-top: 8px; color: var(--hp-shelf-accent); font-family: var(--hp-mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hp-main { padding-top: 0; }
+    .hp-section { margin: 0 0 40px; }
+    .hp-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 0 0 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .hp-eyebrow { display: block; margin: 0 0 5px; font-family: var(--hp-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hm-accent); }
+    .hp-sec-head h2 { margin: 0; color: var(--heading); font-size: clamp(1.35rem, 2.5vw, 1.95rem); line-height: 1.08; letter-spacing: -0.025em; }
+    .hp-sec-link { font-family: var(--hp-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hm-accent); text-decoration: none; }
+    .hp-editor-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .hp-ecard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--paper); text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
+    .hp-ecard:hover { border-color: var(--hm-accent); transform: translateY(-2px); }
+    .hp-ecard img { display: block; width: 100%; height: auto; aspect-ratio: 1.91 / 1; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--panel); }
+    .hp-ecard-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 16px; }
+    .hp-tag { align-self: flex-start; padding: 3px 8px; border: 1px solid color-mix(in srgb, var(--hm-accent) 32%, var(--line)); border-radius: 999px; font-family: var(--hp-mono); font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hm-accent); }
+    .hp-ecard h3 { margin: 0; color: var(--heading); font-size: 1.02rem; line-height: 1.3; }
+    .hp-ecard-link { margin-top: auto; padding-top: 8px; color: var(--hm-accent); font-family: var(--hp-mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hp-main #articleGrid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .hp-main #articleGrid .article-card { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr); align-items: stretch; min-height: 345px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: none; }
+    .hp-main #articleGrid .article-card:nth-child(even) { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); }
+    .hp-main #articleGrid .article-card:first-child { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); min-height: 337px; }
+    .hp-main #articleGrid .article-card img { display: block; order: 1; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: var(--card); }
+    .hp-main #articleGrid .article-card .article-card-body { order: 2; padding: clamp(18px, 2.6vw, 30px); }
+    .hp-main #articleGrid .article-card:nth-child(even) img { order: 2; }
+    .hp-main #articleGrid .article-card:nth-child(even) .article-card-body { order: 1; }
+    .hp-main #articleGrid .article-card:first-child .article-card-body { padding: 18px 20px; }
+    .hp-main #articleGrid .article-card h3 { margin: 10px 0 8px; font-size: clamp(1.05rem, 1.6vw, 1.35rem); line-height: 1.25; }
+    .hp-main #articleGrid .article-card:first-child h3 { margin: 8px 0 6px; font-size: 1.18rem; }
+    .hp-main #articleGrid .article-card .fl-desc { font-size: 0.85rem; line-height: 1.6; }
+    .hp-main #articleGrid .article-card:first-child .fl-desc { font-size: 0.8rem; line-height: 1.55; }
+    .hp-main #articleGrid .article-card .article-read { padding-top: 14px; }
+    .hp-main #articleGrid .article-card:first-child .article-read { padding-top: 10px; }
+    .hp-anim .hp-main #articleGrid .article-card { opacity: 0; transform: perspective(1300px) rotateX(8deg) translateY(20px) scale(0.99); transform-origin: left center; filter: saturate(0.7); transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.65s ease; }
+    .hp-anim .hp-main #articleGrid .article-card:nth-child(even) { transform-origin: right center; }
+    .hp-anim .hp-main #articleGrid .article-card.is-in { opacity: 1; transform: none; filter: none; }
+    @keyframes hp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hp-mast-main h1, .hp-tagline, .hp-feature { animation: none; }
+      .hp-anim .hp-main #articleGrid .article-card { opacity: 1; transform: none; filter: none; transition: none; }
+    }
+    @media (max-width: 960px) {
+      .hp-masthead { min-height: 380px; background-image: linear-gradient(180deg, rgba(3, 7, 20, 0.78) 0%, rgba(3, 7, 20, 0.86) 55%, rgba(3, 7, 20, 0.94) 100%), url("images/Futuristic%20Orbital%20Engineering%20Hub%20(1).png"); background-position: 66% center; }
+      .hp-mast-main { max-width: 100%; }
+      .hp-feature { grid-template-columns: 1fr; }
+      .hp-feature-media img { height: auto; aspect-ratio: 1908 / 824; object-fit: contain; }
+      .hp-shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hp-editor-picks { grid-template-columns: 1fr; }
+      .hp-tagline { text-align: left; }
+    }
+    @media (max-width: 760px) {
+      .hp-main #articleGrid .article-card { grid-template-columns: 1fr; min-height: 0; }
+      .hp-main #articleGrid .article-card:nth-child(even) { grid-template-columns: 1fr; }
+      .hp-main #articleGrid .article-card:first-child { grid-template-columns: 1fr; min-height: 0; }
+      .hp-main #articleGrid .article-card:first-child .article-card-body { padding: 18px; }
+      .hp-main #articleGrid .article-card:first-child h3 { font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
+      .hp-main #articleGrid .article-card:first-child .fl-desc { font-size: 0.85rem; line-height: 1.6; }
+      .hp-main #articleGrid .article-card img,
+      .hp-main #articleGrid .article-card:nth-child(even) img { order: 1; height: auto; aspect-ratio: auto; object-fit: contain; }
+      .hp-main #articleGrid .article-card .article-card-body,
+      .hp-main #articleGrid .article-card:nth-child(even) .article-card-body { order: 2; padding: 18px; }
+    }
+    @media (max-width: 600px) {
+      .hp-masthead { min-height: 330px; }
+      .hp-mast-main { padding: 14px 0 0; }
+      .hp-shelves { grid-template-columns: 1fr; }
+      .hp-feature-copy { padding: 20px; }
+    }
   </style>
 </head>
 <body class="site">
@@ -167,59 +276,100 @@
     </div>
   </header>
 
-  <main class="hm-page">
-    <header class="hm-hero">
-      <div class="wrap hm-hero-in">
-        <div class="hm-masthead">
-          <p class="hm-kicker">Independent engineering publication <span class="sep">/</span> Sources · Math · Receipts</p>
-          <h1>Buildopsy</h1>
-          <p class="hm-tagline">Read the document. Then read the argument.</p>
-          <p class="hm-lede">Case files on what broke, what it cost and what the documents actually say.</p>
-          <div class="hm-actions">
-            <a class="btn btn-primary" href="system-design/index.html">System Design case files</a>
-            <a class="btn btn-ghost" href="system-design/ai-slop.html">AI Slop Watch</a>
-            <a class="btn btn-ghost" href="calculators.html">31 calculators</a>
-          </div>
+  <main class="hm-page hp-page">
+    <header class="hp-masthead">
+      <div class="wrap">
+        <div class="hp-mast-top">
+          <p class="hp-kicker"><span class="hp-dot" aria-hidden="true"></span> Independent engineering desk</p>
+          <span class="hp-issue">Issue 01 · December 2026</span>
         </div>
-        <div class="hm-shelves" aria-label="Buildopsy shelves">
-          <a class="hm-shelf" href="system-design/index.html"><span class="hm-shelf-no">01</span><span class="hm-shelf-body"><strong>System Design</strong><small>76 case files: outages, cloud bills, architecture</small></span><span class="hm-shelf-arrow">→</span></a>
-          <a class="hm-shelf" href="system-design/ai-slop.html"><span class="hm-shelf-no">02</span><span class="hm-shelf-body"><strong>AI Slop Watch</strong><small>35 incident files on AI failures and claims</small></span><span class="hm-shelf-arrow">→</span></a>
-          <a class="hm-shelf" href="calculators.html"><span class="hm-shelf-no">03</span><span class="hm-shelf-body"><strong>Calculators</strong><small>31 free browser tools: cost, SLO, capacity</small></span><span class="hm-shelf-arrow">→</span></a>
-          <a class="hm-shelf" href="system-design/course.html"><span class="hm-shelf-no">04</span><span class="hm-shelf-body"><strong>Courses</strong><small>Free field guides with diagrams and exercises</small></span><span class="hm-shelf-arrow">→</span></a>
+        <div class="hp-mast-main">
+          <h1>Buildopsy</h1>
+          <p class="hp-tagline">Systems, bills and AI claims, read against the paperwork.</p>
         </div>
       </div>
     </header>
 
-    <div class="wrap hm-main">
-      <section class="hm-section" id="start" aria-labelledby="hm-start-title">
-        <div class="hm-sec-head">
-          <div><span class="hm-eyebrow">Start here</span><h2 id="hm-start-title">What to read first</h2></div>
-          <a class="hm-sec-link" href="system-design/index.html">All case files →</a>
-        </div>
-        <div class="hm-picks">
-          <a class="hm-pick-lead" href="system-design/december-2026-hacked-weekend-claim-ledger.html">
-            <span class="hm-pick-kicker">New claim ledger · 14 Dec 2026</span>
-            <h3>The Weekend Everything Was Hacked</h3>
-            <p>Six viral claims from the AI-hack weekend matched to the primary record. Our read: a patch gap and a Host Agent bug, not one collapse.</p>
-            <span class="hm-pick-arrow">Open the file →</span>
-          </a>
-          <div class="hm-pick-stack">
-            <a class="hm-pick-sm" href="system-design/microsoft-365-gateway-ejection-loop-postmortem.html">
-              <span class="hm-pick-kicker">Postmortem</span>
-              <h3>The Ejection Loop: How Microsoft 365's Failover Spread Its Own Outage</h3>
-              <span class="hm-pick-arrow">Read →</span>
-            </a>
-            <a class="hm-pick-sm" href="system-design/php2shell-patch-window-audit.html">
-              <span class="hm-pick-kicker">Security audit</span>
-              <h3>PHP2Shell: The Fix Was Ready. The Shutdowns Happened Anyway.</h3>
-              <span class="hm-pick-arrow">Read →</span>
-            </a>
-            <a class="hm-pick-sm" href="system-design/datadog-observability-bill-postmortem.html">
-              <span class="hm-pick-kicker">Cost teardown</span>
-              <h3>Coinbase's $65M Datadog Bill: Per-Host, Per-GB and Per-Event Meters</h3>
-              <span class="hm-pick-arrow">Read →</span>
-            </a>
+    <section class="hp-feature-wrap" aria-labelledby="hp-feature-title">
+      <div class="wrap">
+        <a class="hp-feature" href="system-design/december-2026-hacked-weekend-claim-ledger.html">
+          <div class="hp-feature-media">
+            <img src="images/articles/claim-ledger-banner.png" alt="Illustrative banner with generated art of the NASA logo, a rocket, the US Capitol, the Microsoft logo and a hooded figure at a laptop, overlaid with Reuters and Microsoft 365 Status posts." width="1908" height="824" loading="eager" fetchpriority="high" decoding="async">
           </div>
+          <div class="hp-feature-copy">
+            <p class="hp-feature-kicker"><span class="hp-label">Latest file</span> Claim ledger · 14 Dec 2026 · 20 min read</p>
+            <h2 id="hp-feature-title">The Weekend Everything Was Hacked</h2>
+            <p>Six viral claims from the AI-hack weekend matched to the primary record. Our read: a patch gap and a Host Agent bug, not one collapse.</p>
+            <span class="hp-cta">Open the case file <b>→</b></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="hp-shelves-wrap" aria-label="The shelves">
+      <div class="wrap hp-shelves">
+        <a class="hp-shelf hp-sd" href="system-design/index.html">
+          <span class="hp-shelf-no">76</span>
+          <span class="hp-shelf-k">System Design</span>
+          <h2>Case files with receipts</h2>
+          <p>Outages, cloud bills, architecture and the math behind them.</p>
+          <span class="hp-shelf-cta">Open shelf →</span>
+        </a>
+        <a class="hp-shelf hp-slop" href="system-design/ai-slop.html">
+          <span class="hp-shelf-no">35</span>
+          <span class="hp-shelf-k">AI Slop Watch</span>
+          <h2>Incident files from the AI frontier</h2>
+          <p>What AI systems did, what companies claimed, what the record shows.</p>
+          <span class="hp-shelf-cta">Open shelf →</span>
+        </a>
+        <a class="hp-shelf hp-calc" href="calculators.html">
+          <span class="hp-shelf-no">31</span>
+          <span class="hp-shelf-k">Calculators</span>
+          <h2>Run the numbers yourself</h2>
+          <p>Cost, SLO, capacity and scaling models in your browser.</p>
+          <span class="hp-shelf-cta">Open calculators →</span>
+        </a>
+        <a class="hp-shelf hp-course" href="system-design/course.html">
+          <span class="hp-shelf-no">20</span>
+          <span class="hp-shelf-k">Courses</span>
+          <h2>Learn from real incidents</h2>
+          <p>Free field guides with diagrams, drills and worked examples.</p>
+          <span class="hp-shelf-cta">Browse courses →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="wrap hm-main hp-main">
+      <section class="hp-section" id="picks" aria-labelledby="hp-picks-title">
+        <div class="hp-sec-head">
+          <div><span class="hp-eyebrow">Editor's picks</span><h2 id="hp-picks-title">Three files worth your time</h2></div>
+          <a class="hp-sec-link" href="system-design/index.html">All case files →</a>
+        </div>
+        <div class="hp-editor-picks">
+          <a class="hp-ecard" href="system-design/microsoft-365-gateway-ejection-loop-postmortem.html">
+            <img loading="lazy" decoding="async" src="images/articles/m365-gateway-ejection-loop.png" alt="Illustrative gateway host sketch with contended CPU cores, a queue pressed against a padlock, and the failover loop." width="1200" height="630">
+            <div class="hp-ecard-body">
+              <span class="hp-tag">Postmortem</span>
+              <h3>The Ejection Loop: How Microsoft 365's Failover Spread Its Own Outage</h3>
+              <span class="hp-ecard-link">Read the file →</span>
+            </div>
+          </a>
+          <a class="hp-ecard" href="system-design/php2shell-patch-window-audit.html">
+            <img loading="lazy" decoding="async" src="images/articles/php2shell-defender-window-timeline.png" alt="PHP2Shell timeline: three warning intervals before release, from CVE identifiers to Chainguard container images." width="1200" height="630">
+            <div class="hp-ecard-body">
+              <span class="hp-tag">Security audit</span>
+              <h3>PHP2Shell: The Fix Was Ready. The Shutdowns Happened Anyway.</h3>
+              <span class="hp-ecard-link">Read the file →</span>
+            </div>
+          </a>
+          <a class="hp-ecard" href="system-design/datadog-observability-bill-postmortem.html">
+            <img loading="lazy" decoding="async" src="images/articles/datadog-observability-bill.png" alt="Datadog observability meters combining into a monthly bill, with the Coinbase $65M invoice as scale." width="1200" height="630">
+            <div class="hp-ecard-body">
+              <span class="hp-tag">Cost teardown</span>
+              <h3>Coinbase's $65M Datadog Bill: Per-Host, Per-GB and Per-Event Meters</h3>
+              <span class="hp-ecard-link">Read the file →</span>
+            </div>
+          </a>
         </div>
       </section>
 
@@ -828,11 +978,37 @@
       articleCards.slice(articleLimit).forEach(function (card) { card.style.display = 'none'; });
       loadMoreButton.style.display = 'inline-flex';
       loadMoreButton.addEventListener('click', function () {
-        articleCards.forEach(function (card) { card.style.display = 'flex'; });
+        articleCards.forEach(function (card) { card.style.display = ''; });
         loadMoreButton.style.display = 'none';
       });
     } else if (loadMoreButton) {
       loadMoreButton.style.display = 'none';
+    }
+
+    var articleGrid = document.getElementById('articleGrid');
+    if (articleGrid && 'IntersectionObserver' in window && document.documentElement.classList.contains('hp-anim')) {
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+      Array.prototype.slice.call(articleGrid.querySelectorAll('[data-article-card]')).forEach(function (card) {
+        revealObserver.observe(card);
+      });
+    }
+    if (loadMoreButton && loadMoreButton.style.display !== 'none' && 'IntersectionObserver' in window) {
+      var loadObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            loadMoreButton.click();
+            loadObserver.disconnect();
+          }
+        });
+      }, { rootMargin: '260px 0px' });
+      loadObserver.observe(loadMoreButton);
     }
 
     (window.lucide?lucide.createIcons():document.addEventListener('DOMContentLoaded',function(){window.lucide&&lucide.createIcons();}));
