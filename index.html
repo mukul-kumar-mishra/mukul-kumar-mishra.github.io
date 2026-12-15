@@ -148,6 +148,7 @@
     .hp-masthead { position: relative; overflow: hidden; display: flex; min-height: clamp(420px, 42vw, 560px); border-bottom: 1px solid var(--line); background-color: #03081c; background-image: linear-gradient(90deg, rgba(3, 7, 20, 0.98) 0%, rgba(3, 7, 20, 0.95) 27%, rgba(3, 7, 20, 0.68) 40%, rgba(3, 7, 20, 0.18) 64%, rgba(3, 7, 20, 0.02) 100%), url("images/Futuristic%20Orbital%20Engineering%20Hub%20(1).png"); background-size: cover; background-position: center 38%; background-repeat: no-repeat; --heading: #ffffff; --mist: #dbeafe; --line: rgba(255, 255, 255, 0.18); --hm-accent: #7dd3fc; }
     .hp-masthead::before { display: none; }
     .hp-masthead .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; min-height: inherit; padding-top: 20px; padding-bottom: 22px; }
+    .hp-mast-art { display: none; }
     .hp-mast-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-family: var(--hp-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); }
     .hp-kicker { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--hm-accent); font-weight: 700; }
     .hp-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 20%, transparent); }
@@ -226,8 +227,10 @@
       .hp-anim .hp-main #articleGrid .article-card { opacity: 1; transform: none; filter: none; transition: none; }
     }
     @media (max-width: 960px) {
-      .hp-masthead { min-height: 380px; background-image: linear-gradient(180deg, rgba(3, 7, 20, 0.78) 0%, rgba(3, 7, 20, 0.86) 55%, rgba(3, 7, 20, 0.94) 100%), url("images/Futuristic%20Orbital%20Engineering%20Hub%20(1).png"); background-position: 66% center; }
-      .hp-mast-main { max-width: 100%; }
+      .hp-masthead { min-height: 0; background-image: linear-gradient(180deg, #040b20 0%, #050d24 100%); background-position: center; }
+      .hp-mast-art { display: block; margin: 12px 0 18px; }
+      .hp-mast-art img { display: block; width: 100%; height: auto; border-radius: 10px; }
+      .hp-mast-main { margin-top: 0; max-width: 100%; padding: 0 0 6px; }
       .hp-feature { grid-template-columns: 1fr; }
       .hp-feature-media img { height: auto; aspect-ratio: 1908 / 824; object-fit: contain; }
       .hp-shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -247,8 +250,8 @@
       .hp-main #articleGrid .article-card:nth-child(even) .article-card-body { order: 2; padding: 18px; }
     }
     @media (max-width: 600px) {
-      .hp-masthead { min-height: 330px; }
-      .hp-mast-main { padding: 14px 0 0; }
+      .hp-masthead {	min-height: 0; }
+      .hp-mast-main { padding: 0 0 4px; }
       .hp-shelves { grid-template-columns: 1fr; }
       .hp-feature-copy { padding: 20px; }
     }
@@ -282,6 +285,9 @@
         <div class="hp-mast-top">
           <p class="hp-kicker"><span class="hp-dot" aria-hidden="true"></span> Independent engineering desk</p>
           <span class="hp-issue">Issue 01 · December 2026</span>
+        </div>
+        <div class="hp-mast-art">
+          <img src="images/Futuristic%20Orbital%20Engineering%20Hub%20(1).png" alt="Orbital engineering hub illustration with tiles for System Design, AI Slop Watch, Calculators and Courses." width="1932" height="814" loading="eager" fetchpriority="high" decoding="async">
         </div>
         <div class="hp-mast-main">
           <h1>Buildopsy</h1>
