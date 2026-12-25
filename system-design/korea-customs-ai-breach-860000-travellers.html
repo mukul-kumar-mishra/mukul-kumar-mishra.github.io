@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="South Korea's Korea Customs Service says a suspected AI hack may have exposed 860,000 travellers' records. The operator describes automated access, not a proven AI mechanism.">
+  <meta name="author" content="Buildopsy Team">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="news_keywords" content="Korea Customs Service, South Korea data breach, AI hack, 860,000 travellers, customs declaration website, KCITS, PIPA 72-hour notification">
+  <link rel="canonical" href="https://buildopsy.com/system-design/korea-customs-ai-breach-860000-travellers.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Korea Customs: 860,000 Travellers. One 'AI Hack.' No Public Mechanism.">
+  <meta property="og:description" content="A suspected AI hack may have exposed 860,000 travellers' records. The operator describes high-speed automated access; the role of AI is still unexplained.">
+  <meta property="og:image" content="https://buildopsy.com/images/articles/korea-customs-ai-breach-banner.png">
+  <meta property="og:image:alt" content="Illustrative banner: 860,000 travellers above the lines 'One AI hack' and 'No public mechanism,' beside a red AI question-mark stamp over a customs declaration and passport. The Buildopsy logo is top right.">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://buildopsy.com/system-design/korea-customs-ai-breach-860000-travellers.html">
+  <meta property="og:site_name" content="Buildopsy">
+  <meta property="article:published_time" content="2026-12-25T18:10:00+09:00">
+  <meta property="article:modified_time" content="2026-12-25T18:10:00+09:00">
+  <meta property="article:section" content="Security">
+  <meta property="article:tag" content="Korea Customs Service">
+  <meta property="article:tag" content="AI hacking">
+  <meta property="article:tag" content="Data breach">
+  <meta property="article:tag" content="South Korea">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Korea Customs: 860,000 Travellers. One 'AI Hack.' No Public Mechanism.">
+  <meta name="twitter:description" content="Korea Customs says a suspected AI hack may have exposed 860,000 travellers' records. The operator describes automated access, not a proven AI mechanism.">
+  <meta name="twitter:image" content="https://buildopsy.com/images/articles/korea-customs-ai-breach-banner.png">
+  <meta name="twitter:image:alt" content="Illustrative banner: 860,000 travellers above the lines 'One AI hack' and 'No public mechanism,' beside a red AI question-mark stamp over a customs declaration and passport. The Buildopsy logo is top right.">
+  <title>Korea Customs: 860,000 Travellers, One 'AI Hack,' No Public Mechanism</title>
+  <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>if (localStorage.getItem('pf-theme') !== 'light') document.documentElement.classList.add('dark');</script>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": "Korea Customs: 860,000 travellers. One “AI hack.” No public mechanism.",
+    "alternativeHeadline": "Korea Customs: 860,000 Travellers, One “AI Hack,” No Public Mechanism",
+    "description": "South Korea's Korea Customs Service says a suspected AI hack may have exposed 860,000 travellers' records. The operator describes high-speed automated access; the role of AI is still unexplained.",
+    "author": {"@type": "Organization", "name": "Buildopsy Team", "url": "https://buildopsy.com/about.html#author-team"},
+    "publisher": {"@type": "Organization", "name": "Buildopsy", "url": "https://buildopsy.com/", "logo": {"@type": "ImageObject", "url": "https://buildopsy.com/images/logo.png"}},
+    "datePublished": "2026-12-25T18:10:00+09:00",
+    "dateModified": "2026-12-25T18:10:00+09:00",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://buildopsy.com/system-design/korea-customs-ai-breach-860000-travellers.html"},
+    "articleSection": "Security",
+    "keywords": "Korea Customs Service data breach, South Korea customs hack, suspected AI hack, 860,000 travellers, traveller customs declaration website, KCITS, AI-powered cyberattack, PIPA 72-hour breach notification, traveller data exposure",
+    "wordCount": 2344,
+    "timeRequired": "PT12M",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "image": {"@type": "ImageObject", "url": "https://buildopsy.com/images/articles/korea-customs-ai-breach-banner.png", "width": 1200, "height": 630}
+  }
+  </script>
+  <style>
+    :root {
+      --dx-paper: #f3eee3;
+      --dx-paper-2: #e9e1d2;
+      --dx-ink: #14191f;
+      --dx-muted: #62675f;
+      --dx-line: #cfc4b1;
+      --dx-signal: #dc4728;
+      --dx-signal-2: #ff8b6b;
+      --dx-teal: #0d665e;
+      --dx-amber: #8b5c00;
+      --dx-night: #0e141a;
+      --dx-cream: #f8f2e6;
+      --dx-on-dark: #aeb5b7;
+      --dx-lime: #d8ef6a;
+      --dx-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --dx-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --dx-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    :root.dark {
+      --dx-paper: #10161c;
+      --dx-paper-2: #182129;
+      --dx-ink: #ece6db;
+      --dx-muted: #a4aaa8;
+      --dx-line: #33404a;
+      --dx-signal: #ff7a59;
+      --dx-signal-2: #ffb39d;
+      --dx-teal: #73d6c8;
+      --dx-amber: #e4b956;
+      --dx-night: #090d11;
+      --dx-cream: #f2ede4;
+      --dx-on-dark: #9ca8ad;
+      --dx-lime: #c9ef6c;
+    }
+
+    .read-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; pointer-events: none; }
+    .read-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--dx-signal), var(--dx-lime)); transition: width 0.08s linear; }
+
+    .dossier-wrap { padding-top: 28px; padding-bottom: 0; flex: 1; }
+    .dossier { background: var(--dx-paper); color: var(--dx-ink); border: 1px solid var(--dx-line); font-family: var(--dx-sans); overflow: clip; }
+
+    .dossier-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(250px, 0.52fr);
+      gap: clamp(24px, 4vw, 56px);
+      padding: clamp(32px, 4.8vw, 52px) clamp(22px, 4.6vw, 52px) clamp(28px, 4vw, 44px);
+      background: var(--dx-night);
+      color: var(--dx-cream);
+    }
+    .dossier-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--dx-signal) 0 26%, var(--dx-lime) 26% 41%, transparent 41%); }
+    .hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 18px; font-family: var(--dx-mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dx-on-dark); }
+    .hero-kicker .mark { color: var(--dx-signal-2); }
+    .hero-kicker .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--dx-on-dark); }
+    .dossier-hero h1 { margin: 0; font-family: var(--dx-serif); font-size: clamp(2.55rem, 6.2vw, 5.5rem); font-weight: 400; line-height: 0.93; letter-spacing: -0.032em; color: var(--dx-cream); text-wrap: balance; }
+    .dossier-hero h1 em { font-style: italic; color: var(--dx-signal-2); }
+    .hero-sub { margin: 22px 0 0; max-width: 58ch; font-family: var(--dx-sans); font-size: clamp(0.98rem, 1.45vw, 1.12rem); line-height: 1.58; color: #d7d2c7; }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin: 26px 0 0; padding-top: 14px; border-top: 1px solid rgba(248, 242, 230, 0.18); font-family: var(--dx-mono); font-size: 0.64rem; line-height: 1.55; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dx-on-dark); }
+    .hero-meta a { color: var(--dx-cream); text-decoration: underline; text-decoration-color: var(--dx-signal-2); text-underline-offset: 3px; }
+    .hero-meta a:hover { color: var(--dx-lime); }
+
+    .hero-plate { min-width: 0; padding-left: clamp(18px, 3vw, 32px); border-left: 1px solid rgba(248, 242, 230, 0.18); display: flex; flex-direction: column; justify-content: space-between; }
+    .plate-kicker { margin: 0; font-family: var(--dx-mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dx-on-dark); }
+    .plate-number { margin: 11px 0 0; font-family: var(--dx-mono); font-size: clamp(2.9rem, 4.15vw, 4.15rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.075em; color: var(--dx-cream); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .plate-caption { margin: 10px 0 0; max-width: 24ch; font-size: 0.78rem; line-height: 1.5; color: #d7d2c7; }
+    .plate-facts { margin: 26px 0 0; padding: 0; border-top: 1px solid rgba(248, 242, 230, 0.18); }
+    .plate-facts div { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(248, 242, 230, 0.14); }
+    .plate-facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .plate-facts dt { margin: 0; font-family: var(--dx-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; color: var(--dx-signal-2); }
+    .plate-facts dd { margin: 0; font-size: 0.76rem; line-height: 1.45; color: #d7d2c7; }
+
+    .dossier-body { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: clamp(30px, 5vw, 62px); padding: clamp(28px, 4.4vw, 54px) clamp(22px, 4.6vw, 52px) clamp(28px, 4vw, 46px); }
+    .dossier-banner { grid-column: 1 / -1; margin: 0; min-width: 0; }
+    .dossier-banner picture { display: block; }
+    .dossier-banner img { display: block; width: 100%; height: auto; border: 1px solid var(--dx-line); background: var(--dx-night); }
+    .dossier-banner figcaption { margin-top: 8px; max-width: 76ch; font-size: 0.72rem; line-height: 1.55; color: var(--dx-muted); }
+    .dossier-prose { min-width: 0; max-width: 67ch; }
+    .dossier-prose p { margin: 0 0 1.18rem; font-family: var(--dx-sans); font-size: 1.01rem; line-height: 1.78; color: var(--dx-ink); }
+    .dossier-prose p.lede { margin-bottom: 1.25rem; font-size: 1.14rem; line-height: 1.7; }
+    .dossier-prose p.lede::first-letter { float: left; margin: 0.12em 0.1em 0 0; font-family: var(--dx-serif); font-size: 4.25em; line-height: 0.72; color: var(--dx-signal); }
+    .dossier-prose a { color: var(--dx-signal); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .dossier-prose a:hover { color: var(--dx-teal); }
+    .dossier-prose strong { font-weight: 650; color: var(--dx-ink); }
+    .dossier-prose h2 { margin: 3.1rem 0 1rem; padding-top: 1.1rem; border-top: 1px solid var(--dx-ink); font-family: var(--dx-serif); font-size: clamp(1.98rem, 3.4vw, 2.62rem); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; color: var(--dx-ink); scroll-margin-top: 82px; }
+    .dossier-prose h2:first-child { margin-top: 0; }
+    .sec-no { display: block; margin-bottom: 8px; font-family: var(--dx-mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dx-signal); }
+    .dossier-prose h3 { margin: 1.8rem 0 0.7rem; font-family: var(--dx-sans); font-size: 1.04rem; font-weight: 650; line-height: 1.35; letter-spacing: -0.01em; color: var(--dx-ink); }
+
+    .claim-line { margin: 2.2rem 0; padding: 1.2rem 0 1.28rem; border-top: 2px solid var(--dx-ink); border-bottom: 1px solid var(--dx-line); font-family: var(--dx-serif); font-size: clamp(1.5rem, 2.7vw, 2.04rem); line-height: 1.16; letter-spacing: -0.012em; color: var(--dx-ink); }
+    .claim-line span { color: var(--dx-signal); font-family: var(--dx-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+
+    .layer { margin: 1.5rem 0 0.9rem; border-top: 1px solid var(--dx-ink); border-bottom: 1px solid var(--dx-ink); }
+    .layer-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 74px; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--dx-line); }
+    .layer-row:last-child { border-bottom: 0; }
+    .layer-tag { font-family: var(--dx-mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dx-muted); }
+    .layer-copy { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--dx-ink); }
+    .layer-status { justify-self: end; font-family: var(--dx-mono); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.08em; text-align: right; text-transform: uppercase; }
+    .is-judg { color: var(--dx-signal); }
+    .is-obs { color: var(--dx-teal); }
+    .is-open { color: var(--dx-amber); }
+    .source-line { margin: 1rem 0 1.65rem; padding-left: 15px; border-left: 2px solid var(--dx-signal); }
+    .source-line p[lang="ko"] { margin: 0 0 4px; font-family: var(--dx-sans); font-size: 0.94rem; font-weight: 600; line-height: 1.68; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; color: var(--dx-ink); }
+    .source-line span { display: block; font-size: 0.78rem; line-height: 1.55; color: var(--dx-muted); }
+
+    .record-math { margin: 1.9rem 0 1.8rem; padding: 17px 20px 13px; background: var(--dx-paper-2); border-top: 2px solid var(--dx-signal); border-bottom: 1px solid var(--dx-line); }
+    .eq { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 18px; font-family: var(--dx-mono); font-variant-numeric: tabular-nums; }
+    .eq-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 13px; }
+    .eq b { font-size: clamp(1.72rem, 4vw, 2.7rem); font-weight: 500; line-height: 1; letter-spacing: -0.055em; color: var(--dx-ink); }
+    .eq .op { font-size: 0.98rem; font-weight: 600; color: var(--dx-signal); }
+    .eq .res { font-size: clamp(1.2rem, 2.8vw, 1.8rem); font-weight: 600; letter-spacing: -0.03em; color: var(--dx-teal); }
+    .record-math figcaption { margin-top: 10px; max-width: 72ch; font-size: 0.72rem; line-height: 1.55; color: var(--dx-muted); }
+
+    .timeline { margin: 1.6rem 0 1.8rem; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--dx-ink); }
+    .timeline li { min-width: 0; padding: 14px 20px 16px 0; border-bottom: 1px solid var(--dx-line); }
+    .timeline li + li { padding-left: 0; }
+    .timeline li:nth-child(even) { padding-right: 0; padding-left: 20px; border-left: 1px solid var(--dx-line); }
+    .timeline li:nth-child(3), .timeline li:nth-child(4) { border-bottom: 0; }
+    .t-date { display: block; font-family: var(--dx-mono); font-size: 0.67rem; font-weight: 600; letter-spacing: 0.03em; color: var(--dx-signal); }
+    .t-label { display: block; margin-top: 3px; font-family: var(--dx-mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dx-muted); }
+    .t-body { margin: 8px 0 0; font-size: 0.82rem; line-height: 1.52; color: var(--dx-ink); }
+    .t-flag { display: inline-block; margin-top: 8px; font-family: var(--dx-mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dx-teal); }
+    .ko-name { white-space: nowrap; }
+
+    .field-table { width: 100%; margin: 1.5rem 0 0.8rem; border-collapse: collapse; font-size: 0.83rem; line-height: 1.5; }
+    .field-table caption { caption-side: top; padding: 0 0 8px; text-align: left; font-family: var(--dx-mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dx-muted); }
+    .field-table th { padding: 0 12px 8px 0; text-align: left; vertical-align: bottom; font-family: var(--dx-mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dx-muted); border-bottom: 1px solid var(--dx-ink); }
+    .field-table td { padding: 10px 12px 10px 0; vertical-align: top; border-bottom: 1px solid var(--dx-line); color: var(--dx-ink); }
+    .field-table td:first-child { width: 27%; font-weight: 650; }
+    .field-table td:nth-child(2) { width: 39%; color: var(--dx-muted); }
+    .field-note { margin: 0 0 1.35rem; font-size: 0.75rem; line-height: 1.58; color: var(--dx-muted); }
+
+    .advice { margin: 1.7rem 0 1.15rem; padding: 20px 20px 7px; background: var(--dx-night); color: var(--dx-cream); }
+    .advice h3 { margin: 0 0 10px; font-family: var(--dx-serif); font-size: 1.58rem; font-weight: 400; line-height: 1.1; color: var(--dx-cream); }
+    .advice p { margin: 0 0 0.82rem; font-size: 0.87rem; line-height: 1.66; color: #d7d2c7; }
+    .advice p strong { color: var(--dx-lime); font-weight: 600; }
+    .advice .num { font-family: var(--dx-mono); font-size: 0.8em; letter-spacing: 0.01em; color: var(--dx-lime); white-space: nowrap; }
+
+    .dossier-rail { position: sticky; top: 82px; align-self: start; min-width: 0; border-top: 3px solid var(--dx-signal); padding-top: 13px; }
+    .rail-kicker { margin: 0 0 14px; font-family: var(--dx-mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dx-signal); }
+    .rail-quote { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid var(--dx-line); }
+    .rail-quote .ko { margin: 0 0 6px; font-family: var(--dx-sans); font-size: 0.95rem; font-weight: 600; line-height: 1.6; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; color: var(--dx-ink); }
+    .rail-quote .en { margin: 0; font-size: 0.75rem; line-height: 1.55; color: var(--dx-muted); }
+    .rail-quote .en b { font-weight: 600; color: var(--dx-ink); }
+    .rail-note { margin: 0; font-size: 0.71rem; line-height: 1.55; color: var(--dx-muted); }
+    .rail-stamp { display: inline-block; margin-top: 14px; padding: 5px 8px 4px; border: 1px solid var(--dx-line); font-family: var(--dx-mono); font-size: 0.55rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dx-muted); }
+
+    .dossier-foot { padding: 16px clamp(22px, 4.6vw, 52px); border-top: 1px solid var(--dx-line); background: var(--dx-paper); font-size: 0.78rem; }
+    .dossier-foot .chip { color: var(--dx-ink); background: var(--dx-paper-2); border-color: var(--dx-line); }
+    .dossier-foot .chip:hover { color: var(--dx-signal); border-color: var(--dx-signal); }
+    .site main > div > footer.dossier-foot > a:last-child { color: var(--dx-signal); }
+    .site main > div > footer.dossier-foot > a:last-child:hover { color: var(--dx-teal); }
+    .dossier [data-support-card] .support-card { background: var(--dx-paper-2); border-color: var(--dx-line); border-left-color: var(--dx-signal); border-radius: 12px; }
+    .dossier [data-support-card] .support-card h2 { color: var(--dx-ink); font-family: var(--dx-sans); font-weight: 650; }
+    .dossier [data-support-card] .support-card .fl-desc { color: var(--dx-muted); }
+
+    @media (max-width: 1020px) {
+      .dossier-body { grid-template-columns: minmax(0, 1fr); }
+      .dossier-rail { display: none; }
+      .dossier-prose { max-width: 72ch; }
+    }
+    @media (max-width: 900px) {
+      .dossier-hero { grid-template-columns: minmax(0, 1fr); }
+      .hero-plate { padding-left: 0; padding-top: 22px; border-left: 0; border-top: 1px solid rgba(248, 242, 230, 0.18); }
+      .plate-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+      .plate-facts div { display: block; padding: 12px 0 0; border-bottom: 0; border-top: 1px solid rgba(248, 242, 230, 0.14); }
+      .plate-facts dt { margin-bottom: 5px; }
+    }
+    @media (max-width: 720px) {
+      .dossier-wrap { padding-top: 18px; }
+      .dossier-prose p { font-size: 0.98rem; line-height: 1.72; }
+      .dossier-prose p.lede { font-size: 1.05rem; }
+      .dossier-prose p.lede::first-letter { font-size: 3.8em; }
+      .dossier-prose h2 { margin-top: 2.7rem; }
+      .timeline { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 2px solid var(--dx-ink); margin-left: 4px; }
+      .timeline li, .timeline li + li, .timeline li:nth-child(even) { padding: 0 0 17px 16px; border-right: 0; border-left: 0; border-bottom: 0; position: relative; }
+      .timeline li:last-child { padding-bottom: 2px; }
+      .timeline li::before { content: ""; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--dx-signal); }
+      .layer-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; }
+      .layer-tag { grid-column: 1; grid-row: 1; }
+      .layer-copy { grid-column: 1 / -1; grid-row: 2; }
+      .layer-status { grid-column: 2; grid-row: 1; }
+      .field-table { margin-top: 1.2rem; }
+      .field-table caption { display: block; width: 100%; }
+      .field-table thead { display: none; }
+      .field-table, .field-table tbody, .field-table tr, .field-table td { display: block; width: 100%; }
+      .field-table tr { padding: 10px 0 12px; border-bottom: 1px solid var(--dx-line); }
+      .field-table td, .field-table td:first-child, .field-table td:nth-child(2) { width: 100%; padding: 2px 0 !important; border: 0; }
+      .field-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-family: var(--dx-mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dx-signal); }
+      .field-table td:first-child { margin-bottom: 5px; font-family: var(--dx-serif); font-size: 1.24rem; font-weight: 400; }
+      .field-table td:first-child::before { color: var(--dx-signal); }
+      .field-table td:nth-child(2) { width: 100%; color: var(--dx-ink); }
+    }
+    @media (max-width: 560px) {
+      .dossier-hero { padding-top: 28px; }
+      .dossier-hero h1 { font-size: clamp(2.35rem, 11.2vw, 3.15rem); }
+      .hero-sub { font-size: 0.96rem; }
+      .plate-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
+      .plate-facts dd { font-size: 0.7rem; }
+      .record-math { padding: 15px 15px 12px; }
+      .eq { flex-direction: column; align-items: flex-start; gap: 5px; }
+      .eq-group { gap: 5px 10px; }
+      .advice { padding: 17px 16px 5px; }
+      .dossier-body { padding-top: 25px; }
+    }
+    @media print {
+      .read-progress, .topbar, .footer, .share-row, .dossier-rail { display: none !important; }
+      .dossier { border: 0; }
+    }
+  </style>
+</head>
+<body class="site">
+  <div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand brand-logo" href="../index.html"><img loading="eager" fetchpriority="high" decoding="async" class="logo-dark" src="../images/logo.png" alt="Buildopsy" width="2078" height="757"><img loading="eager" decoding="async" class="logo-light" src="../images/logo-white.png" alt="Buildopsy" width="1894" height="548" aria-hidden="true"></a>
+      <nav class="topnav" id="topnav">
+        <a href="index.html" class="on">System Design</a>
+        <a href="ai-slop.html">AI Slop Watch</a>
+        <a href="../calculators.html">Calculators</a><a href="course.html">Courses</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="iconbtn" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <i data-lucide="sun" class="ic-sun"></i>
+          <i data-lucide="moon" class="ic-moon" style="display:none;"></i>
+        </button>
+        <button class="iconbtn navToggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap dossier-wrap">
+    <div class="dossier">
+      <header class="dossier-hero">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="mark">Buildopsy Field Report</span><span class="dot"></span><span>Seoul</span><span class="dot"></span><span>25 Dec 2026</span></p>
+          <h1>Korea Customs:<br><em>860,000 travellers.</em><br>One &ldquo;AI hack.&rdquo;<br>No public mechanism.</h1>
+          <p class="hero-sub">The agency judges the intrusion to be AI-assisted. Its operator says it saw high-speed, automated external access. Only one of those describes observed traffic.</p>
+          <p class="hero-meta"><span>By <a href="../about.html#author-team">Buildopsy Team</a></span><span class="dot"></span><span>12 min read</span><span class="dot"></span><span>Figures as of 18:00 KST</span></p>
+        </div>
+        <aside class="hero-plate" aria-label="Key figures in the Korea Customs disclosure">
+          <div>
+            <p class="plate-kicker">People KCS estimates may be exposed</p>
+            <p class="plate-number">860,000</p>
+            <p class="plate-caption">The agency's estimate as of 25 December. The exact scope is still being investigated.</p>
+          </div>
+          <dl class="plate-facts">
+            <div><dt>2021</dt><dd>Web declaration service opens</dd></div>
+            <div><dt>5 yrs</dt><dd>Records accumulated before the block</dd></div>
+            <div><dt>17:00</dt><dd>Automated access detected, 22 Dec KST</dd></div>
+          </dl>
+        </aside>
+      </header>
+
+      <div class="dossier-body">
+        <figure class="dossier-banner">
+          <picture>
+            <source media="(max-width:640px)" srcset="../images/articles/korea-customs-ai-breach-banner-mobile.svg" type="image/svg+xml">
+            <img src="../images/articles/korea-customs-ai-breach-banner.svg" alt="Illustrative banner: 860,000 travellers above the lines 'One AI hack' and 'No public mechanism,' beside a red AI question-mark stamp over a customs declaration and passport. The Buildopsy logo is top right." width="1200" height="680" fetchpriority="high" decoding="async">
+          </picture>
+          <figcaption>Illustrative banner. The passport and declaration form are drawings, not records from KCS.</figcaption>
+        </figure>
+
+        <article class="dossier-prose">
+          <p class="lede">South Korea's Korea Customs Service disclosed on 25 December that its traveller hand-carried goods declaration website had been accessed abnormally three days earlier. The agency estimated that information on about 860,000 people may have been exposed. In its release, KCS described the intrusion as an abnormal access &ldquo;judged to be hacking using artificial intelligence.&rdquo; <a href="https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/" target="_blank" rel="noopener noreferrer">Reuters</a> and <a href="https://www.yna.co.kr/view/AKR20261225038052002" target="_blank" rel="noopener noreferrer">Yonhap</a> published the same account within hours.</p>
+
+          <p>The sentence underneath the headline is more concrete. The Korea Customs Information &amp; Technology Service (KCITS), the public body that operates the national customs information system for KCS, said it detected &ldquo;high-speed, automated external access&rdquo; at about 17:00 KST on 22 December, blocked it, and began a system-wide inspection. The AI attribution is a judgment; the automation is the observable part the operator says it detected.</p>
+
+          <p>Those statements do not contradict each other. They sit at different points on the evidence chain. One describes a log; the other names a likely cause. The gap between them is not a semantic quibble. It decides what the agency can tell 860,000 people, what its regulators can test, and which fixes would have made a difference.</p>
+
+          <h2 id="label-and-log"><span class="sec-no">01 / The label and the log</span>The line between judgment and observation</h2>
+
+          <p>KCS's Korean sentence uses the word <span lang="ko">판단되는</span> &mdash; &ldquo;judged&rdquo; or &ldquo;deemed&rdquo; &mdash; not <span lang="ko">확인된</span>, &ldquo;confirmed.&rdquo; That is a meaningful hedge, and the English wires preserved it as &ldquo;suspected.&rdquo; The agency said it had confirmed an abnormal access. It did not say it had confirmed an AI system at work.</p>
+
+          <div class="layer" role="group" aria-label="Three layers of the Korea Customs record">
+            <div class="layer-row">
+              <span class="layer-tag">Agency label</span>
+              <p class="layer-copy">An abnormal access &ldquo;judged to be hacking using artificial intelligence.&rdquo;</p>
+              <span class="layer-status is-judg">Judgment</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-tag">Operator log</span>
+              <p class="layer-copy">&ldquo;High-speed, automated external access&rdquo; at about 17:00 KST on 22 December.</p>
+              <span class="layer-status is-obs">Observed</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-tag">Investigation</span>
+              <p class="layer-copy">How AI was used, and how much data actually left, are still being established.</p>
+              <span class="layer-status is-open">Open</span>
+            </div>
+          </div>
+          <div class="source-line">
+            <p lang="ko">인공지능(AI)을 활용한 해킹으로 판단되는 비정상적 접근</p>
+            <span>KCS release, 25 December: &ldquo;an abnormal access judged to be hacking using artificial intelligence.&rdquo;</span>
+          </div>
+
+          <p>Digital Daily reported that KCITS described the event as high-speed, automated external access. Some other Korean reports, including KFM and Kyeonggi Ilbo, attach the AI-suspected qualifier to KCITS's description too. Either way, the traffic description is the observable part: fast, machine-driven, from outside. It does not name a model, a tool, a vulnerability, or an authentication bypass. Nor does it say whether a person wrote the script or a model generated it.</p>
+
+          <p>Boan News reported on 25 December that KCS is using system access records to establish how AI was specifically used and how much data actually left. That is the right investigation. It also means the public record currently contains a category &mdash; AI &mdash; without the mechanism that would make the category useful.</p>
+
+          <p>An AI-assisted intrusion can mean several different things: a model choosing targets, writing or mutating exploit code, solving a challenge, or simply running a high-volume request loop. Those possibilities have different signatures and different mitigations. A rate-limited endpoint that returns one declaration per verified traveller is a different problem from an endpoint that can be enumerated record by record. KCS has not said which problem it has. Our <a href="december-2026-hacked-weekend-claim-ledger.html">claim ledger for the 9&ndash;14 December AI-hack wave</a> used the same test on six viral claims from that weekend.</p>
+
+          <div class="claim-line"><span>Buildopsy's reading</span>An AI label is not an access log. It is a hypothesis about how the log was produced.</div>
+
+          <p>The distinction is not academic. If the weakness was an over-permissive web path, the controls that matter are data minimisation, per-record authorization, rate limits, and anomaly detection on retrieval volume. If the weakness was a software vulnerability, patching and exploit detection move to the front. The joint inspection KCS is seeking from the National Intelligence Service and the Korea Internet &amp; Security Agency (KISA) is where that answer should come from.</p>
+
+          <h2 id="five-year-archive"><span class="sec-no">02 / The five-year archive</span>Why the estimate is cumulative</h2>
+
+          <p>The website opened in 2021. KCS says the data behind it probably spans about five years. That makes 860,000 a cumulative estimate, not a one-night extraction. Divide it by five 365-day years and the average is 471 people a day. The figure is Buildopsy arithmetic from the agency's estimate; it is not a measured daily count. It still explains the scale better than the headline does: the archive was the target.</p>
+
+          <figure class="record-math">
+            <div class="eq" aria-label="860,000 divided by 1,825 days equals about 471 people per day">
+              <span class="eq-group"><b>860,000</b><span class="op">&divide;</span><span class="op">1,825</span></span>
+              <span class="eq-group"><span class="op">=</span><span class="res">471.2 / day</span></span>
+            </div>
+            <figcaption>Buildopsy arithmetic: KCS's estimate divided by five 365-day years (5 &times; 365 = 1,825 days). KCS gives the figure in people, not rows; the underlying data may include repeat travellers. This is an average, not a measured daily rate.</figcaption>
+          </figure>
+
+          <p>KCS has not said whether five years is a statutory retention period or a product decision. The design question survives either answer. If the records must be kept, they do not have to be reachable from the page a traveller uses to file a declaration. A public web tier can return the declaration in progress; a separate, access-controlled archive can hold the history. That separation keeps the archive out of the request path.</p>
+
+          <p>The service's own design makes the point sharper. It was built so a traveller could declare goods from a phone without paper or an app. That convenience is real. It also means the front door is exposed to the public internet, at volume, from anywhere. KCS has not described the authentication model or whether the web service could return another traveller's record. Those are questions a design review should answer before another 860,000 records accumulate.</p>
+
+          <p>The five-year window changes the notification problem too. A traveller from 2021 may no longer use the same phone number, email, or address. KCS sent notices by KakaoTalk on 25 December, which requires a current contact channel for each person. The agency says it sent notices to all suspected data subjects. It has not said how many notices failed to deliver.</p>
+
+          <h2 id="exposed-fields"><span class="sec-no">03 / A partial identity</span>What the exposed fields can and cannot do</h2>
+
+          <p>The exposed-field list is specific. KCS says the data may include names, dates of birth, the first three characters of a nine-character passport number, some customs declaration history, the number of accompanying family members, and crew status. The last six characters of the passport number were masked in the stored record. A KCS official told Tax Finance News that phone numbers were not exposed; email is not on the announced list either.</p>
+
+          <p>The passport fragment is the least useful part on its own. Three leading characters do not reconstruct a passport, and the masked remainder is not in the data KCS describes. The rest is enough to make a message credible: a name, a birth date, a travel-document prefix, a declaration history, and a family count can sound like an agency that already knows the trip.</p>
+
+          <table class="field-table">
+            <caption>KCS's estimate of the fields involved</caption>
+            <thead>
+              <tr><th scope="col">Field</th><th scope="col">What KCS says</th><th scope="col">What it can support</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Field">Name and date of birth</td>
+                <td data-label="What KCS says">Both may be exposed</td>
+                <td data-label="What it can support">A personalised message; identity checks against other leaked data</td>
+              </tr>
+              <tr>
+                <td data-label="Field">Passport prefix</td>
+                <td data-label="What KCS says">First 3 of 9 characters; last 6 masked</td>
+                <td data-label="What it can support">Matching a traveller record; not a full passport number</td>
+              </tr>
+              <tr>
+                <td data-label="Field">Declaration history</td>
+                <td data-label="What KCS says">Some customs declaration details; exact content unconfirmed</td>
+                <td data-label="What it can support">A credible customs-themed lure; not proof of a purchase</td>
+              </tr>
+              <tr>
+                <td data-label="Field">Family count</td>
+                <td data-label="What KCS says">Number of accompanying family members</td>
+                <td data-label="What it can support">A family-themed message; not household identification by itself</td>
+              </tr>
+              <tr>
+                <td data-label="Field">Crew status</td>
+                <td data-label="What KCS says">Whether the traveller was a crew member</td>
+                <td data-label="What it can support">Targeting a crew member with a work-related lure; not a credential</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="field-note">Phone numbers were not exposed, according to a KCS official quoted by Tax Finance News. Email is not in the announced list. Full passport numbers were not exposed; the last six characters were masked.</p>
+
+          <p>Whether that history includes item names or values is still unconfirmed. GP Korea reported that specific items and amounts had not been confirmed. That is the difference between a vague customs-themed lure and a message that can name the thing a traveller brought home.</p>
+
+          <p>The practical risk is not identity theft from a passport prefix. It is spear-phishing that uses real trip context to get a click, an app install, or a payment. The notices warn that the agency, customs offices, and KCITS do not ask for app installs, personal-data entry, or transfers by text or messenger. Because the real notice uses those words, the only reliable check is the official channel, not the wording.</p>
+
+          <h2 id="three-days"><span class="sec-no">04 / Three days and a clock</span>What the notification timeline does not show</h2>
+
+          <p>KBS reported that the breach is believed to have begun on 20 December, two days before KCS detected it. KCS has not confirmed that start date. What the agency has confirmed is the detection at about 17:00 on 22 December, an emergency meeting on 24 December, and a public disclosure and notices on 25 December.</p>
+
+          <ol class="timeline" aria-label="Korea Customs incident timeline, December 2026, Korea Standard Time">
+            <li>
+              <span class="t-date">20 DEC</span>
+              <span class="t-label">Reported start</span>
+              <p class="t-body">KBS reports the breach is believed to have begun. KCS has not confirmed this timestamp.</p>
+              <span class="t-flag">KBS-reported</span>
+            </li>
+            <li>
+              <span class="t-date">22 DEC &middot; 17:00</span>
+              <span class="t-label">Access detected</span>
+              <p class="t-body">The operator identifies high-speed, automated external access and blocks it.</p>
+            </li>
+            <li>
+              <span class="t-date">24 DEC</span>
+              <span class="t-label">Emergency meeting</span>
+              <p class="t-body">Commissioner Lee Jong-wook (<span class="ko-name" lang="ko">이종욱</span>) chairs a response meeting; an emergency response team and emergency duty system follow.</p>
+            </li>
+            <li>
+              <span class="t-date">25 DEC</span>
+              <span class="t-label">Disclosure and notices</span>
+              <p class="t-body">KCS publishes the 860,000 estimate and says KakaoTalk notices have gone to all suspected data subjects.</p>
+            </li>
+          </ol>
+
+          <p>The amended Personal Information Protection Act and its enforcement decree, both in force since 11 September 2026, require notification to affected data subjects within 72 hours once an unlawful access gives reasonable grounds to believe that personal data may have leaked, even if the leak is not yet confirmed. The clock does not start with the attacker's first request. It starts when the controller becomes aware of the unlawful access and reaches that judgment. The public record gives the detection time, not the moment the agency reached that judgment.</p>
+
+          <p>If that judgment was made on 22 December, the 25 December notices fall inside the window. If it came earlier or later, the public record cannot show it. KCS says the notices went to all suspected data subjects on 25 December; the agency has not published when it concluded that a leak was likely. On that evidence, compliance cannot be scored either way.</p>
+
+          <p>Notice timing is not the only gap. The notice quoted by GP Korea says an abnormal access using AI caused some personal data to be exposed. It does not say which records were read, how many were actually transferred, or what a recipient should do beyond the standard warning. KCS says the exact scale and route are still under investigation. That may be true; it is also why the first public account should be treated as provisional.</p>
+
+          <p>The 20 December estimate, if correct, adds a two-day detection gap. KCS has not said what its monitoring saw between the first access and the block. That is a question for the joint inspection, not for the headline.</p>
+
+          <p>The breach wave around this incident is real. Personal Information Protection Commission data reported by Donga Ilbo show 1,508 breach reports in January&ndash;November 2026, 3.4 times the 447 reports in all of 2025; November alone had 487. Public-sector hacking reports rose from 44 in 2025 to 102 in January&ndash;November 2026. Those are report counts, not confirmed losses, and they do not establish a common attacker. They do show why a single agency's timeline matters: the pattern is large enough that vague labels will be reused.</p>
+
+          <h2 id="open-questions"><span class="sec-no">05 / From suspicion to finding</span>The disclosures that would settle it</h2>
+
+          <p>Three disclosures would settle most of the public question. First, the first and last timestamps of the abnormal access, and what the logs show in between. Second, the request path and authorization model: whether the service returned one declaration per authenticated traveller or allowed records to be enumerated. Third, the number of unique records actually transferred, not just the number that might have been exposed.</p>
+
+          <p>The AI question belongs inside that list, not above it. Which part of the intrusion was model-assisted? If the answer is only that the traffic was fast and scripted, the incident remains serious; it is simply not evidence of an autonomous agent. If a model chose targets or wrote exploit code, that is a different finding with different detection needs. Either answer is more useful than the current label.</p>
+
+          <p>KCS is seeking a joint inspection from the National Intelligence Service and KISA. That is the right venue. A public update does not need to expose investigative detail that would help an attacker, but it can name the timestamps, the affected system boundary, and the controls that failed. The agency has already named the system and the estimated population. The missing piece is the mechanism.</p>
+
+          <p>For teams running similar public services, the transferable controls are unglamorous. Minimise the fields the public tier can return. Bind each response to an authenticated identity. Rate-limit and alert on high-velocity retrieval. Keep historical records behind a separate authorization boundary. Test the notification clock before an incident. None of those require knowing whether the attacker used a model.</p>
+
+          <h2 id="if-you-used-it"><span class="sec-no">06 / If your declaration went through the web</span>The official channels</h2>
+
+          <p>If you used the traveller declaration web service, KCS says it has sent a notice to everyone it suspects. Not receiving one is not proof that your data is safe; the estimate is still being checked. Use <span class="num">1544-1285</span> (KCITS) or <span class="num">125</span> (KCS customer support) to check, not a number from an unexpected text.</p>
+
+          <div class="advice">
+            <h3>What the agencies say they will not ask for</h3>
+            <p>KCS, customs offices, and KCITS say they do not ask by text or messenger for an app install, personal-data entry, or a bank transfer. <strong>If a message asks for any of those, it is not them.</strong></p>
+            <p>Do not install an app or enter data from a link that claims to be customs. To block identity misuse, use <strong>AccountInfo</strong> to stop non-face-to-face account opening and loan transactions, and <strong>Msafer</strong> to limit new mobile subscriptions. Report suspected phishing to <span class="num">118</span>.</p>
+          </div>
+
+          <p>Phone numbers were not exposed, KCS told Tax Finance News. That removes one phishing vector, not all of them.</p>
+
+          <p>KCS's next substantive update should be a timeline and a data path. The 860,000 estimate is already large enough to matter. The public needs to know what was actually read, when the agency concluded a leak was likely, and how the web service exposed five years of records. Those answers will define the incident more than the AI label does.</p>
+
+          <section data-support-card hidden>
+            <div class="support-card">
+              <div class="support-card-copy">
+                <h2>Did this field report help?</h2>
+                <p class="fl-desc">Buildopsy is ad-free. Reader support funds source work and future field reports; it never changes coverage or conclusions.</p>
+              </div>
+              <a class="support-bmac-link" data-support-link href="https://buymeacoffee.com/buildopsy" target="_blank" rel="noopener noreferrer" aria-label="Support Buildopsy on Buy Me a Coffee"><img data-support-image alt="Buy me a coffee" width="217" height="48" src="../images/buymeacoffee-button-black.png"></a>
+            </div>
+          </section>
+        </article>
+
+        <aside class="dossier-rail" aria-label="Original Korean phrases in the public record">
+          <p class="rail-kicker">The Korean record</p>
+          <div class="rail-quote">
+            <p class="ko" lang="ko">&ldquo;인공지능(AI)을 활용한 해킹으로 판단되는 비정상적 접근&rdquo;</p>
+            <p class="en"><b>KCS:</b> an abnormal access &ldquo;judged to be hacking using artificial intelligence.&rdquo;</p>
+          </div>
+          <div class="rail-quote">
+            <p class="ko" lang="ko">&ldquo;고속&middot;자동화된 외부 접근&rdquo;</p>
+            <p class="en"><b>Operator:</b> &ldquo;high-speed, automated external access.&rdquo;</p>
+          </div>
+          <p class="rail-note">All times KST. KCS has not published a first-access timestamp. The operator is KCITS.</p>
+          <span class="rail-stamp">25 Dec 2026 / 18:00 KST</span>
+        </aside>
+      </div>
+
+      <footer class="dossier-foot">
+        <span>Buildopsy Team &middot; Field report &middot; Published 25 December 2026 &middot; Seoul</span>
+        <div class="share-row" data-share-row>
+          <a class="chip" data-share="x" href="#" rel="noopener" target="_blank" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.038 9.189L24 22.846h-7.406l-5.804-7.584-6.64 7.584H.47l8.6-9.831L0 1.153h7.594l5.247 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a>
+          <a class="chip" data-share="hn" href="#" rel="noopener" target="_blank" aria-label="Share on Hacker News" title="Share on Hacker News"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 7.5 12 13l4.5-5.5M12 13v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="chip" data-share="reddit" href="#" rel="noopener" target="_blank" aria-label="Share on Reddit" title="Share on Reddit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="12.5" r="1.1" fill="currentColor"/><circle cx="15" cy="12.5" r="1.1" fill="currentColor"/><path d="M8.5 16c2.2 1.6 4.8 1.6 7 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 5.5l1.1-2.4 2.4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="3.6" r="1.1" fill="currentColor"/></svg></a>
+          <a class="chip" data-share="linkedin" href="#" rel="noopener" target="_blank" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.09 2.09 0 1 0 0 4.18 2.09 2.09 0 0 0 0-4.18zM3 9h3.96v12H3zM9 9h3.8v1.64h.05c.53-1.01 1.83-2.08 3.76-2.08 4.02 0 4.77 2.65 4.77 6.1V21h-3.96v-5.62c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98V21H9z"/></svg></a>
+          <a class="chip" data-share="copy" href="#" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        </div>
+        <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i data-lucide="arrow-up"></i> Back to Top</a>
+      </footer>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>&copy; <span id="year"></span> Buildopsy</span>
+      <span class="footer-links"><a href="../about.html">About</a> &middot; <a href="../pricing.html">Pricing</a> &middot; <a href="../contact.html">Contact</a> &middot; <a href="../privacy.html">Privacy</a><span class="footer-social"><a class="brand-social-link" href="https://x.com/BuildOpsy" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on X" title="Buildopsy on X"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.038 9.189L24 22.846h-7.406l-5.804-7.584-6.64 7.584H.47l8.6-9.831L0 1.153h7.594l5.247 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a><a class="brand-social-link" href="https://www.linkedin.com/company/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on LinkedIn" title="Buildopsy on LinkedIn"><svg class="brand-icon-solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.09 2.09 0 1 0 0 4.18 2.09 2.09 0 0 0 0-4.18zM3 9h3.96v12H3zM9 9h3.8v1.64h.05c.53-1.01 1.83-2.08 3.76-2.08 4.02 0 4.77 2.65 4.77 6.1V21h-3.96v-5.62c0-1.34-.03-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98V21H9z"/></svg></a><a class="brand-social-link" href="https://www.instagram.com/buildopsy/" target="_blank" rel="noopener noreferrer" aria-label="Buildopsy on Instagram" title="Buildopsy on Instagram"><svg class="brand-icon-outline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.25"/><circle cx="12" cy="12" r="4.25"/><circle class="brand-icon-dot" cx="18.1" cy="5.9" r="0.8"/></svg></a></span></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var row = document.querySelector('.share-row[data-share-row]');
+      if (!row) return;
+      var c = document.querySelector('link[rel="canonical"]');
+      var u = c ? c.getAttribute('href') : location.href;
+      var t = document.title;
+      function q(s) { return encodeURIComponent(s); }
+      var links = {
+        x: 'https://twitter.com/intent/tweet?url=' + q(u) + '&text=' + q(t),
+        hn: 'https://news.ycombinator.com/submitlink?u=' + q(u) + '&t=' + q(t),
+        reddit: 'https://www.reddit.com/submit?url=' + q(u) + '&title=' + q(t),
+        linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + q(u)
+      };
+      var as = row.querySelectorAll('a[data-share]');
+      for (var i = 0; i < as.length; i++) (function (a) {
+        var k = a.getAttribute('data-share');
+        if (k === 'copy') {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            var done = function () {
+              a.classList.add('is-copied');
+              a.setAttribute('aria-label', 'Link copied');
+              setTimeout(function () { a.classList.remove('is-copied'); a.setAttribute('aria-label', 'Copy link'); }, 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(u).then(done, done);
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = u;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (err) {}
+              document.body.removeChild(ta);
+              done();
+            }
+          });
+        } else if (links[k]) {
+          a.setAttribute('href', links[k]);
+        }
+      })(as[i]);
+    })();
+  </script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var root = document.documentElement;
+    if (localStorage.getItem('pf-theme') === 'dark') root.classList.add('dark');
+    function syncIcons() {
+      var dark = root.classList.contains('dark');
+      document.querySelector('.ic-sun').style.display = dark ? 'none' : '';
+      document.querySelector('.ic-moon').style.display = dark ? '' : 'none';
+    }
+    syncIcons();
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      root.classList.toggle('dark');
+      localStorage.setItem('pf-theme', root.classList.contains('dark') ? 'dark' : 'light');
+      syncIcons();
+    });
+    (window.lucide ? lucide.createIcons() : document.addEventListener('DOMContentLoaded', function () { window.lucide && lucide.createIcons(); }));
+  </script>
+  <script>
+    (function () {
+      var bar = document.getElementById('readBar');
+      if (!bar) return;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + '%';
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener('resize', update, { passive: true });
+      update();
+    })();
+  </script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/support.js"></script>
+</body>
+</html>
